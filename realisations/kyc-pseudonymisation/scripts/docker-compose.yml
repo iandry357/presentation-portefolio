@@ -1,0 +1,25 @@
+services:
+  explore:
+    image: kyc-explore:latest
+    build:
+      context: ..
+      dockerfile: scripts/Dockerfile
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ../scripts:/app/scripts
+      - ../data:/app/data
+      - kyc_cache:/root/.cache
+      - kyc_paddlex:/root/.paddlex
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: "no"
+
+volumes:
+  kyc_cache:
+  kyc_paddlex:

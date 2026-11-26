@@ -185,3 +185,10 @@ gcp/immobilier/infra/tfplan
 # --- POC SQLI / Wavestone ---
 realisations/sqli/ml/results/
 realisations/wavestone/ml/results/
+
+# --- KYC pseudonymisation ---
+realisations/kyc-pseudonymisation/.env
+realisations/kyc-pseudonymisation/venv-kyc/
+realisations/kyc-pseudonymisation/data/
+realisations/kyc-pseudonymisation/ml/results/
+realisations/kyc-pseudonymisation/ml/models/
