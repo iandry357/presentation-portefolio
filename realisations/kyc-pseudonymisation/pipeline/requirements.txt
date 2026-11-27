@@ -1,0 +1,6 @@
+# Pipeline de préparation des jeux d'évaluation (K1) — image légère, sans torch
+huggingface_hub>=0.24
+datasets>=3.0
+pyyaml>=6.0
+pillow>=10.0
+tqdm>=4.66

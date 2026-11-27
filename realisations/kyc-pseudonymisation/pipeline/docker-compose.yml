@@ -1,0 +1,18 @@
+name: kyc-pipeline
+
+services:
+  pipeline:
+    image: kyc-pipeline:latest
+    build:
+      context: ..
+      dockerfile: pipeline/Dockerfile
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ../data:/app/data
+      - ../pipeline/annotations:/app/pipeline/annotations
+      - kyc_pipeline_hf:/root/.cache/huggingface
+    restart: "no"
+
+volumes:
+  kyc_pipeline_hf:

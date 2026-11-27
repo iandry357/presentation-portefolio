@@ -1,0 +1,273 @@
+cle_normalisee;statut;code;motif
+province;neutre;;région, pas une ville
+a;neutre;;« Fait à » : lieu de signature
+commune;sensible;VILLE;
+rue;sensible;ADRESSE;
+nom d'usage;sensible;NOM;
+localite;sensible;VILLE;
+no;neutre;;ambigu, à vérifier sur planche
+informations et conditions particulieres;non_sensible;;
+lieu;neutre;;lieu de signature
+conteste la contravention qui vient de m'etre adressee pour le motif suivant;non_sensible;;
+cp;sensible;CODE_POSTAL;
+le demandeur;neutre;;ambigu
+cette personne;neutre;;ambigu
+nom & prenom du responsable legal;sensible;NOM;composite nom + prénom -> NOM
+sollicite l'inscription a « l'annuaire operationnel » des personnes a contacter en cas de declenchement du plan communal de sauvegarde (pcs) en qualite de;neutre;;
+exemple;non_sensible;;
+dossier complet a renvoyer a;non_sensible;;
+maman;sensible;TELEPHONE;téléphone d'un parent
+3. je certifie que le candidat, s'il est admis, ne sera charge d'aucune autre fonction ou mission pendant la duree du cours et que, pour le cours par teleenseignement intitule «programmation et politiques financieres (te/ppf)», le participant sera autorise a s'y consacrer a mi-temps, sans etre decharge de ses fonctions actuelles et disposera de l'equipement (materiel et logiciels) indique ci-dessous;non_sensible;;
+bureau;sensible;TELEPHONE;ambigu (téléphone de bureau), à vérifier sur planche
+au;non_sensible;;fin de période « du … au »
+repondant(e)(s);sensible;NOM;
+date et lieu de naissance;sensible;DATE_NAISSANCE;composite date + lieu -> DATE_NAISSANCE
+numero;neutre;;ambigu, à vérifier sur planche
+lieu et date de naissance;sensible;DATE_NAISSANCE;composite date + lieu -> DATE_NAISSANCE
+ville de naissance;sensible;LIEU_NAISSANCE;
+personne a mobilite reduite;neutre;;
+envoyez le tout a;non_sensible;;
+@;sensible;EMAIL;
+informations importantes concernant cette personne;neutre;;
+employeur;non_sensible;;organisation
+souhaitez-vous que votre jeune frequente l'ecole d'un autre quartier en 2019-2020? si oui. veuillez inscrire l'ecole ainsi que la raison de cette demande;non_sensible;;
+nom de l'employeur;non_sensible;;organisation
+adresse du siege social;non_sensible;;organisation
+□ pour les auditeur rice's de nationalite etrangere, une piece attestant de la situation reguliere;non_sensible;;
+document obtenu pour verifier la date de naissance;non_sensible;;
+nom / prenom;sensible;NOM;composite nom + prénom -> NOM
+14a. no de securite sociale americaine (citoyens americains/residents permanents aux etats-unis);sensible;NIR;n° de sécurité sociale étranger
+validation par pole emploi;non_sensible;;
+b) adresse professionnelle et coordonnees detaillees (rue, numero, ville, pays, code postal);sensible;ADRESSE;adresse professionnelle de la personne
+date et lieu de naissance (jj/mm/aaaa);sensible;DATE_NAISSANCE;composite date + lieu -> DATE_NAISSANCE
+signature (obligatoire);neutre;;signature hors V1
+activite en quartiers prioritaires de la politique de la ville;non_sensible;;
+code postal ville;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+lieu, date;neutre;;lieu de signature
+epouse;sensible;NOM;
+lieu / pays;neutre;;
+nom - prenom;sensible;NOM;composite nom + prénom -> NOM
+date et signature;neutre;;signature hors V1
+nom du donateur;sensible;NOM;personne physique
+nom du responsable ou nom de l'enseignant (e);sensible;NOM;personne physique
+ou?;neutre;;
+no national;sensible;NIR;n° national d'identification
+prenom et nom du representant legal;sensible;NOM;composite nom + prénom -> NOM
+genre rue/rang/route;sensible;ADRESSE;
+mr/mme;sensible;NOM;valeur = nom
+adresse privee et telephone;sensible;ADRESSE;composite, adresse en premier
+telephone 06/ 201 91/ 21/ 41 qualite;non_sensible;;la clé contient elle-même un téléphone (fusion OCR de XFUND), valeur = qualité
+no avs;sensible;NIR;n° de sécurité sociale suisse
+numero de registre national;sensible;NIR;n° national d'identification belge
+desirez-vous le telephone;non_sensible;;
+ville et code postal;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+motif de l'entree;non_sensible;;
+npa/localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+que dois-je faire avec ce formulaire ?;non_sensible;;
+lieu de naissance ville;sensible;LIEU_NAISSANCE;
+adresse mel;sensible;EMAIL;
+pays ou etat/region ou departement/commune ou ville;sensible;VILLE;rappel prime
+carte no;neutre;;
+no de circuit;neutre;;
+our;non_sensible;;
+telecopieur (bureau);sensible;TELEPHONE;
+no de rr;neutre;;
+no de c.p;neutre;;
+prenom usuel (tel qu'il figurera sur le tableau public des membres de l'ordre);sensible;PRENOM;
+travail;sensible;TELEPHONE;
+3. no de l'avis de recrutement (le cas echeant);neutre;;
+6. autres noms utilises;sensible;NOM;
+nom de l'editeur et version du logiciel financier de tenue de la comptabilite de la collectivite;non_sensible;;
+personne a contacter;sensible;NOM;personne physique
+contact en cas d'urgence;sensible;NOM;personne physique
+nom et lieu de l'etablissement;non_sensible;;organisation
+reference(s) du/des permis d'environnement;non_sensible;;
+date de la signature;non_sensible;;
+nif ou cin;sensible;NUM_FISCAL;
+nom d'un parent;sensible;NOM;
+ville / code postal;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+monsieur prenom nom;sensible;NOM;
+chef du service (precisez) (ou directeur);sensible;NOM;personne physique
+prenom et sexe;sensible;PRENOM;
+prenom, nom et titre;sensible;NOM;
+autres coordonnees (reseaux sociaux, pages associees, etc.);neutre;;
+besoins supplementaires;non_sensible;;
+(nom et adresse de l'employeur);non_sensible;;organisation
+no carte club;neutre;;
+no licence;neutre;;
+nom, prenom et annee de naissance de l'enfant/des enfants;sensible;NOM;
+domicile dans le canton de fribourg depuis le;non_sensible;;
+no. de carte affiliation;neutre;;
+id;neutre;;
+responsable;sensible;NOM;personne physique
+no registre national;sensible;NIR;n° national d'identification belge
+domicile res ., bat ., no, voie, lieu-dit;sensible;ADRESSE;
+denomination commerciale;non_sensible;;
+agissant au nom de;sensible;NOM;
+numero d'onss;non_sensible;;n° employeur
+ville d'etude;neutre;;
+date et lieu de naissance le;sensible;DATE_NAISSANCE;composite date + lieu -> DATE_NAISSANCE
+npa + localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+[signature];neutre;;signature hors V1
+[nom du bailleur];sensible;NOM;
+etudiants;non_sensible;;
+personnel;non_sensible;;
+nom du service;non_sensible;;
+numero neph (numero d'enregistrement prefectoral);sensible;NUM_PIECE_ID;n° de permis de conduire
+responsable du projet;sensible;NOM;
+signature parent;neutre;;signature hors V1
+direction;non_sensible;;
+adresse de l'organisme;non_sensible;;organisation
+ville et code postal de l'organisme;non_sensible;;organisation
+numero de telephone de l'organisme;non_sensible;;organisation
+adresse du courrier electronique de l'organisme;non_sensible;;organisation
+adresse du site web de l'organisme;non_sensible;;organisation
+n°;neutre;;
+adresse, ville;sensible;ADRESSE;
+nom et adresse de l'entreprise;non_sensible;;organisation
+nom des partenaires;sensible;NOM;
+votre enfant est autorise a rentrer seul a son domicile;non_sensible;;
+signature du (des) representant(s) legal (-aux) de l'enfant;neutre;;signature hors V1
+medecin de l'enfant;sensible;NOM;
+lieu et tel;sensible;TELEPHONE;composite
+signature de la direction;neutre;;signature hors V1
+nom du contact d'urgence (autre que le parent);sensible;NOM;
+description;non_sensible;;
+no de carte;neutre;;
+poste;sensible;TELEPHONE;extension téléphonique
+· je n'ai pas d'equipe et vous laisse le soin de m'inclure dans une equipe. mon handicap est;neutre;;donnée de santé hors taxonomie
+no d'employe;neutre;;
+procuration;non_sensible;;
+no.ecole;neutre;;
+autre nom de l'eleve;sensible;NOM;
+ville / municipalite;sensible;VILLE;
+no civique;sensible;ADRESSE;numéro de rue (Québec)
+indicateur du prive;non_sensible;;
+nom du mandataire ou de l'entreprise;sensible;NOM;rappel prime (mandataire = personne)
+nom de la personne assignee a l'inscription l;sensible;NOM;
+code postale / ville;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+m;neutre;;
+no postal/localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+lieu de deces;neutre;;hors taxonomie
+numero national;sensible;NIR;
+signature, precedee de la mention « lu et approuve »;neutre;;signature hors V1
+nom de la personne responsable;sensible;NOM;
+nom du verificateur comptable;sensible;NOM;
+npa localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+medecin traitant;sensible;NOM;
+nom de l'organisme de securite sociale;non_sensible;;organisation
+le no;neutre;;
+npa, localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+courriel general de l'organisation;non_sensible;;organisation
+esc;sensible;ADRESSE;escalier
+originaire de;sensible;VILLE;
+adresse de l'employeur;non_sensible;;organisation
+lieu d'origine;sensible;VILLE;
+code postal et localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+nom de l'enseigne;non_sensible;;
+lieu et date de la demande;non_sensible;;
+monsieur;sensible;NOM;
+no de compte/depot;sensible;IBAN;n° de compte bancaire
+adresse email de reception des candidatures;non_sensible;;organisation
+ou adresse url directe de reponse (si option choisie);non_sensible;;organisation
+personne a contacter en cas d'urgence;sensible;NOM;
+j'autorise mon enfant a regagner seul le domicile;non_sensible;;
+natel;sensible;TELEPHONE;portable (Suisse)
+par mail;sensible;EMAIL;
+telephone (professionnel/lieu d'etudes);sensible;TELEPHONE;téléphone professionnel de la personne
+fonction et realisations;non_sensible;;
+courriel secondaire;sensible;EMAIL;
+adresse professionnelle ou du lieu d'etudes;sensible;ADRESSE;adresse professionnelle de la personne
+adresse du site internet de l'institution ou le dernier diplome a ete obtenu;non_sensible;;organisation
+nom et qualite du prepose;sensible;NOM;
+adresse couriel;sensible;EMAIL;
+auteur(s);sensible;NOM;
+nom(s) et nationalite(s) co-producteur(s) prevus;sensible;NOM;
+no d'immatriculation;neutre;;
+adresse principale no;sensible;ADRESSE;
+voie;sensible;ADRESSE;
+au_;non_sensible;;
+carte d'identite de l'etudiant(e) ou numero d'inscription (le cas echeant);sensible;NUM_PIECE_ID;rappel prime
+nom du responsable (veuillez ecrire en majuscules);sensible;NOM;
+nom du service intervenant a domicile;non_sensible;;organisation
+personne a prevenir en cas d'urgence;sensible;NOM;
+point de ramassage «nom du quartier ou de l'arret>;neutre;;
+(prenom, nom),;sensible;NOM;composite nom + prénom -> NOM
+(prenom et nom);sensible;NOM;composite nom + prénom -> NOM
+"experience en realisation documentaire (titres et durees des productions; annee de production; fonction exercee par le/la candidat/e dans la production; appartenance a un groupe de production independante)";non_sensible;;
+date et signature du demandeur-euse;neutre;;signature hors V1
+date et signature du-de la directeur-trice du mas edd-bat;neutre;;signature hors V1
+ile-de-france;neutre;;
+depose a la commune de;sensible;VILLE;accord règle / LLM
+domicilie(e) a;sensible;VILLE;
+ne(e) a;sensible;LIEU_NAISSANCE;
+autre courriel;sensible;EMAIL;
+numero rpps;neutre;;
+position;non_sensible;;
+date et lieu;neutre;;lieu de signature
+no d'inscription;neutre;;
+no de reference;neutre;;
+no d'immatriculation (1);neutre;;
+religion;neutre;;donnée sensible hors taxonomie
+commune d'origine;sensible;VILLE;
+no d'assure;neutre;;ambigu (n° d'assuré social ?)
+liberation;non_sensible;;
+no de telephone de l'institution financiere __;non_sensible;;organisation
+no de transit;non_sensible;;code d'agence bancaire
+no de folio;sensible;IBAN;n° de compte bancaire (Canada)
+nom du/de la donateur (trice);sensible;NOM;
+ville/prov;sensible;VILLE;
+vos coordonnees;sensible;ADRESSE;rappel prime
+ville,;sensible;VILLE;
+prenom et nom;sensible;NOM;composite nom + prénom -> NOM
+nom de votre employeur;non_sensible;;organisation
+adresse (siege social);non_sensible;;organisation
+derniere ecole frequentee;non_sensible;;
+adresse de l'ecole;non_sensible;;organisation
+chez;sensible;NOM;
+· commune;sensible;VILLE;
+section particuliere;non_sensible;;
+point de montee;neutre;;
+point de descente;neutre;;
+nom et fonction du contact referent;sensible;NOM;
+adresse (# et rue, ville, province);sensible;ADRESSE;
+numero pnce si c'est votre premier cours un numero pnce vous sera remis suite a votre certification;neutre;;
+monitrice;sensible;NOM;personne physique
+si vous etes en situation de handicap, indiquez lequel;neutre;;donnée de santé hors taxonomie
+arrondissement de naissance (paris, lyon et marseille);sensible;LIEU_NAISSANCE;
+crn;neutre;;
+domicile fiscal ou siege social;sensible;ADRESSE;rappel prime (domicile d'une personne)
+ville du rc;non_sensible;;organisation
+academie de;non_sensible;;
+departement ou pays;neutre;;
+code postal + commune;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
+numero du registre national;sensible;NIR;n° national d'identification belge
+nom et adresse de l'institution;non_sensible;;organisation
+nr;neutre;;
+motifs;non_sensible;;
+depuis quelle date residez-vous a cette adresse ?;non_sensible;;
+nom du responsable (signataire);sensible;NOM;
+duree de l'experience dans la fonction;non_sensible;;
+signature du participant;neutre;;signature hors V1
+no postal;sensible;CODE_POSTAL;
+responsable legal de;sensible;NOM;
+signature du responsable legal;neutre;;signature hors V1
+signature du jeune;neutre;;signature hors V1
+je soussigne (e) madame/monsieur;sensible;NOM;
+numero de la carte;neutre;;
+lien;neutre;;
+numero de telephone au travail;sensible;TELEPHONE;
+district;neutre;;
+lien avec le membre;neutre;;
+noms, prenoms/raison sociale;sensible;NOM;
+rempli par;sensible;NOM;
+personne en charge du dossier;sensible;NOM;
+code postal (si france);sensible;CODE_POSTAL;
+formulaire a transmettre;non_sensible;;
+numero d'identification (matricule);neutre;;
+pour les patients en prevention secondaire, veuillez indiquer le diagnostic cardiaque;neutre;;échantillon : donnée de santé hors taxonomie
+courrier electronique (de l'institution);non_sensible;;échantillon : organisation
+1 - numero de serie (17 caracteres frappes sur la carrosserie);neutre;;échantillon : identifiant indirect (véhicule)
+docteur (ou monsieur);sensible;NOM;échantillon : valeur = nom d'une personne
+entree en fonction possible le;non_sensible;;date hors naissance
+ville _;sensible;VILLE;

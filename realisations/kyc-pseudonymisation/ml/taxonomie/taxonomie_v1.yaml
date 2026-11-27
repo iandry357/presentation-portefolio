@@ -1,0 +1,59 @@
+# Taxonomie KYC — source unique des catégories (étiquettes zero-shot, évaluation, futur entraînement).
+# Toute modification de code, de famille ou de correspondance = nouvelle version (nouveau fichier).
+version: "1"
+date: "2026-11-27"
+
+# Familles : regroupements pour les cibles du cahier (rappel >= 0,90 sur nom / adresse / date).
+familles:
+  nom:         {libelle: "Nom",          cible_rappel: 0.90}
+  date:        {libelle: "Date",         cible_rappel: 0.90}
+  adresse:     {libelle: "Adresse",      cible_rappel: 0.90}
+  contact:     {libelle: "Contact",      cible_rappel: null}
+  identifiant: {libelle: "Identifiants", cible_rappel: null}
+
+# Codes : famille, libellé, étiquette GLiNER (anglais), détecteur principal (section 4 du cahier).
+codes:
+  NOM:            {famille: nom,         libelle: "Nom",                        gliner: "last name",                 detecteur: gliner}
+  PRENOM:         {famille: nom,         libelle: "Prénom",                     gliner: "first name",                detecteur: gliner}
+  DATE_NAISSANCE: {famille: date,        libelle: "Date de naissance",          gliner: "date of birth",             detecteur: gliner+regle}
+  LIEU_NAISSANCE: {famille: adresse,     libelle: "Lieu de naissance",          gliner: "place of birth",            detecteur: gliner}
+  ADRESSE:        {famille: adresse,     libelle: "Adresse (rue et numéro)",    gliner: "street address",            detecteur: gliner}
+  CODE_POSTAL:    {famille: adresse,     libelle: "Code postal",                gliner: "postal code",               detecteur: gliner+regle}
+  VILLE:          {famille: adresse,     libelle: "Ville",                      gliner: "city",                      detecteur: gliner}
+  TELEPHONE:      {famille: contact,     libelle: "Téléphone",                  gliner: "phone number",              detecteur: regle+gliner}
+  EMAIL:          {famille: contact,     libelle: "Courriel",                   gliner: "email address",             detecteur: regle+gliner}
+  IBAN:           {famille: identifiant, libelle: "IBAN",                       gliner: "iban",                      detecteur: regle+validateur}
+  NIR:            {famille: identifiant, libelle: "N° de sécurité sociale",     gliner: "social security number",    detecteur: regle+validateur}
+  NUM_PIECE_ID:   {famille: identifiant, libelle: "N° de pièce d'identité",     gliner: "identity document number",  detecteur: regle+validateur}
+  NUM_FISCAL:     {famille: identifiant, libelle: "N° fiscal (NIF, CRS/FATCA)", gliner: "tax identification number", detecteur: regle+gliner}
+
+# Statuts d'annotation des clés XFUND (la valeur hérite du statut de sa clé).
+#   sensible     : valeur à masquer (code obligatoire)
+#   non_sensible : masquer la valeur = sur-masquage
+#   neutre       : quasi-identifiant hors taxonomie (nationalité, sexe, profession, signature, pays) : ni fuite ni sur-masquage
+statuts_annotation: [sensible, non_sensible, neutre]
+
+# Correspondances des jeux externes vers les codes. Étiquette absente des deux listes = ignorée et signalée.
+correspondances:
+  ai4privacy:
+    GIVENNAME:        PRENOM
+    SURNAME:          NOM
+    STREET:           ADRESSE
+    BUILDINGNUM:      ADRESSE          # fusionné avec STREET si contigu
+    ZIPCODE:          CODE_POSTAL
+    CITY:             VILLE
+    TELEPHONENUM:     TELEPHONE
+    EMAIL:            EMAIL
+    DATE:             DATE_NAISSANCE   # pas de distinction naissance dans ai4privacy : évaluation au niveau de la famille « date »
+    IDCARDNUM:        NUM_PIECE_ID
+    PASSPORTNUM:      NUM_PIECE_ID
+    DRIVERLICENSENUM: NUM_PIECE_ID
+    SOCIALNUM:        NIR              # formats non français : validateur non applicable, GLiNER seul
+    TAXNUM:           NUM_FISCAL
+  ai4privacy_ignorees:
+    CREDITCARDNUMBER: "hors formulaire KYC ; non évalué"
+    TIME:             "non identifiant"
+    TITLE:            "civilité, non identifiante"
+    AGE:              "quasi-identifiant hors taxonomie"
+    SEX:              "quasi-identifiant hors taxonomie"
+    GENDER:           "quasi-identifiant hors taxonomie"
