@@ -20,7 +20,14 @@ def convertir(tax: dict) -> tuple[list, dict]:
         for s in sorted(ex["spans"], key=lambda s: (s["start"], s["end"])):
             etiquette, debut, fin = s["label"], s["start"], s["end"]
             if etiquette not in corresp:
-                (stats["ignorees"] if etiquette in ignorees else stats["inconnues"])[etiquette] += 1
+                if etiquette not in ignorees:
+                    stats["inconnues"][etiquette] += 1
+                    continue
+                stats["ignorees"][etiquette] += 1
+                if 0 <= debut < fin <= len(texte) and (not s.get("value") or texte[debut:fin] == s["value"]):
+                    # gardée au statut neutre : une détection posée dessus n'est ni un vrai ni un faux positif
+                    entites.append({"debut": debut, "fin": fin, "texte": texte[debut:fin], "code": None,
+                                    "famille": None, "statut": "neutre", "origine": f"ai4privacy:{etiquette}"})
                 continue
             if not (0 <= debut < fin <= len(texte)) or (s.get("value") and texte[debut:fin] != s["value"]):
                 stats["spans_incoherents"] += 1

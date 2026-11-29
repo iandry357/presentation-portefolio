@@ -8,6 +8,7 @@ services:
       - PYTHONUNBUFFERED=1
     volumes:
       - ../scripts:/app/scripts
+      - ../ml:/app/ml
       - ../data:/app/data
       - kyc_cache:/root/.cache
       - kyc_paddlex:/root/.paddlex
