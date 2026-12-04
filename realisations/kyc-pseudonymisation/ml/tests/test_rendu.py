@@ -35,6 +35,17 @@ def test_etiquette_dans_l_aplat_seulement():
     assert (a[:, 200:] == 255).all() and (a[40:, :] == 255).all()
 
 
+def test_etiquette_pseudonyme_par_span():
+    # K4a : le pseudonyme fourni pour le span de la zone remplace « [CODE] » ; span absent -> « [CODE] »
+    image = Image.new("RGB", (220, 50), (255, 255, 255))
+    zs = [_zone([0, 0, 200, 40])]                    # span (0, 1)
+    code = np.array(rendre(image, zs))
+    pseudo = np.array(rendre(image, zs, etiquettes={(0, 1): "NOM_1"}))
+    autre = np.array(rendre(image, zs, etiquettes={(5, 9): "NOM_1"}))
+    assert (code != pseudo).any() and (code == autre).all()
+    assert (pseudo[:, 200:] == 255).all() and (pseudo[40:, :] == 255).all()
+
+
 def test_image_d_origine_intacte():
     image = Image.new("RGB", (20, 20), (255, 255, 255))
     rendre(image, [_zone([0, 0, 20, 20])])

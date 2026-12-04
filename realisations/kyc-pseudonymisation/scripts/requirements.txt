@@ -28,3 +28,6 @@ tqdm>=4.66
 # Configuration et tests (K2)
 pyyaml>=6.0
 pytest>=8.0
+
+# Table de correspondance chiffrée (K4b) : AES-256-GCM ; déjà présente en dépendance transitive (50.0.2)
+cryptography>=42

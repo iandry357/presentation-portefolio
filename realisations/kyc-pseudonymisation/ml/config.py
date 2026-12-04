@@ -91,8 +91,23 @@ RENDU_COMBLER_ECARTS = True            # K3b levier C : zones voisines d'une mê
                                        # elles) réunies, l'écart entre les deux est masqué
 RENDU_COULEUR = (0, 0, 0)              # aplat
 RENDU_COULEUR_ETIQUETTE = (255, 255, 255)
-RENDU_ETIQUETTE = True                 # « [CODE] » écrit dans l'aplat s'il tient (numérotation [NOM_1] en K4)
+RENDU_ETIQUETTE = True                 # « [CODE] » écrit dans l'aplat s'il tient ; « [NOM_1] » si le pseudonyme
+                                       # est fourni à rendre() (K4a)
 RENDU_ETIQUETTE_HAUTEUR = 0.7          # taille de police = part de la hauteur de la zone
+
+# Pseudonymisation (K4a, étape [5]) : même (famille, valeur normalisée) -> même pseudonyme dans le dossier ;
+# étiquette = code de la première occurrence + compteur par code, attribué dans l'ordre de lecture
+PSEUDO_FORMAT = "{code}_{n}"
+PSEUDO_TABLE_VERSION = 1               # version du format de la table exportée (chiffrée en K4b)
+
+# Table de correspondance chiffrée (K4b) : AES-256-GCM, identifiant du dossier en donnée authentifiée ;
+# fichier = TABLE_PREFIXE + nonce (12 octets) + chiffré ; un fichier par dossier, à part des documents
+TABLE_CLE_ENV = "KYC_CLE_TABLE"        # variable d'environnement : clé de 32 octets en base64 (jamais dans le code)
+TABLES_DIR_ENV = "KYC_TABLES_DIR"      # variable d'environnement : dossier des tables (volume séparé en Docker)
+TABLES_DIR_DEFAUT = ROOT / "data" / "tables"   # local, hors Git
+TABLE_PREFIXE = b"KYC1"                # version du format chiffré
+TABLE_EXTENSION = ".table"
+DOSSIER_ID_MOTIF = r"[a-z0-9][a-z0-9-]{0,63}"  # identifiant de dossier (UUID compris) : ni « / », ni « .. »
 
 # Règles de mise en page (K3c) : clé reconnue en début de ligne OCR -> valeur voisine
 LEXIQUE_CLES_FICHIER = ROOT / "ml" / "detection" / f"lexique_cles_v{TAXONOMIE_VERSION}.yaml"  # scripts/construire_lexique.py
@@ -125,4 +140,11 @@ MISE_EN_PAGE_RETRAIT_CLES_RECOUVREMENT = 0.8     # plus strict que pour les vale
 # Contrôle (K3d, étape [7]) : re-OCR de l'image rendue ; un mot relu couvert à au moins ce seuil par le masque des
 # aplats est écarté (étiquette « [CODE] », reste d'aplat) ; un fragment qui dépasse d'un aplat est gardé
 CONTROLE_SEUIL_APLAT = 0.5
+CONTROLE_ACTIF = True                  # K4c : contrôle par re-OCR fait par défaut par le service (≈ +2 s par page)
+
+# Service (K4c) : FastAPI, CPU ; images seules (PDF en backlog) ; aucune valeur en clair dans les réponses ni les journaux
+SERVICE_PORT = 8010                    # port OVH pressenti (backlog 14)
+SERVICE_FORMATS = {"PNG", "JPEG"}
+SERVICE_IMAGE_OCTETS_MAX = 10 * 1024 * 1024
+SERVICE_IMAGE_PIXELS_MAX = 40_000_000  # refus avant décodage (images piégées) ; XFUND ≈ 2,5 Mpx
 # ======================================================

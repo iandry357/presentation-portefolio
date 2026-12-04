@@ -33,16 +33,13 @@ from tqdm import tqdm
 from mesures_niveau_b import (COLONNES_CONTROLE, COLONNES_DIAGNOSTIC, agreger_controle, agreger_masquage, agreger_ocr,
                               diagnostiquer, mesurer_controle, mesurer_masquage, mesurer_ocr)
 from ml.alignement import zones as calculer_zones
+from ml.chaine import detections_service         # K4c : configuration de service, définie une seule fois dans ml/
 from ml.config import (GLINER_MODELE, GLINER_SEUIL, OCR_BOITES_MOTS, OCR_COTE_MAX, OCR_DET_PARAMS, OCR_DET_TAILLE, OCR_DET_VERSION,
                        OCR_REC_TAILLE, OCR_REC_VERSION, OCR_TOLERANCE_RANGEE, RENDU_MARGE_X, RENDU_MARGE_Y)
-from ml.config import MISE_EN_PAGE_ACTIVE, MISE_EN_PAGE_RETRAIT_ACTIF, MISE_EN_PAGE_RETRAIT_SCORE_MAX
+from ml.config import MISE_EN_PAGE_ACTIVE
 from ml.config import CONTROLE_SEUIL_APLAT, RENDU_ETIQUETTE
 from ml.controle import controler
 from ml.detection.contrat import Detection
-from ml.detection.mise_en_page import detecter as detecter_mise_en_page
-from ml.detection.mise_en_page import filtrer_non_sensibles
-from ml.detection.regles import detecter as detecter_regles
-from ml.fusion.union import fusionner
 from ml.ocr import Ligne, MoteurOCR, lire_document
 from ml.rendu import masque, rendre
 from ml.taxonomie import charger_taxonomie
@@ -111,19 +108,6 @@ def charger_gliner(split: str, image: str) -> list[Detection]:
     if not chemin.exists():
         raise SystemExit(f"Détections GLiNER absentes du cache : {chemin} (lancer d'abord --etape detecter)")
     return [Detection(**d) for d in json.loads(chemin.read_text(encoding="utf-8"))["detections"]]
-
-
-def detections_service(doc_ocr: dict, gliner: list[Detection], tax: dict) -> list[Detection]:
-    """Configuration retenue en K2 : règles ∪ GLiNER au seuil de service ; K3c : GLiNER filtré par la règle [3]
-    (valeurs de clés non sensibles), ∪ règle de mise en page [1] ; fusion par union."""
-    texte = doc_ocr["texte"]
-    gl = [g for g in gliner if g.score >= GLINER_SEUIL]
-    if MISE_EN_PAGE_RETRAIT_ACTIF:
-        gl = filtrer_non_sensibles(gl, doc_ocr, score_max=MISE_EN_PAGE_RETRAIT_SCORE_MAX)
-    brutes = detecter_regles(texte, tax) + gl
-    if MISE_EN_PAGE_ACTIVE:
-        brutes += detecter_mise_en_page(doc_ocr, tax)
-    return fusionner(texte, brutes)
 
 
 def splits_autorises(args, etape: str) -> list[str]:

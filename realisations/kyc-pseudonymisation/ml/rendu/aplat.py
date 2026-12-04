@@ -32,8 +32,10 @@ def _police(taille: int):
         return ImageFont.load_default()
 
 
-def rendre(image: Image.Image, zones: list[Zone], etiquette: bool = RENDU_ETIQUETTE) -> Image.Image:
-    """Copie de l'image avec un aplat sur chaque zone (mêmes pixels que `masque`)."""
+def rendre(image: Image.Image, zones: list[Zone], etiquette: bool = RENDU_ETIQUETTE,
+           etiquettes: dict[tuple[int, int], str] | None = None) -> Image.Image:
+    """Copie de l'image avec un aplat sur chaque zone (mêmes pixels que `masque`).
+    etiquettes : {(debut, fin) -> pseudonyme} (Registre.etiquettes, K4a) ; sinon, ou span absent, « [CODE] »."""
     sortie = image.convert("RGB")
     dessin = ImageDraw.Draw(sortie)
     largeur, hauteur = sortie.size
@@ -43,7 +45,7 @@ def rendre(image: Image.Image, zones: list[Zone], etiquette: bool = RENDU_ETIQUE
             continue
         dessin.rectangle([x0, y0, x1 - 1, y1 - 1], fill=RENDU_COULEUR)
         if etiquette:
-            texte = f"[{z.code}]"
+            texte = f"[{(etiquettes or {}).get((z.debut, z.fin), z.code)}]"
             police = _police(max(8, int((y1 - y0) * RENDU_ETIQUETTE_HAUTEUR)))
             g = dessin.textbbox((0, 0), texte, font=police)
             if g[2] - g[0] <= x1 - x0 and g[3] - g[1] <= y1 - y0:

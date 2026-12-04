@@ -67,3 +67,11 @@ def test_etiquette_collee_a_l_intitule_isolee():
     assert ecartes == 1 and [l.texte for l in lignes] == ["Ville:"]
     lignes, _ = lignes_hors_aplats([Ligne("Adresse[VII", [0, 0, 120, 20], 1.0)], np.zeros((30, 200), dtype=bool))
     assert lignes[0].texte == "Adresse [VII"
+
+
+def test_etiquette_numerotee_isolee():
+    # K4a : « Nom:[NOM_12] » redécoupé en « Nom: » (0-37 px) et « [NOM_12] » (46-120 px, sur l'aplat)
+    m = np.zeros((30, 200), dtype=bool)
+    m[0:20, 45:135] = True
+    lignes, ecartes = lignes_hors_aplats([Ligne("Nom:[NOM_12]", [0, 0, 120, 20], 1.0)], m)
+    assert ecartes == 1 and [l.texte for l in lignes] == ["Nom:"]

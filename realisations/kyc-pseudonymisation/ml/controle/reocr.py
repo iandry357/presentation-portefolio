@@ -14,7 +14,8 @@ from ml.config import CONTROLE_SEUIL_APLAT
 from ml.detection.contrat import Detection
 from ml.ocr import Ligne, decouper, document_ocr
 
-ETIQUETTE = re.compile(r"\[[A-Z_]*\]?")     # étiquette du rendu, éventuellement tronquée par l'OCR (« [VII »)
+ETIQUETTE = re.compile(r"\[[A-Z0-9_]*\]?")  # étiquette du rendu (« [NOM] », « [NOM_1] » depuis K4a), éventuellement
+                                            # tronquée par l'OCR (« [VII »)
 
 
 @dataclass
