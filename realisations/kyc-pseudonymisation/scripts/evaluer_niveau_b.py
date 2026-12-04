@@ -1,5 +1,6 @@
 """
-K3 — Évaluation du niveau B (bout en bout sur images XFUND-fr) : OCR, détection, alignement, rendu, mesure.
+K3 — Évaluation du niveau B (bout en bout sur images XFUND-fr) : OCR, détection, alignement, rendu, mesure ;
+K4d — seconde passe guidée par le contrôle (train seulement).
 
 Étapes :
   ocr        OCR RapidOCR de chaque formulaire (train et val), mis en cache (data/ocr/k3/<split>/<image>.json) ;
@@ -14,8 +15,16 @@ K3 — Évaluation du niveau B (bout en bout sur images XFUND-fr) : OCR, détect
              data/predictions/k3_controle/) ; fuite relue (R1), croisement avec la fuite par couverture, rappel du
              contrôle, alertes par page ; diagnostic data/reports/k3_controle_<split>.csv
   rendre     images pseudonymisées (aplats) des premiers formulaires + zones en JSON (data/rendus/k3/<split>/)
+  seconde_passe
+             K4d-1 : contrôle de la passe 1 (caches de « controler »), alertes sélectionnées selon chaque variante de
+             VARIANTES_K4D, réalignées sur les mots relus (marge de service), aplats ajoutés au premier rendu ;
+             fuite par couverture, sur-masquage, clés liées / autre texte, puis relecture du nouveau rendu (cache
+             data/ocr/k4d/, par empreinte des zones) et fuite relue ; train seulement (val non remesuré, même avec
+             --val) ; rapport data/reports/k4d_seconde_passe.{md,json}, fuites relues restantes dans
+             data/reports/k4d_seconde_passe_train.csv
 
-Val est réservé à la mesure finale de K3d : « evaluer », « controler » et « rendre » ne le traitent qu'avec --val.
+Val est réservé à la mesure finale de K3d : « evaluer », « controler » et « rendre » ne le traitent qu'avec --val ;
+« seconde_passe » ne le traite jamais.
 
 Usage (depuis realisations\\kyc-pseudonymisation\\scripts) :
   docker compose run --rm explore python scripts/evaluer_niveau_b.py --etape ocr
@@ -38,7 +47,7 @@ from ml.config import (GLINER_MODELE, GLINER_SEUIL, OCR_BOITES_MOTS, OCR_COTE_MA
                        OCR_REC_TAILLE, OCR_REC_VERSION, OCR_TOLERANCE_RANGEE, RENDU_MARGE_X, RENDU_MARGE_Y)
 from ml.config import MISE_EN_PAGE_ACTIVE
 from ml.config import CONTROLE_SEUIL_APLAT, RENDU_ETIQUETTE
-from ml.controle import controler
+from ml.controle import controler, selectionner
 from ml.detection.contrat import Detection
 from ml.ocr import Ligne, MoteurOCR, lire_document
 from ml.rendu import masque, rendre
@@ -74,6 +83,25 @@ PREDICTIONS_CONTROLE_DIR = ROOT / "data" / "predictions" / "k3_controle"
 CONTROLE_CSV = REPORTS_DIR / "k3_controle_{split}.csv"
 SEUIL_RELU = 0.5                       # R1 : part de la surface d'un mot de vérité recouverte par un mot relu
 ALNUM_MIN_RELU = 2                     # R1 : caractères alphanumériques minimaux d'un mot relu
+# K4d-1 : seconde passe guidée par le contrôle (train seulement ; val non remesuré)
+OCR_K4D_DIR = ROOT / "data" / "ocr" / "k4d"                  # relectures après seconde passe, une par empreinte de zones
+RAPPORT_K4D_JSON = REPORTS_DIR / "k4d_seconde_passe.json"
+RAPPORT_K4D_MD = REPORTS_DIR / "k4d_seconde_passe.md"
+SECONDE_PASSE_CSV = REPORTS_DIR / "k4d_seconde_passe_{split}.csv"
+VARIANTES_K4D = [                      # (nom, variante de ml.controle.selectionner, paramètres) ; V0 en premier
+    ("V0", "aucune", {}),
+    ("V1", "toutes", {}),
+    ("V2", "adjacentes", {}),
+    ("V3", "regles", {}),
+    ("V4-0.1", "score", {"score_min": 0.1}),
+    ("V4-0.3", "score", {"score_min": 0.3}),
+    ("V4-0.5", "score", {"score_min": 0.5}),
+    ("V4-0.7", "score", {"score_min": 0.7}),
+]
+FORMULAIRES_BRUIT = ["xfund_fr_train_3", "xfund_fr_train_7", "xfund_fr_train_53", "xfund_fr_train_90"]  # fuites
+                                       # relues de train dues à l'annotation (backlog 28) : comptées à part
+CRITERE_SUR_MASQUAGE_MAX = 0.01        # critère K4d : sur-masquage ≤ V0 + 1 pt
+CRITERE_CLES_LIEES_MAX = 0.01          # critère K4d : clés liées touchées ≤ V0 + 1 pt
 # ======================================================
 
 
@@ -138,6 +166,11 @@ def empreinte(objet) -> str:
     return hashlib.sha1(json.dumps(objet, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def empreinte_rendu(zs) -> str:
+    """Empreinte d'un rendu (zones et étiquetage) : clé des caches de relecture."""
+    return empreinte({"zones": [[round(v, 1) for v in z.boite] + [z.code] for z in zs], "etiquette": RENDU_ETIQUETTE})
+
+
 class MoteurEnCache:
     """Moteur OCR du contrôle : relit le cache préparé si son empreinte (zones et étiquettes du rendu) correspond,
     sinon lance RapidOCR (créé à la demande) sur l'image rendue et écrit le cache (lignes brutes, avant filtrage)."""
@@ -163,6 +196,34 @@ class MoteurEnCache:
             for l in lignes]}, ensure_ascii=False), encoding="utf-8")
         self.lus += 1
         return lignes
+
+
+class GlinerEnCache:
+    """GLiNER au seuil bas sur un texte relu, en cache (invalidé si le texte relu change) ; modèle chargé à la
+    demande."""
+
+    def __init__(self, forcer: bool, tax: dict):
+        self.forcer, self.tax, self.detecteur, self.inferes = forcer, tax, None, 0
+
+    def detecter(self, texte: str, chemin: Path) -> list[Detection]:
+        cle = empreinte(texte)
+        if chemin.exists() and not self.forcer:
+            cache = json.loads(chemin.read_text(encoding="utf-8"))
+            if cache.get("empreinte") == cle:
+                return [Detection(**x) for x in cache["detections"]]
+        if not texte.strip():
+            dets = []
+        else:
+            if self.detecteur is None:
+                from ml.detection.gliner import DetecteurGliner
+                self.detecteur = DetecteurGliner(GLINER_MODELE, self.tax)
+            dets = self.detecteur.detecter(texte, SEUIL_INFERENCE, garde_fou=False)
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_text(json.dumps({"empreinte": cle, "seuil_inference": SEUIL_INFERENCE,
+                                      "detections": [x.en_dict() for x in dets]}, ensure_ascii=False),
+                          encoding="utf-8")
+        self.inferes += 1
+        return dets
 
 
 # ---------- Rapport ----------
@@ -264,6 +325,27 @@ def sauver_rapport(section: str, resultat: dict):
     RAPPORT_JSON.write_text(json.dumps(rapport, ensure_ascii=False, indent=2), encoding="utf-8")
     RAPPORT_MD.write_text(rapport_markdown(rapport), encoding="utf-8")
     print(f"Rapport mis à jour : {RAPPORT_MD}")
+
+
+def rapport_seconde_passe_md(res: dict) -> str:
+    """Rapport K4d-1 (fichier à part du rapport K3)."""
+    c = res["critere"]
+    L = ["# K4d — Seconde passe guidée par le contrôle (train)", "",
+         f"Date {res['date']} ; {res['split']} : {res['pages']} formulaires, {res['n']} valeurs sensibles "
+         f"({res['n_hors_bruit']} hors bruit) ; val non remesuré. Rendu au couple de référence (marge x "
+         f"{res['reference']['marge_x']} px, X = {res['reference']['seuil_x']}) ; alertes retenues réalignées sur les "
+         f"mots relus avec la même marge. Critère : fuite relue en baisse par rapport à V0, sur-masquage ≤ V0 + "
+         f"{c['sur_masquage_max']}, clés liées touchées ≤ V0 + {c['cles_liees_max']}. Hors bruit = hors formulaires "
+         f"{', '.join(res['formulaires_bruit'])} (fuites dues à l'annotation, backlog 28).", ""]
+    L += _table(["variante", "sélection", "alertes retenues", "zones ajoutées / page", "pages modifiées",
+                 "fuite relue (n)", "IC 95 %", "fuite relue hors bruit (n)", "fuite par couverture (n)",
+                 "sur-masquage (n)", "clés liées touchées", "autre texte touché", "critère"],
+                [[v["nom"], f"{v['variante']} {v['params'] or ''}".strip(), v["alertes_retenues"],
+                  v["zones_par_page"], v["pages_modifiees"], f"{v['fuite_relue']} ({v['fuites_relues']})",
+                  v["ic95_fuite_relue"], f"{v['fuite_relue_hors_bruit']} ({v['fuites_relues_hors_bruit']})",
+                  f"{v['fuite_couverture']} ({v['fuites_couverture']})", f"{v['sur_masquage']} ({v['sur_masquees']})",
+                  v["cles_liees_touchees"], v["autre_texte_touche"], v["critere"]] for v in res["variantes"]])
+    return "\n".join(L)
 
 
 # ---------- Étapes ----------
@@ -414,32 +496,11 @@ def etape_controler(args):
     tax = charger_taxonomie()
     images = index_images()
     moteur = MoteurEnCache(args.forcer)
-    gliner = {"detecteur": None, "inferes": 0}
+    gliner = GlinerEnCache(args.forcer, tax)
     resultat = {"gliner": GLINER_MODELE, "seuil_gliner": GLINER_SEUIL, "seuil_aplat": CONTROLE_SEUIL_APLAT,
                 "seuil_relu": SEUIL_RELU, "alnum_min_relu": ALNUM_MIN_RELU,
                 "reference": {"marge_x": RENDU_MARGE_X, "marge_y": RENDU_MARGE_Y, "seuil_x": SEUIL_X_REF},
                 "limite": args.limite, "splits": {}}
-
-    def gliner_relu(texte: str, chemin: Path) -> list[Detection]:
-        """GLiNER au seuil bas sur le texte relu, en cache (invalidé si le texte relu change)."""
-        cle = empreinte(texte)
-        if chemin.exists() and not args.forcer:
-            cache = json.loads(chemin.read_text(encoding="utf-8"))
-            if cache.get("empreinte") == cle:
-                return [Detection(**x) for x in cache["detections"]]
-        if not texte.strip():
-            dets = []
-        else:
-            if gliner["detecteur"] is None:
-                from ml.detection.gliner import DetecteurGliner
-                gliner["detecteur"] = DetecteurGliner(GLINER_MODELE, tax)
-            dets = gliner["detecteur"].detecter(texte, SEUIL_INFERENCE, garde_fou=False)
-        chemin.parent.mkdir(parents=True, exist_ok=True)
-        chemin.write_text(json.dumps({"empreinte": cle, "seuil_inference": SEUIL_INFERENCE,
-                                      "detections": [x.en_dict() for x in dets]}, ensure_ascii=False),
-                          encoding="utf-8")
-        gliner["inferes"] += 1
-        return dets
 
     for split in splits_autorises(args, "controler"):
         docs = lire_jsonl(ANNOTATIONS_DIR / JEUX[split])[:args.limite]
@@ -452,13 +513,11 @@ def etape_controler(args):
             largeur, hauteur = image.size
             m = masque(zs, largeur, hauteur)
             stem = Path(d["image"]).stem
-            moteur.preparer(OCR_CONTROLE_DIR / split / f"{stem}.json",
-                            empreinte({"zones": [[round(v, 1) for v in z.boite] + [z.code] for z in zs],
-                                       "etiquette": RENDU_ETIQUETTE}))
+            moteur.preparer(OCR_CONTROLE_DIR / split / f"{stem}.json", empreinte_rendu(zs))
             chemin_gl = PREDICTIONS_CONTROLE_DIR / GLINER_MODELE / split / f"{stem}.json"
             r = controler(rendre(image, zs), m, moteur,
-                          lambda doc, chemin_gl=chemin_gl: detections_service(doc, gliner_relu(doc["texte"], chemin_gl),
-                                                                              tax))
+                          lambda doc, chemin_gl=chemin_gl: detections_service(
+                              doc, gliner.detecter(doc["texte"], chemin_gl), tax))
             mc = mesurer_controle(d, r.doc_ocr, r.zones, m, SEUIL_X_REF, SEUIL_RELU, ALNUM_MIN_RELU)
             mc["mots_ecartes"] = r.mots_ecartes
             diagnostic += mc.pop("diagnostic")
@@ -470,7 +529,7 @@ def etape_controler(args):
             w.writerows(diagnostic)
         a = agreger_controle(mesures)
         resultat["splits"][split] = a
-        print(f"{split} : re-OCR {moteur.lus} pages, GLiNER relu {gliner['inferes']} pages ; "
+        print(f"{split} : re-OCR {moteur.lus} pages, GLiNER relu {gliner.inferes} pages ; "
               f"diagnostic {len(diagnostic)} lignes -> {chemin_csv}")
         print(f"{split} : fuite relue {a['fuite_relue']} ({a['fuites_relues']}) {a['ic95_fuite_relue']}, "
               f"fuite par couverture {a['fuite_couverture']} ({a['fuites_couverture']}), croisement {a['croisement']}")
@@ -498,8 +557,114 @@ def etape_rendre(args):
         print(f"{split} : {len(docs)} rendus dans {RENDUS_DIR / split}")
 
 
+def _critere(v: dict, ref: dict) -> str:
+    """Critère K4d par rapport à V0 : fuite relue en baisse, sur-masquage et clés liées touchées ≤ +1 pt."""
+    if v is ref:
+        return "référence"
+    tenu = (v["fuites_relues"] < ref["fuites_relues"]
+            and v["sur_masquage"] - ref["sur_masquage"] <= CRITERE_SUR_MASQUAGE_MAX + 1e-9
+            and v["cles_liees_touchees"] - ref["cles_liees_touchees"] <= CRITERE_CLES_LIEES_MAX + 1e-9)
+    return "tenu" if tenu else "non tenu"
+
+
+def etape_seconde_passe(args):
+    """K4d-1 : seconde passe guidée par le contrôle, variantes VARIANTES_K4D mesurées sur train seulement."""
+    from PIL import Image
+    split = "train"
+    print("seconde_passe : train seulement (K4d : val non remesuré, --val et --splits ignorés)")
+    tax = charger_taxonomie()
+    images = index_images()
+    moteur_k3 = MoteurEnCache(args.forcer)       # relecture du rendu de la passe 1 (cache k3_controle)
+    moteur_k4d = MoteurEnCache(args.forcer)      # relecture du rendu après seconde passe (cache k4d, par empreinte)
+    gliner = GlinerEnCache(args.forcer, tax)
+    docs = lire_jsonl(ANNOTATIONS_DIR / JEUX[split])[:args.limite]
+    cumul = {nom: {"masquage": [], "controle": [], "alertes": 0, "zones": 0, "pages_modifiees": 0}
+             for nom, _, _ in VARIANTES_K4D}
+    diagnostic = []
+    for d in tqdm(docs, desc=f"seconde passe {split}"):
+        doc_ocr = charger_ocr(split, d["image"])
+        zs = calculer_zones(detections_service(doc_ocr, charger_gliner(split, d["image"]), tax),
+                            doc_ocr["mots"], RENDU_MARGE_X, RENDU_MARGE_Y)
+        image = Image.open(images[d["image"]])
+        largeur, hauteur = image.size
+        m1 = masque(zs, largeur, hauteur)
+        rendu1 = rendre(image, zs)
+        stem = Path(d["image"]).stem
+        moteur_k3.preparer(OCR_CONTROLE_DIR / split / f"{stem}.json", empreinte_rendu(zs))
+        chemin_gl = PREDICTIONS_CONTROLE_DIR / GLINER_MODELE / split / f"{stem}.json"
+        r = controler(rendu1, m1, moteur_k3,
+                      lambda doc, chemin_gl=chemin_gl: detections_service(
+                          doc, gliner.detecter(doc["texte"], chemin_gl), tax))
+        for nom, variante, params in VARIANTES_K4D:
+            selection = selectionner(r.alertes, r.zones, zs, variante, **params)
+            zs2 = calculer_zones(selection, r.doc_ocr["mots"], RENDU_MARGE_X, RENDU_MARGE_Y)
+            c = cumul[nom]
+            c["alertes"] += len(selection)
+            c["zones"] += len(zs2)
+            if zs2:
+                c["pages_modifiees"] += 1
+                m = masque(zs + zs2, largeur, hauteur)
+                cle = empreinte_rendu(zs + zs2)
+                moteur_k4d.preparer(OCR_K4D_DIR / split / f"{stem}_{cle[:12]}.json", cle)
+                doc_relu = controler(rendre(rendu1, zs2), m, moteur_k4d, lambda doc: []).doc_ocr
+            else:                                # rien d'ajouté : rendu et relecture de la passe 1
+                m, doc_relu = m1, r.doc_ocr
+            c["masquage"].append(mesurer_masquage(d, doc_ocr, m, SEUIL_X_REF, SEUIL_CONTACT, SEUIL_COUVERTURE))
+            mc = mesurer_controle(d, doc_relu, [], m, SEUIL_X_REF, SEUIL_RELU, ALNUM_MIN_RELU)
+            diagnostic += [{"variante": nom, **ligne} for ligne in mc.pop("diagnostic")]
+            c["controle"].append(mc)
+
+    variantes = []
+    for nom, variante, params in VARIANTES_K4D:
+        c = cumul[nom]
+        a_m = agreger_masquage(c["masquage"], cles=())
+        a_c = agreger_controle(c["controle"])
+        hors_bruit = [v for mc in c["controle"] for v in mc["valeurs"] if v["id"] not in FORMULAIRES_BRUIT]
+        frb = sum(v["fuite_relue"] for v in hors_bruit)
+        pages = len(c["controle"])
+        variantes.append({
+            "nom": nom, "variante": variante, "params": params, "alertes_retenues": c["alertes"],
+            "zones_par_page": round(c["zones"] / pages, 2) if pages else None, "pages_modifiees": c["pages_modifiees"],
+            "fuite_relue": a_c["fuite_relue"], "fuites_relues": a_c["fuites_relues"],
+            "ic95_fuite_relue": a_c["ic95_fuite_relue"],
+            "fuite_relue_hors_bruit": round(frb / len(hors_bruit), 4) if hors_bruit else None,
+            "fuites_relues_hors_bruit": frb,
+            "fuite_couverture": a_c["fuite_couverture"], "fuites_couverture": a_c["fuites_couverture"],
+            "sur_masquage": a_m["sur_masquage"], "sur_masquees": sum(mm["non_sensibles_touchees"] for mm in c["masquage"]),
+            "non_sensibles": a_m["non_sensibles"], "cles_liees_touchees": a_m["cles_liees_touchees"],
+            "autre_texte_touche": a_m["autre_texte_touche"]})
+    for v in variantes:
+        v["critere"] = _critere(v, variantes[0])
+
+    chemin_csv = Path(str(SECONDE_PASSE_CSV).format(split=split))
+    chemin_csv.parent.mkdir(parents=True, exist_ok=True)
+    with chemin_csv.open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["variante"] + COLONNES_CONTROLE, delimiter=";")
+        w.writeheader()
+        w.writerows(diagnostic)
+    pages = len(cumul[VARIANTES_K4D[0][0]]["controle"])
+    n = sum(len(mc["valeurs"]) for mc in cumul[VARIANTES_K4D[0][0]]["controle"])
+    n_hors_bruit = sum(1 for mc in cumul[VARIANTES_K4D[0][0]]["controle"] for v in mc["valeurs"]
+                       if v["id"] not in FORMULAIRES_BRUIT)
+    res = {"date": time.strftime("%Y-%m-%d %H:%M:%S"), "split": split, "pages": pages, "n": n,
+           "n_hors_bruit": n_hors_bruit, "limite": args.limite, "formulaires_bruit": FORMULAIRES_BRUIT,
+           "reference": {"marge_x": RENDU_MARGE_X, "marge_y": RENDU_MARGE_Y, "seuil_x": SEUIL_X_REF},
+           "critere": {"sur_masquage_max": CRITERE_SUR_MASQUAGE_MAX, "cles_liees_max": CRITERE_CLES_LIEES_MAX},
+           "relectures": moteur_k3.lus + moteur_k4d.lus, "variantes": variantes}
+    RAPPORT_K4D_JSON.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+    RAPPORT_K4D_MD.write_text(rapport_seconde_passe_md(res), encoding="utf-8")
+    print(f"{split} : {pages} formulaires, {n} valeurs sensibles ; relectures {res['relectures']}, "
+          f"GLiNER relu {gliner.inferes} pages ; fuites relues restantes -> {chemin_csv}")
+    for v in variantes:
+        print(f"  {v['nom']:7} alertes {v['alertes_retenues']:4} ; fuite relue {v['fuite_relue']} "
+              f"({v['fuites_relues']}, hors bruit {v['fuites_relues_hors_bruit']}) ; couverture "
+              f"{v['fuite_couverture']} ; sur-masquage {v['sur_masquage']} ; clés liées {v['cles_liees_touchees']} ; "
+              f"autre texte {v['autre_texte_touche']} ; {v['critere']}")
+    print(f"Rapport : {RAPPORT_K4D_MD}")
+
+
 ETAPES = {"ocr": etape_ocr, "detecter": etape_detecter, "evaluer": etape_evaluer, "controler": etape_controler,
-          "rendre": etape_rendre}
+          "rendre": etape_rendre, "seconde_passe": etape_seconde_passe}
 
 
 def main():

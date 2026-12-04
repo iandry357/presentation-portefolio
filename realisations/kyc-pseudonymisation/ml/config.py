@@ -142,6 +142,16 @@ MISE_EN_PAGE_RETRAIT_CLES_RECOUVREMENT = 0.8     # plus strict que pour les vale
 CONTROLE_SEUIL_APLAT = 0.5
 CONTROLE_ACTIF = True                  # K4c : contrôle par re-OCR fait par défaut par le service (≈ +2 s par page)
 
+# Seconde passe (K4d) : alertes du contrôle masquées à leur tour (ml/controle/seconde_passe.py) ; mesurée sur train
+# seulement (val non remesuré). K4d-1 : ÉCARTÉE, aucune variante ne tient le critère (clés liées touchées > +1 pt
+# partout ; toutes les alertes : 25 -> 18 fuites relues pour +4,3 pts de sur-masquage et +6,6 pts de clés liées) ;
+# code gardé désactivé pour la mesure, non branché dans le service
+SECONDE_PASSE_ACTIVE = False
+SECONDE_PASSE_VARIANTE = "adjacentes"  # aucune, toutes, adjacentes, regles, score
+SECONDE_PASSE_ECART_MAX = 1.0          # adjacentes : écart horizontal à un aplat de la passe 1, × hauteur de l'alerte
+SECONDE_PASSE_RECOUVREMENT_Y = 0.5     # adjacentes : part de la hauteur de l'alerte recouverte par l'aplat (même rangée)
+SECONDE_PASSE_SCORE_MIN = 0.5          # score : score minimal d'une alerte retenue
+
 # Service (K4c) : FastAPI, CPU ; images seules (PDF en backlog) ; aucune valeur en clair dans les réponses ni les journaux
 SERVICE_PORT = 8010                    # port OVH pressenti (backlog 14)
 SERVICE_FORMATS = {"PNG", "JPEG"}
