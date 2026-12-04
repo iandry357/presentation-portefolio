@@ -74,3 +74,25 @@ def test_nif_contexte():
 def test_piece_id_contexte():
     assert textes("Passeport n° 12AB34567", "NUM_PIECE_ID") == ["12AB34567"]
     assert textes("Référence 12AB34567", "NUM_PIECE_ID") == []
+
+
+# ---------- K3c [2] : règles tolérantes aux erreurs d'OCR ----------
+def test_telephone_colle_a_un_mot():
+    assert textes("Tél. portable06 56 74 38 99", "TELEPHONE") == ["06 56 74 38 99"]
+
+
+def test_email_espace():
+    assert textes("Votre courriel A @ h o t . c o m merci", "EMAIL") == ["A @ h o t . c o m"]
+    assert textes("Mail: Tya @hotmail. com", "EMAIL") == ["Tya @hotmail. com"]
+
+
+def test_chiffres_lus_un_a_un():
+    t = "4 3 2 5 6 7 8 2 8 9 3 3 1 2 3"
+    (d,) = [d for d in detecter(t) if d.source == "regle:chiffres_espaces"]
+    assert (d.texte, d.code) == (t, "NIR")
+    assert [d for d in detecter("06 12 34 56 78") if d.source == "regle:chiffres_espaces"] == []
+
+
+def test_date_separateur_lu_comme_un():
+    assert textes("Né(e) le 12/1011992", "DATE_NAISSANCE") == ["12/1011992"]
+    assert textes("le 1211211994", "DATE_NAISSANCE") == ["1211211994"]

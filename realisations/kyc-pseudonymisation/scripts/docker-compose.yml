@@ -10,6 +10,7 @@ services:
       - ../scripts:/app/scripts
       - ../ml:/app/ml
       - ../data:/app/data
+      - ../pipeline:/app/pipeline:ro      # K3c : REGLES et normalisation des clés, annotations (lecture seule)
       - kyc_cache:/root/.cache
       - kyc_paddlex:/root/.paddlex
     deploy:

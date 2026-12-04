@@ -1,7 +1,8 @@
 """
 XFUND-fr -> format d'annotation unique.
 Chaque valeur (answer) hérite du statut / code de sa clé (question, via les liens XFUND) ;
-valeurs isolées tranchées à la main sur le split de contrôle ; cases à cocher et ponctuation exclues.
+valeurs isolées tranchées à la main sur le split de contrôle ; cases à cocher et ponctuation exclues ;
+convention F1 (K3c) : une valeur sans donnée personnelle (« rien », gabarit « jj/mm/aaaa »…) passe en neutre.
 """
 import csv
 import re
@@ -10,9 +11,9 @@ from pathlib import Path
 
 from pipeline.collectors import xfund
 from pipeline.config import (CLES_CSV, CSV_ENCODAGE, CSV_SEPARATEUR, ECRITURE_CHAMPS_CSV,
-                             ECRITURE_FORMULAIRES_CSV, MOTIF_NON_TEXTE, VALEURS_ISOLEES_CSV,
-                             XFUND_SPLIT_CONTROLE)
-from pipeline.transformation.taxonomie import famille, normaliser_cle
+                             ECRITURE_FORMULAIRES_CSV, MOTIF_NON_TEXTE, VALEURS_ISOLEES_CSV, VIDES_ALNUM_MIN,
+                             VIDES_CASES, VIDES_ENUMERATION, VIDES_MOTS, XFUND_SPLIT_CONTROLE)
+from pipeline.transformation.taxonomie import famille, normaliser_cle, sans_accents
 
 
 # ---------- CSV d'annotation ----------
@@ -52,6 +53,23 @@ def est_non_texte(texte: str) -> bool:
     return bool(re.match(MOTIF_NON_TEXTE, texte))
 
 
+def vide_de_sens(valeur: str) -> str | None:
+    """Convention F1 : nom du motif si la valeur ne porte aucune donnée personnelle, sinon None."""
+    if any(c in VIDES_CASES for c in valeur):
+        return "case_option"
+    if sum(c.isalnum() for c in valeur) < VIDES_ALNUM_MIN:
+        return "trop_court"
+    if re.match(VIDES_ENUMERATION, valeur):
+        return "enumeration"
+    t = sans_accents(valeur).lower()
+    lettres = set(re.sub(r"[^a-z]", "", t))
+    if not re.search(r"\d", t) and lettres == {"j", "m", "a"}:
+        return "gabarit_date"
+    if re.sub(r"[\W_]+", " ", t).strip() in VIDES_MOTS:
+        return "mot_vide"
+    return None
+
+
 def texte_et_mots(doc: dict) -> tuple[str, list, dict]:
     """Texte du formulaire (mots joints par une espace, champs par un saut de ligne), mots avec span et boîte,
     et {id_champ: (debut, fin)}. Le texte est reconstruit depuis les mots pour un alignement exact."""
@@ -81,7 +99,8 @@ def texte_et_mots(doc: dict) -> tuple[str, list, dict]:
 def convertir(split: str, liste: list, tax: dict, annotations: dict) -> tuple[list, dict]:
     controle = split == XFUND_SPLIT_CONTROLE
     stats = {"valeurs": 0, "exclues_non_texte": 0, "isolees": 0, "cles_non_annotees": Counter(),
-             "isolees_non_tranchees": 0, "statuts": Counter(), "codes": Counter(), "ecritures": Counter()}
+             "isolees_non_tranchees": 0, "vides_de_sens_f1": Counter(), "statuts": Counter(), "codes": Counter(),
+             "ecritures": Counter()}
     docs = []
 
     for d in liste:
@@ -119,6 +138,11 @@ def convertir(split: str, liste: list, tax: dict, annotations: dict) -> tuple[li
                 else:
                     statut, code, origine = "neutre", None, "isolee_non_controlee"
 
+            motif_f1 = vide_de_sens(valeur) if statut in ("sensible", "non_sensible") else None
+            if motif_f1:
+                stats["vides_de_sens_f1"][f"{statut}:{motif_f1}"] += 1
+                statut, code = "neutre", None
+
             ecriture = ecriture_form
             if ecriture_form == "mixte":
                 ecriture = annotations["ecriture_champs"].get((image, str(id_champ)))
@@ -132,7 +156,7 @@ def convertir(split: str, liste: list, tax: dict, annotations: dict) -> tuple[li
             entites.append({"debut": debut, "fin": fin, "texte": valeur, "code": code,
                             "famille": famille(tax, code) if code in tax["codes"] else None,
                             "statut": statut, "origine": origine, "id_champ": id_champ,
-                            "id_cle_liee": id_cle, "ecriture": ecriture})
+                            "id_cle_liee": id_cle, "ecriture": ecriture, "convention_f1": motif_f1})
 
         img = d.get("img") or {}
         docs.append({"id": f"xfund_{Path(image or str(d.get('id'))).stem}", "jeu": "xfund", "split": split,

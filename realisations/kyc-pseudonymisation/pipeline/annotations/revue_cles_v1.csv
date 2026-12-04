@@ -5,7 +5,7 @@ commune;sensible;VILLE;
 rue;sensible;ADRESSE;
 nom d'usage;sensible;NOM;
 localite;sensible;VILLE;
-no;neutre;;ambigu, à vérifier sur planche
+no;sensible;ADRESSE;n° de rue (planches val 29, 30 ; K3d-3)
 informations et conditions particulieres;non_sensible;;
 lieu;neutre;;lieu de signature
 conteste la contravention qui vient de m'etre adressee pour le motif suivant;non_sensible;;
@@ -18,11 +18,11 @@ exemple;non_sensible;;
 dossier complet a renvoyer a;non_sensible;;
 maman;sensible;TELEPHONE;téléphone d'un parent
 3. je certifie que le candidat, s'il est admis, ne sera charge d'aucune autre fonction ou mission pendant la duree du cours et que, pour le cours par teleenseignement intitule «programmation et politiques financieres (te/ppf)», le participant sera autorise a s'y consacrer a mi-temps, sans etre decharge de ses fonctions actuelles et disposera de l'equipement (materiel et logiciels) indique ci-dessous;non_sensible;;
-bureau;sensible;TELEPHONE;ambigu (téléphone de bureau), à vérifier sur planche
-au;non_sensible;;fin de période « du … au »
+bureau;neutre;;libellés d'options imprimés (planche val 31 ; K3d-3)
+au;neutre;;fin de période « du … au », date hors naissance -> neutre (convention K2)
 repondant(e)(s);sensible;NOM;
 date et lieu de naissance;sensible;DATE_NAISSANCE;composite date + lieu -> DATE_NAISSANCE
-numero;neutre;;ambigu, à vérifier sur planche
+numero;sensible;NUM_PIECE_ID;n° de passeport, de visa ou de rue (planche val 14 ; K3d-3), rappel prime
 lieu et date de naissance;sensible;DATE_NAISSANCE;composite date + lieu -> DATE_NAISSANCE
 ville de naissance;sensible;LIEU_NAISSANCE;
 personne a mobilite reduite;neutre;;
@@ -82,7 +82,7 @@ personne a contacter;sensible;NOM;personne physique
 contact en cas d'urgence;sensible;NOM;personne physique
 nom et lieu de l'etablissement;non_sensible;;organisation
 reference(s) du/des permis d'environnement;non_sensible;;
-date de la signature;non_sensible;;
+date de la signature;neutre;;lieu / date de signature -> neutre (convention K1)
 nif ou cin;sensible;NUM_FISCAL;
 nom d'un parent;sensible;NOM;
 ville / code postal;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
@@ -96,7 +96,7 @@ besoins supplementaires;non_sensible;;
 no carte club;neutre;;
 no licence;neutre;;
 nom, prenom et annee de naissance de l'enfant/des enfants;sensible;NOM;
-domicile dans le canton de fribourg depuis le;non_sensible;;
+domicile dans le canton de fribourg depuis le;neutre;;date hors naissance -> neutre (convention K2)
 no. de carte affiliation;neutre;;
 id;neutre;;
 responsable;sensible;NOM;personne physique
@@ -165,7 +165,7 @@ adresse de l'employeur;non_sensible;;organisation
 lieu d'origine;sensible;VILLE;
 code postal et localite;sensible;CODE_POSTAL;composite CP + ville -> CODE_POSTAL
 nom de l'enseigne;non_sensible;;
-lieu et date de la demande;non_sensible;;
+lieu et date de la demande;neutre;;lieu / date de signature -> neutre (convention K1)
 monsieur;sensible;NOM;
 no de compte/depot;sensible;IBAN;n° de compte bancaire
 adresse email de reception des candidatures;non_sensible;;organisation
@@ -186,7 +186,7 @@ nom(s) et nationalite(s) co-producteur(s) prevus;sensible;NOM;
 no d'immatriculation;neutre;;
 adresse principale no;sensible;ADRESSE;
 voie;sensible;ADRESSE;
-au_;non_sensible;;
+au_;neutre;;date hors naissance -> neutre (convention K2)
 carte d'identite de l'etudiant(e) ou numero d'inscription (le cas echeant);sensible;NUM_PIECE_ID;rappel prime
 nom du responsable (veuillez ecrire en majuscules);sensible;NOM;
 nom du service intervenant a domicile;non_sensible;;organisation
@@ -245,7 +245,7 @@ numero du registre national;sensible;NIR;n° national d'identification belge
 nom et adresse de l'institution;non_sensible;;organisation
 nr;neutre;;
 motifs;non_sensible;;
-depuis quelle date residez-vous a cette adresse ?;non_sensible;;
+depuis quelle date residez-vous a cette adresse ?;neutre;;date hors naissance -> neutre (convention K2)
 nom du responsable (signataire);sensible;NOM;
 duree de l'experience dans la fonction;non_sensible;;
 signature du participant;neutre;;signature hors V1
@@ -269,7 +269,7 @@ pour les patients en prevention secondaire, veuillez indiquer le diagnostic card
 courrier electronique (de l'institution);non_sensible;;échantillon : organisation
 1 - numero de serie (17 caracteres frappes sur la carrosserie);neutre;;échantillon : identifiant indirect (véhicule)
 docteur (ou monsieur);sensible;NOM;échantillon : valeur = nom d'une personne
-entree en fonction possible le;non_sensible;;date hors naissance
+entree en fonction possible le;neutre;;date hors naissance -> neutre (convention K2)
 ville _;sensible;VILLE;
 le;neutre;;lieu / date de signature -> neutre (convention K1)
 le (date);neutre;;lieu / date de signature -> neutre (convention K1)

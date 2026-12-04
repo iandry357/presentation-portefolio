@@ -46,7 +46,7 @@ nom, prenom;sensible;NOM;10;1;Nom, prénom :;accord
 nom de naissance;sensible;NOM;8;3;Nom de naissance;accord
 ne(e) le;sensible;DATE_NAISSANCE;10;1;Né(e) le;accord
 numero de telephone;sensible;TELEPHONE;5;6;Numéro de téléphone;accord
-no;neutre;;9;2;Nº :;revu
+no;sensible;ADRESSE;9;2;Nº :;revu
 incendie/secourisme/soft skills;non_sensible;;11;0;Incendie/Secourisme/Soft skills;llm
 les documents suivants doivent egalement etre joints (dans l'une des langues de travail du secretariat de l'unesco - anglais ou francais);non_sensible;;11;0;Les documents suivants doivent également être joints (dans l'une des langues de travail du Secrétariat de l'UNESCO - anglais ou français) :;llm
 designation;non_sensible;;11;0;DESIGNATION;llm
@@ -209,14 +209,14 @@ criteres d'admission;non_sensible;;4;0;Critères d'admission:;llm
 horaire1;non_sensible;;4;0;Horaire1;llm
 3. je certifie que le candidat, s'il est admis, ne sera charge d'aucune autre fonction ou mission pendant la duree du cours et que, pour le cours par teleenseignement intitule «programmation et politiques financieres (te/ppf)», le participant sera autorise a s'y consacrer a mi-temps, sans etre decharge de ses fonctions actuelles et disposera de l'equipement (materiel et logiciels) indique ci-dessous;non_sensible;;4;0;3. Je certifie que le candidat, s'il est admis, ne sera chargé d'aucune autre fonction ou mission pendant la durée du cours et que, pour le cours par téléenseignement intitulé «Programmation et politiques financières (TE/PPF)», le participant sera autorisé à s'y consacrer à mi-temps, sans être déchargé de ses fonctions actuelles et disposera de l'équipement (matériel et logiciels) indiqué ci-dessous :;revu
 permis de travail;non_sensible;;3;1;PERMIS DE TRAVAIL;llm
-bureau;sensible;TELEPHONE;1;3;Bureau;revu
+bureau;neutre;;1;3;Bureau;revu
 motif;non_sensible;;4;0;MOTIF :;llm
-au;non_sensible;;3;1;AU;revu
+au;neutre;;3;1;AU;revu
 repondant(e)(s);sensible;NOM;4;0;RÉPONDANT(E)(S) :;revu
 type d'adresse;neutre;;4;0;TYPE D'ADRESSE;llm
 adresse actuelle;sensible;ADRESSE;4;0;Adresse actuelle :;accord
 date et lieu de naissance;sensible;DATE_NAISSANCE;3;1;Date et lieu de naissance :;revu
-numero;neutre;;1;3;Numero;revu
+numero;sensible;NUM_PIECE_ID;1;3;Numero;revu
 2 - dimensions completes des pneumatiques (ex 195 / 65r 15 88 h);non_sensible;;4;0;2 - Dimensions complètes des pneumatiques (ex : 195 / 65R 15 88 H);llm
 adresse email;sensible;EMAIL;4;0;Adresse email :;accord
 du;neutre;;3;1;du :;revu
@@ -676,7 +676,7 @@ reference(s) du/des permis d'environnement;non_sensible;;1;0;Référence(s) du/d
 date de la cessation;neutre;;1;0;Date de la cessation :;revu
 nom / raison sociale;sensible;NOM;1;0;Nom / Raison sociale :;llm
 forme juridique (dans le cas d'une entreprise);non_sensible;;1;0;Forme juridique (dans le cas d'une entreprise) :;llm
-date de la signature;non_sensible;;1;0;Date de la signature :;revu
+date de la signature;neutre;;1;0;Date de la signature :;revu
 e-mail (valide);sensible;EMAIL;1;0;E-mail (valide) : ......;accord
 nif ou cin;sensible;NUM_FISCAL;1;0;Nif ou CIN :;revu
 nom d'un parent;sensible;NOM;1;0;Nom d'un parent :;revu
@@ -745,7 +745,7 @@ situation familiale actuelle (marie/e, remarie/e, concubinage, ... );neutre;;1;0
 nom, prenom et annee de naissance de l'enfant/des enfants;sensible;NOM;1;0;Nom, prénom et année de naissance de l'enfant/des enfants:;revu
 situation professionnelle;neutre;;1;0;Situation professionnelle :;llm
 montant total du pret sollicite;non_sensible;;1;0;Montant total du prêt sollicité :;llm
-domicile dans le canton de fribourg depuis le;non_sensible;;1;0;Domicile dans le canton de Fribourg depuis le:;revu
+domicile dans le canton de fribourg depuis le;neutre;;1;0;Domicile dans le canton de Fribourg depuis le:;revu
 no. de carte affiliation;neutre;;1;0;No. de carte affiliation:;revu
 telephone 1;sensible;TELEPHONE;1;0;Téléphone 1:;accord
 adresse electronique (lettres moulees);sensible;EMAIL;1;0;Adresse électronique (lettres moulées);accord
@@ -1087,7 +1087,7 @@ canton/pays;neutre;;1;0;Canton/Pays;llm
 no natel;sensible;TELEPHONE;1;0;Nº natel;llm
 nom/prenom du conjoint;sensible;PRENOM;1;0;Nom/prénom du conjoint;accord
 adresse de l'employeur;non_sensible;;1;0;Adresse de l'employeur;revu
-entree en fonction possible le;non_sensible;;1;0;Entrée en fonction possible le :;revu
+entree en fonction possible le;neutre;;1;0;Entrée en fonction possible le :;revu
 delai de resiliation aupres de l'employeur actuel _;non_sensible;;1;0;Délai de résiliation auprès de l'employeur actuel : _;llm
 npa/lieu;sensible;VILLE;1;0;NPA/lieu :;llm
 no de telephone prive;sensible;TELEPHONE;1;0;Nº de téléphone privé :;accord
@@ -1148,7 +1148,7 @@ soit (nbre de nuits);non_sensible;;1;0;Soit (nbre de nuits);llm
 chien;non_sensible;;1;0;CHIEN :;llm
 reglement;non_sensible;;1;0;Règlement :;llm
 nom du/de la salarie(e);sensible;NOM;1;0;Nom du/de la salarié(e);llm
-lieu et date de la demande;non_sensible;;1;0;Lieu et date de la demande :;revu
+lieu et date de la demande;neutre;;1;0;Lieu et date de la demande :;revu
 societe;non_sensible;;1;0;Société;llm
 ,le;neutre;;1;0;,le;revu
 monsieur;sensible;NOM;1;0;Monsieur;revu
@@ -1234,7 +1234,7 @@ e-mail personnel (2);sensible;EMAIL;1;0;E-mail personnel (2) :;accord
 voie;sensible;ADRESSE;1;0;Voie :;revu
 diplome obtenu (le cas echeant);non_sensible;;1;0;Diplôme obtenu (le cas échéant);llm
 no de reference wes;neutre;;1;0;Nº de Référence WES;llm
-au_;non_sensible;;1;0;au_;revu
+au_;neutre;;1;0;au_;revu
 annee d'obtention (le cas echeant);neutre;;1;0;Année d'obtention (le cas échéant);revu
 carte d'identite de l'etudiant(e) ou numero d'inscription (le cas echeant);sensible;NUM_PIECE_ID;1;0;Carte d'identité de l'étudiant(e) ou numéro d'inscription (le cas échéant);revu
 signature du candidat;neutre;;1;0;Signature du candidat :;accord
@@ -1570,7 +1570,7 @@ date d'entree en france si vous residiez a l'etranger;neutre;;0;1;Date d'entrée
 votre adresse complete;sensible;ADRESSE;0;1;Votre adresse complète :;accord
 numeros de telephone - domicile;sensible;TELEPHONE;0;1;Numéros de téléphone - Domicile :;accord
 autre (travail ou portable);sensible;TELEPHONE;0;1;Autre (travail ou portable) :;accord
-depuis quelle date residez-vous a cette adresse ?;non_sensible;;0;1;Depuis quelle date résidez-vous à cette adresse ? :;revu
+depuis quelle date residez-vous a cette adresse ?;neutre;;0;1;Depuis quelle date résidez-vous à cette adresse ? :;revu
 depuis quelle date;neutre;;0;1;depuis quelle date :;revu
 , effectifs;non_sensible;;0;1;, Effectifs :;llm
 nom du responsable (signataire);sensible;NOM;0;1;Nom du Responsable (signataire) :;revu

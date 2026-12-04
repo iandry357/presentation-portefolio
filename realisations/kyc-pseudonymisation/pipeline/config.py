@@ -53,6 +53,15 @@ ECRITURES = ["manuscrit", "imprime", "mixte"]
 # Valeurs exclues de l'annotation sensible : cases à cocher et ponctuation seules (aucun caractère de mot)
 MOTIF_NON_TEXTE = r"^[\W_]*$"
 
+# Convention F1 (K3c, 2026-12-03, décidée avant toute mesure sur val) : une valeur sans donnée personnelle passe en
+# « neutre » (ni fuite ni sur-masquage), quel que soit le statut hérité de sa clé. Liste fermée, écrite à l'avance,
+# appliquée à tous les splits ; motifs testés dans l'ordre (voir pipeline/transformation/xfund.py, vide_de_sens) :
+VIDES_CASES = "□☐☑☒■▢"                         # libellé d'option pré-imprimé (case à cocher dans la valeur)
+VIDES_ALNUM_MIN = 2                             # moins de 2 caractères alphanumériques (« e », « 1. », « N° »)
+VIDES_ENUMERATION = r"^\s*\d{1,2}\s*[.)]\s*$"   # numéro d'énumération seul (« 12. », « 3) »)
+VIDES_MOTS = {"rien", "neant", "non", "oui", "aucun", "aucune", "sans", "sans objet", "n a", "na", "nc", "idem"}
+# + gabarit de date : lettres j, m, a seules, sans chiffre (« jj/mm/aaaa », « j j m m a a a a »)
+
 # Aide à l'annotation
 AIDE_LARGEUR_PLANCHE = 1400                     # px, planches des formulaires de contrôle
 AIDE_MARGE_DECOUPE = 40                         # px autour d'une valeur isolée

@@ -1,16 +1,17 @@
 """Détection par règles : motif large + validateur + mot-clé de contexte si la règle l'exige.
-Renvoie des Detection au contrat commun ; les chevauchements sont tranchés par la fusion (ml/fusion)."""
+Renvoie des Detection au contrat commun ; les chevauchements sont tranchés par la fusion (ml/fusion).
+K3c [2] : règles tolérantes aux erreurs d'OCR (REGLES_OCR, activées par REGLES_OCR_ACTIVES)."""
 import re
 import unicodedata
 from dataclasses import dataclass
 from typing import Callable
 
-from ml.config import CONTEXTE_AVANT, MOTS_CONTEXTE, SCORES_REGLES
+from ml.config import CONTEXTE_AVANT, MOTS_CONTEXTE, REGLES_OCR_ACTIVES, SCORES_REGLES
 from ml.detection import validateurs as v
 from ml.detection.contrat import Detection
 from ml.taxonomie import charger_taxonomie, famille
 
-Span = tuple[int, int, float]                       # début, fin, score
+Span = tuple                                        # début, fin, score [, code si différent de celui de la règle]
 
 MOIS = {"janvier": 1, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
         "aout": 8, "septembre": 9, "octobre": 10, "novembre": 11, "decembre": 12}
@@ -94,6 +95,33 @@ def _format_contexte(code: str, valide: Callable[[str], bool]):
     return verifier
 
 
+# ---------- Vérificateurs tolérants aux erreurs d'OCR (K3c [2]) ----------
+def _email_espace(texte, m) -> list[Span]:
+    """Email dont l'OCR a espacé les morceaux (« A @ h o t . c o m ») ; sans blanc, la règle « email » suffit."""
+    if not re.search(r"\s", m.group()):
+        return []
+    return [(m.start(), m.end(), SCORES_REGLES["EMAIL_ESPACE"])]
+
+
+def _chiffres_espaces(texte, m) -> list[Span]:
+    """Suite de chiffres lus un à un (« 4 3 2 5 6 … ») : code selon le nombre de chiffres."""
+    chiffres = re.sub(r"\D", "", m.group())
+    if len(chiffres) == 10 and chiffres[0] == "0":
+        code = "TELEPHONE"
+    elif len(chiffres) in (13, 15):
+        code = "NIR"
+    else:
+        code = "NUM_PIECE_ID"
+    return [(m.start(), m.end(), SCORES_REGLES["CHIFFRES_ESPACES"], code)]
+
+
+def _date_ocr(texte, m) -> list[Span]:
+    """Date dont un séparateur a été lu « 1 » (« 12/1011992 », « 1211211994 ») ; dates intactes : règle « date_num »."""
+    if m.group("s1") != "1" and m.group("s2") != "1":
+        return []
+    return [(d, f, SCORES_REGLES["DATE_OCR"]) for d, f, _ in _date(texte, m)]
+
+
 # ---------- Règles ----------
 @dataclass(frozen=True)
 class Regle:
@@ -103,7 +131,7 @@ class Regle:
     verifier: Callable[[str, re.Match], list[Span]]
 
 
-REGLES = [
+REGLES_BASE = [
     Regle("email", "EMAIL", re.compile(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+"), _email),
     Regle("iban", "IBAN", re.compile(r"(?<![A-Za-z0-9])[A-Za-z]{2}\d{2}(?:\s?[A-Za-z0-9]{1,4}){3,8}"), _iban),
     Regle("telephone", "TELEPHONE",
@@ -129,13 +157,29 @@ REGLES = [
           _format_contexte("NUM_PIECE_ID", lambda s: v.type_piece_id(s) is not None)),
 ]
 
+REGLES_OCR = [
+    Regle("telephone_colle", "TELEPHONE",          # « portable06 56 74 38 99 » : numéro collé à un mot
+          re.compile(r"(?<=[^\W\d_])(?:(?:\+|00)\s?)?\d[\d .\-/()]{6,}\d(?!\w)"), _telephone),
+    Regle("email_espace", "EMAIL",
+          re.compile(r"(?<![\w@])[\w.+\-]+\s{0,2}@\s{0,2}[\w\-]+(?:\s{0,2}[\w\-]+){0,4}?\s{0,2}\.\s{0,2}"
+                     r"[A-Za-z](?:\s?[A-Za-z]){1,5}(?!\w)"), _email_espace),
+    Regle("chiffres_espaces", "NUM_PIECE_ID",
+          re.compile(r"(?<!\d)\d{1,2}(?:\s\d){8,}(?:\s\d{1,2})?(?!\d)"), _chiffres_espaces),
+    Regle("date_ocr", "DATE_NAISSANCE",
+          re.compile(r"(?<!\d)(?P<jour>\d{2})(?P<s1>[/.\-]|1)(?P<mois>\d{2})(?P<s2>[/.\-]|1)"
+                     r"(?P<annee>(?:19|20)\d{2})(?!\d)"), _date_ocr),
+]
+
+REGLES = REGLES_BASE + (REGLES_OCR if REGLES_OCR_ACTIVES else [])
+
 
 def detecter(texte: str, tax: dict | None = None) -> list[Detection]:
     tax = tax or charger_taxonomie()
     detections = []
     for r in REGLES:
-        fam = famille(tax, r.code)
         for m in r.motif.finditer(texte):
-            for d, f, score in r.verifier(texte, m):
-                detections.append(Detection(d, f, texte[d:f], r.code, fam, score, f"regle:{r.nom}"))
+            for span in r.verifier(texte, m):
+                d, f, score = span[:3]
+                code = span[3] if len(span) > 3 else r.code
+                detections.append(Detection(d, f, texte[d:f], code, famille(tax, code), score, f"regle:{r.nom}"))
     return sorted(detections, key=lambda x: (x.debut, x.fin))

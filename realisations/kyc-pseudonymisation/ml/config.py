@@ -34,7 +34,13 @@ SCORES_REGLES = {
     "NUM_FISCAL": 0.9,
     "CODE_POSTAL": 0.85,
     "NUM_PIECE_ID": 0.85,
+    # K3c [2] : règles tolérantes aux erreurs d'OCR (sous les règles à validateur strict)
+    "EMAIL_ESPACE": 0.9,
+    "CHIFFRES_ESPACES": 0.75,
+    "DATE_OCR": 0.8,
 }
+REGLES_OCR_ACTIVES = True              # K3c [2] : téléphone collé à un mot, email espacé, chiffres lus un à un,
+                                       # date dont un séparateur est lu « 1 »
 
 # Validateurs
 IBAN_LONGUEURS = {"FR": 27, "MC": 27, "BE": 16, "LU": 20, "CH": 21, "DE": 22, "ES": 24, "IT": 27}
@@ -60,4 +66,63 @@ GLINER_DEVICE = "auto"                 # auto (cuda si disponible), cuda, cpu
 GLINER_ALNUM_MIN = {"NIR": 8, "IBAN": 8, "NUM_FISCAL": 8, "NUM_PIECE_ID": 6}   # caractères alphanumériques
 GLINER_CHIFFRES_MIN = {}               # filtre CODE_POSTAL retiré (K2c : -2,3 pts d'adresse sur ai4privacy)
 GLINER_GARDE_FOU = False               # K2c : écarté (−0,6 pt d'adresse pour −0,5 pt de sur-masquage) ; gardé pour mesure
+
+# OCR (K0 : RapidOCR, ONNX Runtime, CPU ; détection PP-OCRv5 mobile + reconnaissance PP-OCRv6 small)
+OCR_DET_VERSION = "PP-OCRv5"
+OCR_DET_TAILLE = "mobile"
+OCR_REC_VERSION = "PP-OCRv6"
+OCR_REC_TAILLE = "small"
+OCR_LANGUE = "ch"                      # combinaison du catalogue RapidOCR (modèles v6 multilingues), comme en K0
+OCR_DET_PARAMS = {"box_thresh": 0.3, "thresh": 0.2}
+OCR_COTE_MAX = 2000
+OCR_MODELES_DIR = ROOT / "data" / "modeles" / "rapidocr"   # modèles téléchargés une fois et gardés (hors image, hors Git)
+OCR_SCORE_MIN = 0.0                    # toutes les lignes gardées, quel que soit leur score (le rappel prime)
+# Position horizontale des mots dans une ligne : « rapidocr » (positions issues de la reconnaissance, K3b levier B ;
+# repli au prorata si le découpage diffère) ou « prorata » (largeur de caractère uniforme, K3a)
+OCR_BOITES_MOTS = "rapidocr"
+# Ordre de lecture : une ligne rejoint une rangée si son centre vertical est à moins de
+# OCR_TOLERANCE_RANGEE × la plus petite des deux hauteurs du centre de la première ligne de la rangée
+OCR_TOLERANCE_RANGEE = 0.5
+
+# Alignement et rendu (K3)
+RENDU_MARGE_X = 24                      # px ajoutés de chaque côté d'une zone (balayés sur train en K3b)
+RENDU_MARGE_Y = 0
+RENDU_COMBLER_ECARTS = True            # K3b levier C : zones voisines d'une même ligne (aucun mot non masqué entre
+                                       # elles) réunies, l'écart entre les deux est masqué
+RENDU_COULEUR = (0, 0, 0)              # aplat
+RENDU_COULEUR_ETIQUETTE = (255, 255, 255)
+RENDU_ETIQUETTE = True                 # « [CODE] » écrit dans l'aplat s'il tient (numérotation [NOM_1] en K4)
+RENDU_ETIQUETTE_HAUTEUR = 0.7          # taille de police = part de la hauteur de la zone
+
+# Règles de mise en page (K3c) : clé reconnue en début de ligne OCR -> valeur voisine
+LEXIQUE_CLES_FICHIER = ROOT / "ml" / "detection" / f"lexique_cles_v{TAXONOMIE_VERSION}.yaml"  # scripts/construire_lexique.py
+MISE_EN_PAGE_ACTIVE = True             # K3c-1 : valeur d'une clé sensible détectée au code de la clé
+MISE_EN_PAGE_SCORE = 0.7               # sous les règles à validateur : à la fusion, une détection typée l'emporte
+MISE_EN_PAGE_CLE_CARACTERES_MAX = 80   # une clé commence la ligne et tient dans ses 80 premiers caractères
+MISE_EN_PAGE_CONTIENT_MOTS_MAX = 8     # règle générique « contient » : intitulé d'au plus 8 mots
+MISE_EN_PAGE_VALEUR_MOTS_MAX = 12      # valeur plus longue ignorée (phrases de consentement, textes d'aide)
+MISE_EN_PAGE_SEPARATEURS = " \t:;.,_-–—|…•·*"   # retirés entre la clé et la valeur, et en fin de valeur
+MISE_EN_PAGE_RETRAIT_ACTIF = True      # K3c [3] : valeur d'une clé non sensible -> détections GLiNER seules retirées
+MISE_EN_PAGE_RETRAIT_SCORE_MAX = 1.0   # seules les détections GLiNER de score <= ce plafond sont retirées (E2)
+MISE_EN_PAGE_RETRAIT_RECOUVREMENT = 0.5  # part minimale de la détection comprise dans la valeur non sensible
+# K3c E1 (règle [3] seulement) : valeur d'une clé non sensible étendue aux lignes placées dessous (textes d'aide,
+# listes d'options), dans la colonne de la clé, jusqu'à une autre clé reconnue, un écart vertical ou le plafond de lignes
+MISE_EN_PAGE_EXTENSION_ACTIVE = True
+MISE_EN_PAGE_EXTENSION_ECART_MAX = 1.5      # arrêt si écart vertical > 1,5 × la hauteur de la ligne de la clé
+MISE_EN_PAGE_EXTENSION_TOLERANCE_X = 1.0    # début de ligne accepté de x0 de la clé − 1 × hauteur jusqu'à la fin de la clé
+MISE_EN_PAGE_EXTENSION_LIGNES_MAX = 10      # lignes ajoutées au plus sous une clé
+MISE_EN_PAGE_EXTENSION_RANGEES_CONTIGUES = True  # arrêt sur une rangée sans ligne dans la colonne de la clé (formulaires
+                                                 # en grille : sinon l'extension atteint la ligne de grille suivante)
+# K3c option A (clés touchées)
+# C1 : règle [1], clé d'origine « contient » sans « : » avant la valeur -> la valeur ne compte que si l'écart horizontal
+# entre le dernier mot de la clé et le premier mot de la valeur atteint ECART_MIN × hauteur du mot (une espace de
+# phrase ≈ 0,3) et si elle ne commence pas par « ( » (qualificatif d'intitulé) ; None = C1 désactivée
+MISE_EN_PAGE_CONTIENT_ECART_MIN = 0.6
+# C2 : détections GLiNER comprises à au moins RECOUVREMENT dans le span d'une clé reconnue (tout statut) retirées
+MISE_EN_PAGE_RETRAIT_CLES_ACTIF = False
+MISE_EN_PAGE_RETRAIT_CLES_RECOUVREMENT = 0.8     # plus strict que pour les valeurs : « Prénom Marie » détecté d'un bloc reste
+
+# Contrôle (K3d, étape [7]) : re-OCR de l'image rendue ; un mot relu couvert à au moins ce seuil par le masque des
+# aplats est écarté (étiquette « [CODE] », reste d'aplat) ; un fragment qui dépasse d'un aplat est gardé
+CONTROLE_SEUIL_APLAT = 0.5
 # ======================================================
