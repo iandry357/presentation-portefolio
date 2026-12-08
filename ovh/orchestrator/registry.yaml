@@ -75,3 +75,42 @@ services:
     ram_mb: 900
     compose_file: /home/ubuntu/ml-project/realisations/sanofi/ml/docker-compose.yml
     compose_service: neo4j
+
+  # --- LLAMA-SERVER : on-demand, groupe « llama » (voir groupes ci-dessous) ---
+  # Ports publiés sur la passerelle Docker du MVP (ovh/llama/docker-compose.yml), jamais sur l'IP publique.
+  # Jamais arrêtés pour libérer de la RAM ; réveil refusé si le groupe est plein ou si la RAM manque.
+
+  llama-sg:
+    container_name: llama-sg
+    mvp: sg
+    port: 8005
+    priority: on-demand
+    groupe: llama
+    ram_mb: 2600          # mesuré 2 545 Mo (systemd, 2026-12-08)
+    compose_file: /home/ubuntu/ml-project/ovh/llama/docker-compose.yml
+    compose_service: llama-sg
+
+  llama-sanofi:
+    container_name: llama-sanofi
+    mvp: sanofi
+    port: 8006
+    priority: on-demand
+    groupe: llama
+    ram_mb: 4700          # estimé (GGUF 4,37 Go + contexte 2048) : à corriger après mesure
+    compose_file: /home/ubuntu/ml-project/ovh/llama/docker-compose.yml
+    compose_service: llama-sanofi
+
+  llama-gp:
+    container_name: llama-gp
+    mvp: gestion-patrimoine
+    port: 8009
+    priority: on-demand
+    groupe: llama
+    ram_mb: 1900          # mesuré 1 831 Mo (systemd, 2026-12-08)
+    compose_file: /home/ubuntu/ml-project/ovh/llama/docker-compose.yml
+    compose_service: llama-gp
+
+# --- GROUPES : limite de services actifs en même temps ---
+groupes:
+  llama:
+    max_actifs: 2

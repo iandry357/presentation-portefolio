@@ -1,0 +1,71 @@
+# llama-server des MVPs (SG, Sanofi, Gestion Patrimoine), en conteneurs à la demande (remplacent les unités systemd).
+# Arguments identiques aux unités systemd relevées le 2026-12-08.
+# Ports publiés sur la passerelle Docker que chaque service ML appelle déjà (jamais sur l'IP publique) :
+#   SG 172.17.0.1:8005 (sg-ml-service, ml_default) · Sanofi 172.21.0.1:8006 · Gestion Patrimoine 172.25.0.1:8009.
+# Ports publiés sur la passerelle (jamais joignables depuis Internet). Depuis un autre réseau Docker, le trafic passe
+# par ufw : garder les règles « port ← sous-réseau du service ML » (8005 ← 172.20.0.0/16, 8006 ← 172.21.0.0/16,
+# 8009 ← 172.25.0.0/16) ; idem pour l'orchestrateur 8080 (172.20, 172.21, 172.25).
+# Premier lancement (après arrêt de l'unité systemd correspondante) : docker-compose up -d <service>,
+# ensuite l'orchestrateur démarre et arrête les conteneurs (registry.yaml).
+
+x-llama: &llama
+  image: llama-server-b9682:latest
+  build:
+    context: .
+    dockerfile: Dockerfile
+  restart: "no"
+  environment:
+    - PYTHONUNBUFFERED=1
+
+services:
+
+  llama-sg:
+    <<: *llama
+    container_name: llama-sg
+    command: ["-m", "/models/qwen_sg_merged_q4km.gguf", "--port", "8005", "--host", "0.0.0.0",
+              "-c", "1024", "--threads", "4"]
+    ports:
+      - "172.17.0.1:8005:8005"
+    volumes:
+      - /home/ubuntu/llama-bin/llama-b9682:/llama:ro
+      - /home/ubuntu/llm-models/qwen_sg_merged_q4km.gguf:/models/qwen_sg_merged_q4km.gguf:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  llama-sanofi:
+    <<: *llama
+    container_name: llama-sanofi
+    command: ["-m", "/models/mistral7b-drug.gguf", "--port", "8006", "--host", "0.0.0.0",
+              "-c", "2048", "--threads", "4"]
+    ports:
+      - "172.21.0.1:8006:8006"
+    volumes:
+      - /home/ubuntu/llama-bin/llama-b9682:/llama:ro
+      - /home/ubuntu/ml-project/realisations/sanofi/ml/models/mistral7b-drug.gguf:/models/mistral7b-drug.gguf:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  llama-gp:
+    <<: *llama
+    container_name: llama-gp
+    command: ["-m", "/models/qwen2.5-3b-instruct-q4_k_m.gguf", "--port", "8009", "--host", "0.0.0.0",
+              "-c", "4096", "--threads", "4"]
+    ports:
+      - "172.25.0.1:8009:8009"
+    volumes:
+      - /home/ubuntu/llama-bin/llama-b9682:/llama:ro
+      - /home/ubuntu/llm-models/qwen2.5-3b-instruct-q4_k_m.gguf:/models/qwen2.5-3b-instruct-q4_k_m.gguf:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8009/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s

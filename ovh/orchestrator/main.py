@@ -30,9 +30,10 @@ async def wake(service_key: str):
     if service_key not in registry:
         raise HTTPException(status_code=404, detail=f"Service inconnu : {service_key}")
 
-    success = ensure_service_running(service_key)
+    success, motif = ensure_service_running(service_key)
     if not success:
-        raise HTTPException(status_code=503, detail=f"Impossible de démarrer {service_key}")
+        # Motif lisible (groupe plein, RAM insuffisante, échec de démarrage), transmis tel quel par les appelants
+        raise HTTPException(status_code=503, detail=motif or f"Impossible de démarrer {service_key}")
 
     start_timer(service_key)
     return {"status": "ok", "service": service_key}
