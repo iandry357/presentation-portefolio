@@ -16,7 +16,7 @@ from typing import Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from agents.assistant_agent import AssistantAgentError, repondre
+from agents.assistant_agent import AssistantAgentError, LlamaIndisponible, repondre
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -79,6 +79,10 @@ def chat(request: ChatRequest):
             profil=request.profil,
             historique=historique_dicts,
         )
+    except LlamaIndisponible as exc:
+        # Refus de l'orchestrateur (groupe llama plein, RAM) ou llama pas prêt : motif lisible, transmis au frontend
+        logger.warning("llama-server indisponible : %s", exc)
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except AssistantAgentError as exc:
         logger.error("Échec assistant_agent : %s", exc)
         raise HTTPException(status_code=502, detail=str(exc)) from exc

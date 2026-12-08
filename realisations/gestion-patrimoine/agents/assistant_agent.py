@@ -35,7 +35,17 @@ import time
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from ml.config import LLAMA_MAX_TOKENS, LLAMA_SERVER_URL, LLAMA_TIMEOUT_SEC
+from ml.config import (
+    LLAMA_HEALTH_URL,
+    LLAMA_MAX_TOKENS,
+    LLAMA_SERVER_URL,
+    LLAMA_SERVICE_KEY,
+    LLAMA_TIMEOUT_SEC,
+    ML_SERVICE_KEY,
+    OVH_ORCHESTRATOR_URL,
+    WAKE_POLL_INTERVAL_SEC,
+    WAKE_TIMEOUT_SEC,
+)
 from .tools import search_referentiel  # interface validée, code à venir
 
 logger = logging.getLogger(__name__)
@@ -76,6 +86,64 @@ class AssistantAgentError(Exception):
     pass
 
 
+class LlamaIndisponible(AssistantAgentError):
+    """llama-server non réveillable (refus de l'orchestrateur : groupe plein, RAM insuffisante)
+    ou pas prêt à temps. Le message est le motif, transmis jusqu'au frontend (503)."""
+    pass
+
+
+# --------------------------------------------------------------------------
+# Réveil du llama-server via l'orchestrateur (même schéma que l'embedding, tools.py)
+# --------------------------------------------------------------------------
+
+def _llama_en_ligne() -> bool:
+    try:
+        return httpx.get(LLAMA_HEALTH_URL, timeout=5).status_code == 200
+    except httpx.HTTPError:
+        return False
+
+
+def _heartbeat(cle: str) -> None:
+    """Remet à zéro le timer d'inactivité d'un service — fire-and-forget."""
+    try:
+        httpx.post(f"{OVH_ORCHESTRATOR_URL}/heartbeat/{cle}", timeout=3)
+    except httpx.HTTPError as exc:
+        logger.debug(f"Heartbeat {cle} échoué : {exc}")
+
+
+def _assurer_llama_reveille() -> None:
+    """Heartbeat du ml-service lui-même (le backend n'en envoie qu'un en début de requête : une requête longue
+    ne doit pas être coupée par son timer) ; llama en ligne → heartbeat ; sinon wake (refus 503 →
+    LlamaIndisponible avec le motif), puis attente du /health."""
+    _heartbeat(ML_SERVICE_KEY)
+    if _llama_en_ligne():
+        _heartbeat(LLAMA_SERVICE_KEY)
+        return
+
+    logger.info(f"⏳ {LLAMA_SERVICE_KEY} non disponible, envoi du signal wake...")
+    try:
+        resp = httpx.post(f"{OVH_ORCHESTRATOR_URL}/wake/{LLAMA_SERVICE_KEY}", timeout=60)
+    except httpx.HTTPError as exc:
+        raise LlamaIndisponible(f"orchestrateur injoignable ({exc})") from exc
+
+    if resp.status_code >= 400:
+        try:
+            motif = resp.json().get("detail") or resp.text
+        except ValueError:
+            motif = resp.text
+        logger.warning(f"⚠️ Réveil de {LLAMA_SERVICE_KEY} refusé ({resp.status_code}) : {motif}")
+        raise LlamaIndisponible(motif)
+
+    elapsed = 0
+    while elapsed < WAKE_TIMEOUT_SEC:
+        if _llama_en_ligne():
+            logger.info(f"✅ {LLAMA_SERVICE_KEY} health OK")
+            return
+        time.sleep(WAKE_POLL_INTERVAL_SEC)
+        elapsed += WAKE_POLL_INTERVAL_SEC
+    raise LlamaIndisponible(f"{LLAMA_SERVICE_KEY} pas prêt après {WAKE_TIMEOUT_SEC}s, réessayez dans quelques instants")
+
+
 # --------------------------------------------------------------------------
 # Prompt système — instructions du protocole ReAct
 # --------------------------------------------------------------------------
@@ -104,6 +172,7 @@ Règles strictes :
 # --------------------------------------------------------------------------
 
 def _appeler_llama_server(messages: list[dict]) -> str:
+    _assurer_llama_reveille()  # à chaque appel : réveil si endormi, sinon heartbeat (boucle ReAct ≤ 3 appels)
     payload = {
         "model": "qwen",
         "messages": messages,

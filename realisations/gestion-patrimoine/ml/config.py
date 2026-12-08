@@ -36,6 +36,7 @@ EMBEDDING_SERVICE_KEY = os.getenv("EMBEDDING_SERVICE_KEY", "embedding-service")
 # --------------------------------------------------------------------------
 
 OVH_ORCHESTRATOR_URL = os.environ["OVH_ORCHESTRATOR_URL"]
+ML_SERVICE_KEY = os.getenv("ML_SERVICE_KEY", "gestion-patrimoine-ml")  # heartbeat de ce service pendant les requêtes longues
 WAKE_TIMEOUT_SEC = int(os.getenv("WAKE_TIMEOUT_SEC", "60"))
 WAKE_POLL_INTERVAL_SEC = int(os.getenv("WAKE_POLL_INTERVAL_SEC", "2"))
 
@@ -46,9 +47,12 @@ WAKE_POLL_INTERVAL_SEC = int(os.getenv("WAKE_POLL_INTERVAL_SEC", "2"))
 SEARCH_TOP_K = int(os.getenv("SEARCH_TOP_K", "3"))
 
 # --------------------------------------------------------------------------
-# llama-server (Qwen2.5-Instruct GGUF, systemd, hors orchestrateur)
+# llama-server (Qwen2.5-Instruct GGUF, conteneur llama-gp, wake-on-demand
+# via l'orchestrateur, groupe « llama » limité à 2 actifs)
 # --------------------------------------------------------------------------
 
 LLAMA_SERVER_URL = os.environ["LLAMA_SERVER_URL"]  # ex: http://172.x.x.1:PORT/v1/chat/completions
 LLAMA_MAX_TOKENS = int(os.getenv("LLAMA_MAX_TOKENS", "400"))
 LLAMA_TIMEOUT_SEC = float(os.getenv("LLAMA_TIMEOUT_SEC", "240.0"))
+LLAMA_SERVICE_KEY = os.getenv("LLAMA_SERVICE_KEY", "llama-gp")  # clé du registry de l'orchestrateur
+LLAMA_HEALTH_URL = os.getenv("LLAMA_HEALTH_URL") or LLAMA_SERVER_URL.split("/v1/")[0] + "/health"
