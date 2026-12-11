@@ -9,6 +9,7 @@ import json
 import os
 import re
 import tempfile
+import time
 import uuid
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from ml.config import (DOSSIER_ID_MOTIF, TABLE_CLE_ENV, TABLE_EXTENSION, TABLE_PREFIXE, TABLES_DIR_DEFAUT,
-                       TABLES_DIR_ENV)
+                       TABLES_DIR_ENV, TABLES_DUREE_VIE_ENV, TABLES_DUREE_VIE_JOURS_DEFAUT)
 from ml.pseudonymisation.registre import Registre
 
 NONCE_OCTETS = 12
@@ -122,3 +123,36 @@ def charger_registre(dossier: str, cle: bytes, repertoire: str | Path | None = N
 
 def sauver_registre(registre: Registre, dossier: str, cle: bytes, repertoire: str | Path | None = None) -> Path:
     return sauver(registre.exporter(), dossier, cle, repertoire)
+
+
+def duree_vie_depuis_env(env: dict | None = None) -> int:
+    """Durée de vie des tables en jours (TABLES_DUREE_VIE_ENV, TABLES_DUREE_VIE_JOURS_DEFAUT si absente)."""
+    valeur = (os.environ if env is None else env).get(TABLES_DUREE_VIE_ENV, "").strip()
+    if not valeur:
+        return TABLES_DUREE_VIE_JOURS_DEFAUT
+    try:
+        jours = int(valeur)
+    except ValueError:
+        raise ErreurTable(f"{TABLES_DUREE_VIE_ENV} : entier attendu") from None
+    if jours < 1:
+        raise ErreurTable(f"{TABLES_DUREE_VIE_ENV} : au moins 1 jour")
+    return jours
+
+
+def purger_tables(duree_jours: int, repertoire: str | Path | None = None, maintenant: float | None = None) -> int:
+    """Supprime les tables (et fichiers temporaires laissés) non modifiés depuis plus de duree_jours ; renvoie le
+    nombre de fichiers supprimés. Appelée au démarrage du service (K5a)."""
+    racine = repertoire_tables(repertoire)
+    if not racine.is_dir():
+        return 0
+    limite = (time.time() if maintenant is None else maintenant) - duree_jours * 86400
+    supprimes = 0
+    for chemin in racine.iterdir():
+        if not chemin.is_file():
+            continue
+        if not (chemin.suffix == TABLE_EXTENSION or (chemin.name.startswith(".") and chemin.suffix == ".tmp")):
+            continue
+        if chemin.stat().st_mtime < limite:
+            chemin.unlink(missing_ok=True)
+            supprimes += 1
+    return supprimes

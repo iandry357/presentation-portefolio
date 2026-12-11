@@ -5,10 +5,11 @@ import os
 
 import pytest
 
-from ml.config import TABLE_CLE_ENV
+from ml.config import TABLE_CLE_ENV, TABLES_DUREE_VIE_ENV, TABLES_DUREE_VIE_JOURS_DEFAUT
 from ml.detection.contrat import Detection
 from ml.pseudonymisation import (ErreurTable, Registre, charger, charger_registre, chemin_table, cle_depuis_env,
-                                 chiffrer, dechiffrer, sauver, sauver_registre, verifier_identifiant)
+                                 chiffrer, dechiffrer, duree_vie_depuis_env, purger_tables, sauver, sauver_registre,
+                                 verifier_identifiant)
 from ml.pseudonymisation import table as module_table
 
 DOSSIER = "dossier-1"
@@ -108,3 +109,36 @@ def test_ecriture_atomique(tmp_path, cle, monkeypatch):
         sauver({"autre": 1}, DOSSIER, cle, tmp_path)
     assert chemin.read_bytes() == avant
     assert [p.name for p in tmp_path.iterdir()] == [chemin.name]     # aucun fichier temporaire laissé
+
+
+# --- Purge au démarrage (K5a) ---
+
+JOUR = 86400
+
+
+def test_duree_vie_depuis_env():
+    assert duree_vie_depuis_env({}) == TABLES_DUREE_VIE_JOURS_DEFAUT
+    assert duree_vie_depuis_env({TABLES_DUREE_VIE_ENV: " 30 "}) == 30
+    for valeur in ["0", "-1", "trente", "1.5"]:
+        with pytest.raises(ErreurTable):
+            duree_vie_depuis_env({TABLES_DUREE_VIE_ENV: valeur})
+
+
+def test_purge_tables_expirees_seulement(tmp_path, cle):
+    maintenant = 1_000 * JOUR
+    vieille = sauver_registre(_registre(), "vieux", cle, tmp_path)
+    recente = sauver_registre(_registre(), "recent", cle, tmp_path)
+    temporaire = tmp_path / ".vieux.abc.tmp"
+    temporaire.write_bytes(b"x")
+    autre = tmp_path / "notes.txt"                                     # fichier étranger : jamais supprimé
+    autre.write_bytes(b"x")
+    for p in (vieille, temporaire, autre):
+        os.utime(p, (maintenant - 31 * JOUR, maintenant - 31 * JOUR))
+    os.utime(recente, (maintenant - 29 * JOUR, maintenant - 29 * JOUR))
+
+    assert purger_tables(30, tmp_path, maintenant=maintenant) == 2
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["notes.txt", recente.name]
+
+
+def test_purge_sans_repertoire(tmp_path):
+    assert purger_tables(30, tmp_path / "absent") == 0

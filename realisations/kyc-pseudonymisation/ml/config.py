@@ -157,4 +157,20 @@ SERVICE_PORT = 8010                    # port OVH pressenti (backlog 14)
 SERVICE_FORMATS = {"PNG", "JPEG"}
 SERVICE_IMAGE_OCTETS_MAX = 10 * 1024 * 1024
 SERVICE_IMAGE_PIXELS_MAX = 40_000_000  # refus avant décodage (images piégées) ; XFUND ≈ 2,5 Mpx
+
+# Exposition OVH (K5a) : Docker publie le port 8010 hors ufw -> jeton partagé backend <-> service, exigé partout
+# sauf sur /health ; service arrêté au démarrage si le jeton manque ou est trop court
+JETON_ENV = "KYC_JETON_SERVICE"        # variable d'environnement (jamais dans le code)
+JETON_ENTETE = "X-Kyc-Jeton"           # en-tête HTTP attendu
+JETON_LONGUEUR_MIN = 32                # caractères
+
+# Purge des tables de correspondance au démarrage (K5a) : tables non modifiées depuis plus de N jours supprimées
+TABLES_DUREE_VIE_ENV = "KYC_TABLES_DUREE_VIE_JOURS"
+TABLES_DUREE_VIE_JOURS_DEFAUT = 183
+
+# Exemples de la démo publique (K5a) : formulaires XFUND val, préparés par scripts/preparer_exemples.py ;
+# jamais de table de correspondance écrite pour un exemple
+EXEMPLES_DIR = ROOT / "data" / "exemples"
+EXEMPLES_MANIFESTE = "manifeste.json"  # [{"id", "fichier", "ecriture"}]
+EXEMPLE_ID_MOTIF = r"[a-z0-9_]{1,64}"
 # ======================================================
