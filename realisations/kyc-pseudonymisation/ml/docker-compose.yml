@@ -1,5 +1,6 @@
 services:
-  ml-service:
+  kyc-ml-service:                              # nom unique : projet compose « ml » partagé avec les autres MVPs sur OVH
+                                               # (« ml-service » y désigne le conteneur Sanofi ml_ml-service_1)
     image: kyc-ml-service:latest
     build:
       context: ..
