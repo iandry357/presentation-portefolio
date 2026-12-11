@@ -67,6 +67,15 @@ services:
     compose_file: /home/ubuntu/ml-project/realisations/gestion-patrimoine/ml/docker-compose.yml
     compose_service: ml-service
 
+  kyc-ml:
+    container_name: kyc-ml-service
+    mvp: kyc-pseudonymisation
+    port: 8010
+    priority: on-demand
+    ram_mb: 2000          # mesuré 1,96 Go en local (docker stats, 2026-12-04) : à corriger après mesure sur le VPS
+    compose_file: /home/ubuntu/ml-project/realisations/kyc-pseudonymisation/ml/docker-compose.yml
+    compose_service: ml-service
+
   neo4j:
     container_name: sanofi-neo4j
     mvp: sanofi
