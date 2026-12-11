@@ -72,9 +72,9 @@ services:
     mvp: kyc-pseudonymisation
     port: 8010
     priority: on-demand
-    ram_mb: 2000          # mesuré 1,96 Go en local (docker stats, 2026-12-04) : à corriger après mesure sur le VPS
+    ram_mb: 2600          # mesuré 2,49 Gio sur le VPS après 8 pages (docker stats, 2026-12-11) ; chargement 16,5 s
     compose_file: /home/ubuntu/ml-project/realisations/kyc-pseudonymisation/ml/docker-compose.yml
-    compose_service: ml-service
+    compose_service: kyc-ml-service
 
   neo4j:
     container_name: sanofi-neo4j
