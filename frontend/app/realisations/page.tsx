@@ -76,6 +76,15 @@ const POCS: PocCard[] = [
     tags: ['Open data', 'ETL', 'Pandas', 'BigQuery', 'FastAPI', 'Docker'],
     status: 'live',
   },
+  {
+    href: '/realisations/kyc-pseudonymisation',
+    title: 'KYC pseudonymisation',
+    company: 'Conformité / RGPD',
+    description:
+      "Pseudonymisation de formulaires KYC scannés sans envoi à un service externe : OCR local (RapidOCR), NER zero-shot GLiNER2 + règles avec validateurs, pseudonymes cohérents dans l'image, contrôle par re-OCR. Aucun entraînement ; fuite résiduelle mesurée à 3,4 % sur XFUND. Test en direct sur CPU.",
+    tags: ['OCR', 'NER', 'GLiNER', 'Pseudonymisation', 'RGPD', 'FastAPI', 'Docker'],
+    status: 'live',
+  },
 
 ];
 
