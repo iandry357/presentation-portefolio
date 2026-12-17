@@ -6,11 +6,13 @@ on:
       - infra-scaleway-v1.1
     paths:
       - 'infra/**'
+      - '.github/workflows/terraform.yml'
   pull_request:
     branches:
       - infra-scaleway-v1.1
     paths:
       - 'infra/**'
+      - '.github/workflows/terraform.yml'
   workflow_dispatch:
 
 jobs:
@@ -35,7 +37,7 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.14.6
-      
+
       - name: Terraform Format Check
         run: terraform fmt -check -recursive
 
@@ -43,6 +45,11 @@ jobs:
         env:
           CONTENT: ${{ secrets.TF_VARS_FILE }}
         run: echo "$CONTENT" > terraform.tfvars
+
+      - name: Check terraform.tfvars (noms seulement)
+        run: |
+          echo "lignes : $(wc -l < terraform.tfvars)"
+          grep -oE '^[a-z_0-9]+[[:space:]]*=' terraform.tfvars | tr -d ' =' | sort
 
       - name: Write backend.hcl
         env:
@@ -56,7 +63,7 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: terraform plan -var-file="terraform.tfvars" -out=tfplan
+        run: terraform plan -input=false -var-file="terraform.tfvars" -out=tfplan
 
       - name: Terraform Apply
         if: |
