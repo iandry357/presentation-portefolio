@@ -1,9 +1,29 @@
-"""Tests du rendu : masque en pixels, aplat identique au masque, étiquette."""
+"""Tests du rendu : masque en pixels, aplat identique au masque, étiquette ; JPEG publié (K5c)."""
+import io
+
 import numpy as np
 from PIL import Image
 
 from ml.alignement import Zone
-from ml.rendu import masque, rendre
+from ml.rendu import encoder_jpeg, masque, rendre
+
+
+def test_jpeg_reduit_aux_bonnes_proportions():
+    image = Image.new("RGB", (2480, 3508), (255, 255, 255))
+    with Image.open(io.BytesIO(encoder_jpeg(image, largeur_max=1240))) as sortie:
+        assert sortie.format == "JPEG" and sortie.size == (1240, 1754)
+
+
+def test_jpeg_image_etroite_pas_agrandie():
+    image = Image.new("RGB", (600, 800), (255, 255, 255))
+    with Image.open(io.BytesIO(encoder_jpeg(image, largeur_max=1240))) as sortie:
+        assert sortie.size == (600, 800)
+
+
+def test_jpeg_image_d_origine_intacte():
+    image = Image.new("RGBA", (2000, 100), (255, 255, 255, 0))
+    encoder_jpeg(image, largeur_max=1000)
+    assert image.mode == "RGBA" and image.size == (2000, 100)
 
 
 def _zone(boite, code="NOM"):

@@ -157,6 +157,10 @@ SERVICE_PORT = 8010                    # port OVH pressenti (backlog 14)
 SERVICE_FORMATS = {"PNG", "JPEG"}
 SERVICE_IMAGE_OCTETS_MAX = 10 * 1024 * 1024
 SERVICE_IMAGE_PIXELS_MAX = 40_000_000  # refus avant décodage (images piégées) ; XFUND ≈ 2,5 Mpx
+# Image renvoyée (K5c) : JPEG réduit pour l'affichage web (PNG pleine résolution ≈ 2,9 Mo par page) ; les boîtes des
+# entités restent dans le repère de l'image d'origine (largeur, hauteur de la réponse)
+SERVICE_RENDU_LARGEUR_MAX = 1240       # px (A4 à 150 dpi) ; une image plus étroite n'est pas agrandie
+SERVICE_RENDU_QUALITE_JPEG = 80
 
 # Exposition OVH (K5a) : Docker publie le port 8010 hors ufw -> jeton partagé backend <-> service, exigé partout
 # sauf sur /health ; service arrêté au démarrage si le jeton manque ou est trop court

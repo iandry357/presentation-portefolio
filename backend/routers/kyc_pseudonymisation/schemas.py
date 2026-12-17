@@ -13,9 +13,9 @@ class KycStatut(BaseModel):
 
 class KycResultat(BaseModel):
     exemple: str | None = None
-    largeur: int
+    largeur: int                  # image d'origine : repère des boîtes des entités
     hauteur: int
-    image_png_base64: str
+    image_jpeg_base64: str        # image pseudonymisée, JPEG réduit par le service (K5c)
     entites: list[dict[str, Any]]
     controle: dict[str, Any] | None = None
     temps: dict[str, Any]

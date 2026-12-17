@@ -3,6 +3,7 @@ Service ML KYC pseudonymisation — FastAPI, port 8010 (CPU).
 Formulaire scanné (PNG / JPEG) -> image pseudonymisée (aplats « [NOM_1] »), entités, rapport de contrôle ;
 pseudonymes cohérents dans un dossier, table de correspondance chiffrée (AES-256-GCM) stockée à part.
 Aucune valeur en clair dans les réponses ni les journaux ; aucun document conservé (seule la table chiffrée est écrite).
+Image renvoyée en JPEG réduit (image_jpeg_base64, K5c) ; largeur et hauteur = image d'origine, repère des boîtes.
 
 Routes (toutes sauf /health exigent l'en-tête X-Kyc-Jeton, K5a) :
     GET  /health
@@ -31,6 +32,7 @@ from ml.config import (CONTROLE_ACTIF, GLINER_MODELE, GLINER_SEUIL, JETON_ENTETE
 from ml.exemples import charger_exemples
 from ml.pseudonymisation import (ErreurTable, Registre, charger_registre, cle_depuis_env, duree_vie_depuis_env,
                                  purger_tables, sauver_registre, verifier_identifiant)
+from ml.rendu import encoder_jpeg
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("kyc-ml")
@@ -103,16 +105,15 @@ def _traiter(image: Image.Image, dossier: str | None, controle: bool) -> dict:
         if dossier:
             sauver_registre(registre, dossier, etat["cle"])
 
-    sortie = io.BytesIO()
-    resultat.image.save(sortie, format="PNG")
+    jpeg = encoder_jpeg(resultat.image)
     entites, rapport = resultat.entites(), resultat.controle()
     logger.info(f"[kyc-ml] dossier={dossier or '-'} {image.width}x{image.height} entites={len(entites)} "
-                f"alertes={rapport['alertes'] if rapport else '-'} temps={resultat.temps}")
+                f"alertes={rapport['alertes'] if rapport else '-'} jpeg={len(jpeg) // 1024} Ko temps={resultat.temps}")
     return {
         "dossier": dossier,
         "largeur": image.width,
         "hauteur": image.height,
-        "image_png_base64": base64.b64encode(sortie.getvalue()).decode("ascii"),
+        "image_jpeg_base64": base64.b64encode(jpeg).decode("ascii"),
         "entites": entites,
         "controle": rapport,
         "temps": resultat.temps,

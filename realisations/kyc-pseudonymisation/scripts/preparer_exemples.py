@@ -1,17 +1,22 @@
 """
-Exemples de la démo publique (K5a) : formulaires XFUND val (CC BY-NC-SA 4.0, données synthétiques).
+Exemples de la démo publique (K5a, K5c) : formulaires XFUND val (CC BY-NC-SA 4.0, données synthétiques).
 
 Étapes :
     copier       images de EXEMPLES -> data/exemples/ + manifeste.json (lu par le service, monté en lecture seule)
-    precalculer  appelle le service LOCAL (même code et même CPU qu'en production) pour chaque exemple et écrit
-                 data/exemples_prets/<id>.png (image pseudonymisée), <id>.json (entités, contrôle, temps) et index.json ;
-                 ces fichiers seront copiés vers le frontend en K5c (résultats affichés sans réveiller OVH)
+    precalculer  appelle le service (KYC_SERVICE_URL, local par défaut ; OVH pour la source retenue en K5c) pour chaque
+                 exemple et écrit data/exemples_prets/<id>.jpg (image pseudonymisée, JPEG réduit par le service),
+                 <id>.json (entités, contrôle, temps) et index.json
+    publier      (K5c) data/exemples_prets/ -> data/exemples_publies/ : <id>_original.jpg (original réduit par la
+                 même fonction que le service, ml.rendu.encoder_jpeg), <id>_pseudo.jpg, <id>.json, index.json ;
+                 copiés ensuite à la main vers frontend/public/kyc-pseudonymisation/exemples/
 
-Bibliothèque standard seulement : lancé avec le Python de Windows, service local démarré (docker compose up).
+copier et precalculer : bibliothèque standard seulement (Python de Windows ; service démarré).
+publier : Pillow et ml/ requis, lancé dans le conteneur kyc-explore.
 Le jeton est lu dans ../.env (KYC_JETON_SERVICE) ou dans l'environnement ; il n'est jamais affiché.
 
     python scripts\\preparer_exemples.py copier
     python scripts\\preparer_exemples.py precalculer
+    docker compose -f scripts\\docker-compose.yml run --rm explore python scripts/preparer_exemples.py publier
 """
 import argparse
 import base64
@@ -36,7 +41,9 @@ EXTENSION = ".jpg"
 ECRITURE_CSV = ROOT / "pipeline" / "annotations" / "ecriture_formulaires_v1.csv"
 SORTIE_EXEMPLES = ROOT / "data" / "exemples"
 SORTIE_PRETS = ROOT / "data" / "exemples_prets"
+SORTIE_PUBLIES = ROOT / "data" / "exemples_publies"
 MANIFESTE = "manifeste.json"                      # même nom que EXEMPLES_MANIFESTE (ml/config.py)
+INDEX = "index.json"
 FICHIER_ENV = ROOT / ".env"
 JETON_ENV = "KYC_JETON_SERVICE"
 JETON_ENTETE = "X-Kyc-Jeton"
@@ -100,22 +107,53 @@ def precalculer() -> None:
     if manquants:
         sys.exit(f"[ERREUR] exemples inconnus du service (copier, puis redémarrer le service) : {manquants}")
 
+    print(f"[precalculer] service : {SERVICE_URL}")
     SORTIE_PRETS.mkdir(parents=True, exist_ok=True)
     index = []
     for ident in EXEMPLES:
         r = _appel(f"/exemples/{ident}/pseudonymiser", jeton, {"controle": str(CONTROLE).lower()})
-        (SORTIE_PRETS / f"{ident}.png").write_bytes(base64.b64decode(r.pop("image_png_base64")))
+        jpeg = base64.b64decode(r.pop("image_jpeg_base64"))
+        (SORTIE_PRETS / f"{ident}.jpg").write_bytes(jpeg)
         (SORTIE_PRETS / f"{ident}.json").write_text(json.dumps(r, ensure_ascii=False, indent=2), encoding="utf-8")
         alertes = r["controle"]["alertes"] if r.get("controle") else None
         index.append({"id": ident, "ecriture": connus[ident], "largeur": r["largeur"], "hauteur": r["hauteur"],
                       "entites": len(r["entites"]), "alertes": alertes, "total_s": r["temps"].get("total_s")})
         print(f"  {ident:<10} {connus[ident]:<9} entités {len(r['entites']):>3}  alertes {alertes}  "
-              f"{r['temps'].get('total_s')} s")
-    (SORTIE_PRETS / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+              f"{r['temps'].get('total_s')} s  jpeg {len(jpeg) // 1024} Ko")
+    (SORTIE_PRETS / INDEX).write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[precalculer] {len(index)} exemples -> {SORTIE_PRETS}")
 
 
+def publier() -> None:
+    from PIL import Image                            # conteneur kyc-explore seulement
+    from ml.rendu import encoder_jpeg                # même réduction que l'image renvoyée par le service
+
+    fichier_index = SORTIE_PRETS / INDEX
+    if not fichier_index.is_file():
+        sys.exit(f"[ERREUR] {fichier_index} absent : lancer precalculer d'abord")
+    index = json.loads(fichier_index.read_text(encoding="utf-8"))
+    SORTIE_PUBLIES.mkdir(parents=True, exist_ok=True)
+    total = 0
+    for entree in index:
+        ident = entree["id"]
+        original = SORTIE_EXEMPLES / f"{ident}{EXTENSION}"
+        pseudo = SORTIE_PRETS / f"{ident}.jpg"
+        for chemin in (original, pseudo, SORTIE_PRETS / f"{ident}.json"):
+            if not chemin.is_file():
+                sys.exit(f"[ERREUR] fichier absent : {chemin} (copier, puis precalculer)")
+        with Image.open(original) as image:
+            octets_original = encoder_jpeg(image)
+        (SORTIE_PUBLIES / f"{ident}_original.jpg").write_bytes(octets_original)
+        shutil.copy2(pseudo, SORTIE_PUBLIES / f"{ident}_pseudo.jpg")
+        shutil.copy2(SORTIE_PRETS / f"{ident}.json", SORTIE_PUBLIES / f"{ident}.json")
+        taille = len(octets_original) + pseudo.stat().st_size
+        total += taille
+        print(f"  {ident:<10} original {len(octets_original) // 1024:>4} Ko  pseudo {pseudo.stat().st_size // 1024:>4} Ko")
+    shutil.copy2(fichier_index, SORTIE_PUBLIES / INDEX)
+    print(f"[publier] {len(index)} exemples ({total // 1024} Ko d'images) -> {SORTIE_PUBLIES}")
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Exemples de la démo publique KYC (K5a)")
-    parser.add_argument("etape", choices=["copier", "precalculer"])
-    {"copier": copier, "precalculer": precalculer}[parser.parse_args().etape]()
+    parser = argparse.ArgumentParser(description="Exemples de la démo publique KYC (K5a, K5c)")
+    parser.add_argument("etape", choices=["copier", "precalculer", "publier"])
+    {"copier": copier, "precalculer": precalculer, "publier": publier}[parser.parse_args().etape]()
