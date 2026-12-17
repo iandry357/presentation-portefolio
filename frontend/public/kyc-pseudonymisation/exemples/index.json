@@ -1,0 +1,74 @@
+[
+  {
+    "id": "fr_val_0",
+    "ecriture": "manuscrit",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 5,
+    "alertes": 0,
+    "total_s": 8.741
+  },
+  {
+    "id": "fr_val_3",
+    "ecriture": "manuscrit",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 14,
+    "alertes": 0,
+    "total_s": 6.507
+  },
+  {
+    "id": "fr_val_8",
+    "ecriture": "manuscrit",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 19,
+    "alertes": 2,
+    "total_s": 6.862
+  },
+  {
+    "id": "fr_val_19",
+    "ecriture": "manuscrit",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 39,
+    "alertes": 6,
+    "total_s": 10.678
+  },
+  {
+    "id": "fr_val_2",
+    "ecriture": "imprime",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 17,
+    "alertes": 1,
+    "total_s": 3.522
+  },
+  {
+    "id": "fr_val_5",
+    "ecriture": "imprime",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 9,
+    "alertes": 3,
+    "total_s": 3.668
+  },
+  {
+    "id": "fr_val_11",
+    "ecriture": "imprime",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 14,
+    "alertes": 6,
+    "total_s": 6.168
+  },
+  {
+    "id": "fr_val_33",
+    "ecriture": "imprime",
+    "largeur": 2480,
+    "hauteur": 3508,
+    "entites": 15,
+    "alertes": 5,
+    "total_s": 7.056
+  }
+]

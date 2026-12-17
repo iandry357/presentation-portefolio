@@ -31,6 +31,7 @@ from routers.immobilier.org_router import router as immobilier_org_router
 from routers.sqli.router import router as sqli_router
 from routers.beelix.router import router as beelix_router
 from routers.wavestone.router import router as wavestone_router
+from routers.kyc_pseudonymisation.router import router as kyc_router
 
 
 # from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -63,9 +64,9 @@ async def lifespan(app: FastAPI):
     #     scheduler.add_job(schedule_pipeline, CronTrigger(hour="8,13,18"))
     #     scheduler.start()
     #     logger.info("✅ Scheduler démarré : pipeline jobs 3x/jour (8h, 13h, 18h)")
-    
+
     yield
-    
+
     # Shutdown
     # if settings.ENVIRONMENT == "production":
     #     scheduler.shutdown()
@@ -114,6 +115,7 @@ app.include_router(immobilier_org_router)
 app.include_router(sqli_router)
 app.include_router(beelix_router)
 app.include_router(wavestone_router)
+app.include_router(kyc_router)
 
 @app.get("/")
 async def root():

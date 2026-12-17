@@ -1,0 +1,694 @@
+{
+  "exemple": "fr_val_19",
+  "dossier": null,
+  "largeur": 2480,
+  "hauteur": 3508,
+  "entites": [
+    {
+      "pseudonyme": "IBAN_1",
+      "code": "IBAN",
+      "famille": "identifiant",
+      "score": 0.057,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1735.0,
+          419.1,
+          2354.0,
+          489.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "IBAN_2",
+      "code": "IBAN",
+      "famille": "identifiant",
+      "score": 0.0756,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1736.0,
+          495.1,
+          2338.0,
+          542.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.0502,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1249.0,
+          694.9,
+          1530.0,
+          746.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_1",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.7724,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          461.0,
+          928.3,
+          725.0,
+          1018.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_2",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.0512,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          140.0,
+          974.2,
+          221.0,
+          1025.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_1",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7,
+      "source": "regle:cle_valeur_cle",
+      "boites": [
+        [
+          1747.0,
+          977.8,
+          2206.0,
+          1029.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_3",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.7,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          1742.0,
+          1066.2,
+          2175.0,
+          1112.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_2",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.8897,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          263.0,
+          1096.2,
+          810.0,
+          1172.3
+        ],
+        [
+          874.0,
+          1099.8,
+          1105.0,
+          1159.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_2",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.0648,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1585.0,
+          1145.8,
+          1650.0,
+          1158.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_2",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.193,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          191.0,
+          1190.0,
+          342.0,
+          1237.7
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_3",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.4299,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1092.0,
+          1380.9,
+          1309.0,
+          1460.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_4",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7,
+      "source": "regle:cle_valeur_cle",
+      "boites": [
+        [
+          1744.0,
+          1434.0,
+          2176.0,
+          1479.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_4",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.9275,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          326.0,
+          1460.5,
+          505.0,
+          1541.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_5",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.8645,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          1096.2,
+          1460.5,
+          1320.4,
+          1527.7
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "DATE_NAISSANCE_1",
+      "code": "DATE_NAISSANCE",
+      "famille": "date",
+      "score": 0.9997,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:code_postal",
+      "boites": [
+        [
+          181.0,
+          1536.5,
+          710.0,
+          1626.7
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "DATE_NAISSANCE_2",
+      "code": "DATE_NAISSANCE",
+      "famille": "date",
+      "score": 0.9997,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:code_postal",
+      "boites": [
+        [
+          1001.0,
+          1541.8,
+          1523.0,
+          1621.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_1",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.9984,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:cle_valeur_contient",
+      "boites": [
+        [
+          286.0,
+          1601.9,
+          681.0,
+          1681.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_2",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.993,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:cle_valeur_contient",
+      "boites": [
+        [
+          1112.0,
+          1610.8,
+          1523.0,
+          1679.7
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "CODE_POSTAL_1",
+      "code": "CODE_POSTAL",
+      "famille": "adresse",
+      "score": 0.9952,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:code_postal",
+      "boites": [
+        [
+          214.7,
+          1773.4,
+          312.9,
+          1826.5
+        ],
+        [
+          331.0,
+          1739.9,
+          522.0,
+          1823.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "CODE_POSTAL_2",
+      "code": "CODE_POSTAL",
+      "famille": "adresse",
+      "score": 0.9975,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:code_postal",
+      "boites": [
+        [
+          1044.4,
+          1771.7,
+          1131.9,
+          1824.7
+        ],
+        [
+          1162.0,
+          1732.8,
+          1385.0,
+          1821.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_3",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9999,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          314.0,
+          1814.1,
+          506.0,
+          1888.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_3",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9993,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          1151.0,
+          1812.3,
+          1339.0,
+          1893.7
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_1",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9986,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:telephone",
+      "boites": [
+        [
+          227.0,
+          1888.4,
+          603.0,
+          1962.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_2",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9969,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:telephone",
+      "boites": [
+        [
+          986.8,
+          1883.1,
+          1443.7,
+          1982.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "DATE_NAISSANCE_3",
+      "code": "DATE_NAISSANCE",
+      "famille": "date",
+      "score": 0.9,
+      "source": "gliner:gliner2_pii+regle:date_num",
+      "boites": [
+        [
+          1741.0,
+          1891.9,
+          2064.0,
+          1945.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "CODE_POSTAL_3",
+      "code": "CODE_POSTAL",
+      "famille": "adresse",
+      "score": 0.0696,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          171.0,
+          1992.7,
+          279.4,
+          2040.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_3",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9989,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:telephone",
+      "boites": [
+        [
+          319.0,
+          1960.9,
+          690.0,
+          2031.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_4",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9964,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:telephone",
+      "boites": [
+        [
+          1160.0,
+          1960.9,
+          1546.0,
+          2029.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "EMAIL_1",
+      "code": "EMAIL",
+      "famille": "contact",
+      "score": 0.903,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:email_espace",
+      "boites": [
+        [
+          276.0,
+          2029.8,
+          754.0,
+          2104.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "EMAIL_2",
+      "code": "EMAIL",
+      "famille": "contact",
+      "score": 1.0,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:email",
+      "boites": [
+        [
+          885.0,
+          2031.6,
+          1632.0,
+          2120.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_3",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.3911,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          421.0,
+          2332.2,
+          616.0,
+          2418.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_5",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.1445,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          936.0,
+          2579.7,
+          1057.0,
+          2627.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_6",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.06,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1079.0,
+          2579.7,
+          1191.0,
+          2627.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_7",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.0876,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1205.0,
+          2579.7,
+          1327.0,
+          2627.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_8",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.1635,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1341.0,
+          2579.7,
+          1453.0,
+          2627.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.128,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1890.0,
+          2807.8,
+          2181.0,
+          2855.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.073,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1818.0,
+          2938.7,
+          2267.0,
+          2986.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_9",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7692,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          147.0,
+          3198.6,
+          393.0,
+          3283.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_10",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7514,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          539.0,
+          3198.6,
+          744.0,
+          3283.4
+        ]
+      ]
+    }
+  ],
+  "controle": {
+    "alertes": 6,
+    "zones": [
+      {
+        "code": "PRENOM",
+        "famille": "nom",
+        "score": 0.7,
+        "boite": [
+          1766.0,
+          1474.6,
+          1956.0,
+          1527.7
+        ]
+      },
+      {
+        "code": "ADRESSE",
+        "famille": "adresse",
+        "score": 0.7,
+        "boite": [
+          1769.0,
+          1626.7,
+          2130.0,
+          1678.0
+        ]
+      },
+      {
+        "code": "VILLE",
+        "famille": "adresse",
+        "score": 0.7,
+        "boite": [
+          1776.0,
+          1840.6,
+          2209.0,
+          1888.4
+        ]
+      },
+      {
+        "code": "TELEPHONE",
+        "famille": "contact",
+        "score": 0.7,
+        "boite": [
+          922.0,
+          1916.7,
+          993.0,
+          1967.9
+        ]
+      },
+      {
+        "code": "TELEPHONE",
+        "famille": "contact",
+        "score": 0.7,
+        "boite": [
+          1769.0,
+          1992.7,
+          2185.0,
+          2038.7
+        ]
+      },
+      {
+        "code": "VILLE",
+        "famille": "adresse",
+        "score": 0.7,
+        "boite": [
+          921.0,
+          2362.2,
+          1018.0,
+          2411.8
+        ]
+      }
+    ]
+  },
+  "temps": {
+    "ocr_s": 3.147,
+    "detection_s": 2.179,
+    "rendu_s": 0.017,
+    "controle_s": 5.335,
+    "total_s": 10.678
+  },
+  "versions": {
+    "gliner": "gliner2_pii",
+    "seuil": 0.05,
+    "taxonomie": "1"
+  }
+}

@@ -154,6 +154,14 @@ async def chat_route(
     try:
         async with httpx.AsyncClient(timeout=ML_SERVICE_TIMEOUT_SEC) as client:
             response = await client.post(_ml_service_url(), json=payload)
+            if response.status_code == 503:
+                # llama-gp non réveillable (groupe llama plein, RAM) : motif lisible transmis au frontend
+                try:
+                    motif = response.json().get("detail") or response.text
+                except ValueError:
+                    motif = response.text
+                logger.warning(f"⚠️ /gestion-patrimoine/chat assistant indisponible : {motif}")
+                raise HTTPException(status_code=503, detail=f"Assistant temporairement indisponible : {motif}")
             if response.status_code >= 400:
                 logger.error(f"❌ /gestion-patrimoine/chat ml-service returned {response.status_code}: {response.text}")
                 raise HTTPException(status_code=502, detail=f"ml-service error: {response.text}")

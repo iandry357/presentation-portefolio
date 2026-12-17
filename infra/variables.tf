@@ -262,3 +262,9 @@ variable "gcp_service_account_json_immobilier" {
   type        = string
   sensitive   = true
 }
+
+variable "kyc_jeton_service" {
+  description = "Jeton partagé backend <-> service ML KYC (en-tête X-Kyc-Jeton, même valeur que le .env du MVP, 32 caractères au moins)"
+  type        = string
+  sensitive   = true
+}

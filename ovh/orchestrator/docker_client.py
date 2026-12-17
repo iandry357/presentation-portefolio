@@ -10,6 +10,12 @@ def load_registry() -> dict:
         return yaml.safe_load(f)["services"]
 
 
+def load_groupes() -> dict:
+    """Section « groupes » du registry (ex. {"llama": {"max_actifs": 2}}) ; vide si absente."""
+    with open(REGISTRY_PATH) as f:
+        return yaml.safe_load(f).get("groupes") or {}
+
+
 def _client():
     return docker.from_env()
 

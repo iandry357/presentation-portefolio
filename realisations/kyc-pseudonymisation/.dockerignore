@@ -1,0 +1,5 @@
+venv-kyc/
+data/
+**/__pycache__/
+**/*.pyc
+.env

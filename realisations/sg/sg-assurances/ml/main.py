@@ -179,6 +179,10 @@ def predict_qwen_finetuned(request: QwenRequest):
             max_new_tokens=request.max_new_tokens,
         )
         return result
+    except qwen_finetuned_client.LlamaIndisponible as e:
+        # Refus de l'orchestrateur (groupe llama plein, RAM) : motif affiché tel quel dans la page
+        logger.warning(f"[ml-service] llama-sg indisponible : {e}")
+        return {"generated_text": f"Modèle indisponible : {e}", "model_type": "finetuned"}
     except Exception as e:
         logger.warning(f"[ml-service] Qwen finetuned non disponible : {e}")
         return {"generated_text": "Vertex Endpoint non disponible", "model_type": "finetuned"}
@@ -192,6 +196,12 @@ def predict_qwen_dual(request: QwenRequest):
             max_new_tokens=request.max_new_tokens,
         )
         return result
+    except qwen_finetuned_client.LlamaIndisponible as e:
+        logger.warning(f"[ml-service] llama-sg indisponible : {e}")
+        return {
+            "base":      {"generated_text": "Vertex Endpoint non disponible", "model_type": "base"},
+            "finetuned": {"generated_text": f"Modèle indisponible : {e}", "model_type": "finetuned"},
+        }
     except Exception as e:
         logger.warning(f"[ml-service] Qwen dual non disponible : {e}")
         return {

@@ -1,0 +1,997 @@
+{
+  "xfund": {
+    "date": "2026-11-26 16:39:00",
+    "licence": "CC BY-NC-SA 4.0 (README du dépôt)",
+    "acces_restreint": false,
+    "fichiers": 204,
+    "extensions": {
+      ".jpg": 199,
+      ".json": 2,
+      ".zip": 2,
+      ".md": 1
+    },
+    "dossiers": [
+      ".",
+      "data",
+      "images",
+      "images/fr.train",
+      "images/fr.val"
+    ],
+    "format": "JSON XFUND d'origine",
+    "stats": [
+      {
+        "split": "train",
+        "formulaires": 149,
+        "images_trouvees": 149,
+        "mots_moyen": 257,
+        "mots_max": 720,
+        "formulaires_plus_de_384_mots": 22,
+        "label_other": 2709,
+        "label_header": 183,
+        "label_question": 2497,
+        "label_answer": 3427
+      },
+      {
+        "split": "val",
+        "formulaires": 50,
+        "images_trouvees": 50,
+        "mots_moyen": 283,
+        "mots_max": 970,
+        "formulaires_plus_de_384_mots": 10,
+        "label_other": 1131,
+        "label_question": 1023,
+        "label_answer": 1281,
+        "label_header": 66
+      }
+    ],
+    "cles_frequentes": [
+      {
+        "cle": "nom :",
+        "occurrences": 78
+      },
+      {
+        "cle": "adresse :",
+        "occurrences": 65
+      },
+      {
+        "cle": "prénom :",
+        "occurrences": 63
+      },
+      {
+        "cle": "code postal :",
+        "occurrences": 54
+      },
+      {
+        "cle": "date de naissance :",
+        "occurrences": 49
+      },
+      {
+        "cle": "téléphone :",
+        "occurrences": 37
+      },
+      {
+        "cle": "code postal",
+        "occurrences": 33
+      },
+      {
+        "cle": "nom",
+        "occurrences": 32
+      },
+      {
+        "cle": "ville :",
+        "occurrences": 32
+      },
+      {
+        "cle": "ville",
+        "occurrences": 27
+      },
+      {
+        "cle": "adresse",
+        "occurrences": 26
+      },
+      {
+        "cle": "signature :",
+        "occurrences": 25
+      },
+      {
+        "cle": "pays :",
+        "occurrences": 22
+      },
+      {
+        "cle": "prénom",
+        "occurrences": 22
+      },
+      {
+        "cle": "date :",
+        "occurrences": 21
+      },
+      {
+        "cle": "date de naissance",
+        "occurrences": 21
+      },
+      {
+        "cle": "nationalité :",
+        "occurrences": 21
+      },
+      {
+        "cle": "e-mail :",
+        "occurrences": 20
+      },
+      {
+        "cle": "sexe :",
+        "occurrences": 19
+      },
+      {
+        "cle": "téléphone",
+        "occurrences": 18
+      },
+      {
+        "cle": "courriel :",
+        "occurrences": 17
+      },
+      {
+        "cle": "email :",
+        "occurrences": 16
+      },
+      {
+        "cle": "courriel",
+        "occurrences": 12
+      },
+      {
+        "cle": "commune :",
+        "occurrences": 11
+      },
+      {
+        "cle": "sexe",
+        "occurrences": 11
+      },
+      {
+        "cle": "rue :",
+        "occurrences": 11
+      },
+      {
+        "cle": "fonction :",
+        "occurrences": 11
+      },
+      {
+        "cle": "lieu de naissance :",
+        "occurrences": 11
+      },
+      {
+        "cle": "date",
+        "occurrences": 11
+      },
+      {
+        "cle": "prenom :",
+        "occurrences": 10
+      },
+      {
+        "cle": "pays",
+        "occurrences": 10
+      },
+      {
+        "cle": "signature",
+        "occurrences": 10
+      },
+      {
+        "cle": "tél. :",
+        "occurrences": 10
+      },
+      {
+        "cle": "lieu de naissance",
+        "occurrences": 10
+      },
+      {
+        "cle": "à",
+        "occurrences": 10
+      },
+      {
+        "cle": "fax :",
+        "occurrences": 10
+      },
+      {
+        "cle": "tél :",
+        "occurrences": 9
+      },
+      {
+        "cle": "nom:",
+        "occurrences": 9
+      },
+      {
+        "cle": "année",
+        "occurrences": 8
+      },
+      {
+        "cle": "date:",
+        "occurrences": 7
+      },
+      {
+        "cle": "né(e) le",
+        "occurrences": 7
+      },
+      {
+        "cle": "prénom:",
+        "occurrences": 7
+      },
+      {
+        "cle": "profession :",
+        "occurrences": 7
+      },
+      {
+        "cle": "nom d'usage :",
+        "occurrences": 7
+      },
+      {
+        "cle": "mail :",
+        "occurrences": 7
+      },
+      {
+        "cle": "localité :",
+        "occurrences": 7
+      },
+      {
+        "cle": "e-mail",
+        "occurrences": 7
+      },
+      {
+        "cle": "province",
+        "occurrences": 7
+      },
+      {
+        "cle": "tel :",
+        "occurrences": 7
+      },
+      {
+        "cle": "code postal:",
+        "occurrences": 6
+      },
+      {
+        "cle": "province :",
+        "occurrences": 6
+      },
+      {
+        "cle": "adresse courriel :",
+        "occurrences": 6
+      },
+      {
+        "cle": "nationalité",
+        "occurrences": 6
+      },
+      {
+        "cle": "prénom*",
+        "occurrences": 6
+      },
+      {
+        "cle": "portable :",
+        "occurrences": 6
+      },
+      {
+        "cle": "numéro de téléphone",
+        "occurrences": 6
+      },
+      {
+        "cle": "lieu",
+        "occurrences": 6
+      },
+      {
+        "cle": "nom de naissance :",
+        "occurrences": 6
+      },
+      {
+        "cle": "fonction",
+        "occurrences": 5
+      },
+      {
+        "cle": "nom, prénom :",
+        "occurrences": 5
+      }
+    ]
+  },
+  "ai4privacy": {
+    "date": "2026-11-26 16:34:12",
+    "licence": "other",
+    "acces_restreint": false,
+    "colonnes": [
+      "source_text",
+      "masked_text",
+      "privacy_mask",
+      "split",
+      "uid",
+      "language",
+      "region",
+      "script",
+      "mbert_tokens",
+      "mbert_token_classes"
+    ],
+    "colonne_langue": "language",
+    "exemples": 1500,
+    "longueur_moyenne_caracteres": 128,
+    "longueur_max_caracteres": 411,
+    "fichier": "data/raw/ai4privacy/ai4privacy_fr_echantillon.jsonl",
+    "etiquettes": {
+      "GIVENNAME": 1082,
+      "SURNAME": 390,
+      "CITY": 258,
+      "TELEPHONENUM": 252,
+      "EMAIL": 191,
+      "TIME": 181,
+      "DATE": 162,
+      "STREET": 161,
+      "BUILDINGNUM": 148,
+      "IDCARDNUM": 116,
+      "TITLE": 101,
+      "ZIPCODE": 77,
+      "PASSPORTNUM": 71,
+      "AGE": 70,
+      "TAXNUM": 34,
+      "SEX": 34,
+      "SOCIALNUM": 32,
+      "GENDER": 29,
+      "CREDITCARDNUMBER": 27,
+      "DRIVERLICENSENUM": 24
+    }
+  },
+  "ocr (cuda)": {
+    "date": "2026-11-26 17:52:12",
+    "split": "val",
+    "graine": 42,
+    "note": "rappel = mots de la vérité XFUND retrouvés (multiensemble, texte normalisé) ; « valeurs » = mots des champs remplis (label answer), là où sont les données personnelles ; ram_ajoutee_mo fiable pour le premier moteur seulement (même processus)",
+    "visuels": "data/reports/ocr_visuels/cuda",
+    "moteurs": [
+      {
+        "moteur": "doctr",
+        "boites": "mot",
+        "chargement_s": 4.8,
+        "ram_ajoutee_mo": 1064,
+        "formulaires": 3,
+        "temps_moyen_s": 0.52,
+        "boites_moyen": 356,
+        "rappel_mots": 0.803,
+        "rappel_mots_valeurs": 0.629,
+        "couverture_valeurs": 0.834
+      },
+      {
+        "moteur": "tesseract",
+        "boites": "mot",
+        "chargement_s": 0.4,
+        "ram_ajoutee_mo": 49,
+        "formulaires": 3,
+        "temps_moyen_s": 2.55,
+        "boites_moyen": 327,
+        "rappel_mots": 0.67,
+        "rappel_mots_valeurs": 0.532,
+        "couverture_valeurs": 0.593
+      }
+    ]
+  },
+  "paddle_bench (cpu)": {
+    "date": "2026-11-26 17:32:05",
+    "split": "val",
+    "graine": 42,
+    "cpu_disponibles": 8,
+    "threads": "défaut PaddleOCR",
+    "cles_resultat_paddle": [
+      "doc_preprocessor_res",
+      "dt_polys",
+      "input_path",
+      "model_settings",
+      "page_index",
+      "rec_boxes",
+      "rec_polys",
+      "rec_scores",
+      "rec_texts",
+      "return_word_box",
+      "text_det_params",
+      "text_rec_score_thresh",
+      "text_type",
+      "textline_orientation_angles",
+      "vis_fonts"
+    ],
+    "visuels": "data/reports/paddle_bench",
+    "configs": [
+      {
+        "nom": "medium_plein",
+        "chargement_s": 14.0,
+        "formulaires": 3,
+        "temps_moyen_s": 80.62,
+        "boites_moyen": 99,
+        "rappel_mots": 0.877,
+        "rappel_mots_valeurs": 0.658
+      },
+      {
+        "nom": "medium_plein_onednn",
+        "onednn": true,
+        "erreur": "NotImplementedError: (Unimplemented) ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]  (at /paddle/paddle/fluid/framework/new_executor/instruction/onednn/onednn_instruction.cc:116)\n"
+      },
+      {
+        "nom": "medium_1600",
+        "limite": 1600,
+        "chargement_s": 0.7,
+        "formulaires": 3,
+        "temps_moyen_s": 34.07,
+        "boites_moyen": 95,
+        "rappel_mots": 0.864,
+        "rappel_mots_valeurs": 0.647
+      },
+      {
+        "nom": "medium_960",
+        "limite": 960,
+        "chargement_s": 0.7,
+        "formulaires": 3,
+        "temps_moyen_s": 25.69,
+        "boites_moyen": 90,
+        "rappel_mots": 0.847,
+        "rappel_mots_valeurs": 0.607
+      },
+      {
+        "nom": "mobile_v5_plein",
+        "det": "PP-OCRv5_mobile_det",
+        "rec": "latin_PP-OCRv5_mobile_rec",
+        "chargement_s": 8.3,
+        "formulaires": 3,
+        "temps_moyen_s": 25.55,
+        "boites_moyen": 98,
+        "rappel_mots": 0.864,
+        "rappel_mots_valeurs": 0.573
+      },
+      {
+        "nom": "mobile_v5_plein_onednn",
+        "det": "PP-OCRv5_mobile_det",
+        "rec": "latin_PP-OCRv5_mobile_rec",
+        "onednn": true,
+        "erreur": "NotImplementedError: (Unimplemented) ConvertPirAttribute2RuntimeAttribute not support [pir::ArrayAttribute<pir::DoubleAttribute>]  (at /paddle/paddle/fluid/framework/new_executor/instruction/onednn/onednn_instruction.cc:116)\n"
+      },
+      {
+        "nom": "mobile_v5_1600",
+        "det": "PP-OCRv5_mobile_det",
+        "rec": "latin_PP-OCRv5_mobile_rec",
+        "limite": 1600,
+        "chargement_s": 0.2,
+        "formulaires": 3,
+        "temps_moyen_s": 17.36,
+        "boites_moyen": 94,
+        "rappel_mots": 0.856,
+        "rappel_mots_valeurs": 0.596
+      }
+    ]
+  },
+  "paddle_bench (cpu, threads 8)": {
+    "date": "2026-11-26 18:00:21",
+    "split": "val",
+    "graine": 42,
+    "cpu_disponibles": 8,
+    "threads": 8,
+    "cles_resultat_paddle": [
+      "doc_preprocessor_res",
+      "dt_polys",
+      "input_path",
+      "model_settings",
+      "page_index",
+      "rec_boxes",
+      "rec_polys",
+      "rec_scores",
+      "rec_texts",
+      "return_word_box",
+      "text_det_params",
+      "text_rec_score_thresh",
+      "text_type",
+      "textline_orientation_angles",
+      "vis_fonts"
+    ],
+    "visuels": "data/reports/paddle_bench/threads_8",
+    "configs": [
+      {
+        "nom": "medium_plein",
+        "chargement_s": 10.4,
+        "formulaires": 3,
+        "temps_moyen_s": 79.99,
+        "boites_moyen": 99,
+        "rappel_mots": 0.877,
+        "rappel_mots_valeurs": 0.658,
+        "couverture_valeurs": 0.978
+      },
+      {
+        "nom": "medium_1600",
+        "limite": 1600,
+        "chargement_s": 0.9,
+        "formulaires": 3,
+        "temps_moyen_s": 33.02,
+        "boites_moyen": 95,
+        "rappel_mots": 0.864,
+        "rappel_mots_valeurs": 0.647,
+        "couverture_valeurs": 0.969
+      },
+      {
+        "nom": "mobile_v5_1600",
+        "det": "PP-OCRv5_mobile_det",
+        "rec": "latin_PP-OCRv5_mobile_rec",
+        "limite": 1600,
+        "chargement_s": 0.3,
+        "formulaires": 3,
+        "temps_moyen_s": 16.02,
+        "boites_moyen": 94,
+        "rappel_mots": 0.856,
+        "rappel_mots_valeurs": 0.596,
+        "couverture_valeurs": 1.0
+      }
+    ]
+  },
+  "paddle_bench (cpu, onnx)": {
+    "date": "2026-11-26 18:30:15",
+    "split": "val",
+    "graine": 42,
+    "cpu_disponibles": 8,
+    "threads": 8,
+    "cles_resultat_paddle": [
+      "boxes",
+      "elapse",
+      "elapse_list",
+      "img",
+      "scores",
+      "txts",
+      "viser",
+      "word_results"
+    ],
+    "visuels": "data/reports/paddle_bench/onnx",
+    "configs": [
+      {
+        "nom": "rapid_v6_medium_plein",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "medium",
+        "cote_max": 4000,
+        "chargement_s": 1.3,
+        "formulaires": 3,
+        "temps_moyen_s": 129.5,
+        "boites_moyen": 97,
+        "rappel_mots": 0.881,
+        "rappel_mots_valeurs": 0.67,
+        "couverture_valeurs": 0.971
+      },
+      {
+        "nom": "rapid_v6_medium_2000",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "medium",
+        "chargement_s": 0.0,
+        "formulaires": 3,
+        "temps_moyen_s": 85.52,
+        "boites_moyen": 100,
+        "rappel_mots": 0.896,
+        "rappel_mots_valeurs": 0.68,
+        "couverture_valeurs": 0.959
+      },
+      {
+        "nom": "rapid_v6_small_2000",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "chargement_s": 0.0,
+        "formulaires": 3,
+        "temps_moyen_s": 3.18,
+        "boites_moyen": 97,
+        "rappel_mots": 0.873,
+        "rappel_mots_valeurs": 0.649,
+        "couverture_valeurs": 0.993
+      }
+    ]
+  },
+  "paddle_bench (cpu, retenus_10)": {
+    "date": "2026-11-26 18:39:19",
+    "split": "val",
+    "graine": 42,
+    "cpu_disponibles": 8,
+    "threads": 8,
+    "cles_resultat_paddle": [
+      "boxes",
+      "elapse",
+      "elapse_list",
+      "img",
+      "scores",
+      "txts",
+      "viser",
+      "word_results"
+    ],
+    "visuels": "data/reports/paddle_bench/retenus_10",
+    "configs": [
+      {
+        "nom": "rapid_v6_small_2000",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "chargement_s": 1.6,
+        "formulaires": 10,
+        "temps_moyen_s": 2.86,
+        "boites_moyen": 73,
+        "rappel_mots": 0.913,
+        "rappel_mots_valeurs": 0.781,
+        "couverture_valeurs": 0.928
+      },
+      {
+        "nom": "rapid_v6_small_2000_mots",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "mots": true,
+        "chargement_s": 0.0,
+        "format_mots": "(('S', 0.99685, [[233, 122], [406, 122], [406, 403], [233, 403]]),)",
+        "boites": "mot",
+        "formulaires": 10,
+        "temps_moyen_s": 2.82,
+        "boites_moyen": 270,
+        "rappel_mots": 0.922,
+        "rappel_mots_valeurs": 0.797,
+        "couverture_valeurs": 0.83
+      },
+      {
+        "nom": "paddle_mobile_v5_1600",
+        "det": "PP-OCRv5_mobile_det",
+        "rec": "latin_PP-OCRv5_mobile_rec",
+        "limite": 1600,
+        "chargement_s": 11.3,
+        "formulaires": 10,
+        "temps_moyen_s": 13.27,
+        "boites_moyen": 72,
+        "rappel_mots": 0.896,
+        "rappel_mots_valeurs": 0.685,
+        "couverture_valeurs": 0.979
+      }
+    ]
+  },
+  "gliner (cpu)": {
+    "date": "2026-11-26 22:18:17",
+    "exemples": 20,
+    "seuil": 0.3,
+    "etiquettes": "first name, last name, date of birth, place of birth, street address, postal code, city, phone number, email address, iban, social security number, identity document number",
+    "note": "rappel indicatif : valeur ai4privacy contenue dans une prédiction (ou l'inverse), toutes étiquettes, sans correspondance de taxonomie ; la vraie mesure est en K2",
+    "modeles": [
+      {
+        "modele": "urchade/gliner_multi_pii-v1",
+        "device": "cpu",
+        "chargement_s": 57.3,
+        "temps_moyen_ms": 161,
+        "ram_ajoutee_mo": 2127,
+        "entites_predites": 30,
+        "rappel_indicatif": 0.635
+      },
+      {
+        "modele": "urchade/gliner_multi_pii-v1 (aperçus)",
+        "apercus": [
+          {
+            "texte": " Nous vous rappelons que votre numéro de téléphone +33 19.411 0528 est enregistré dans notre base de données. Si vous souhaitez mettre à jour vos coordonnées, veuillez nous contacter à noellatev@tutan",
+            "predictions": [
+              {
+                "texte": "+33 19.411 0528",
+                "etiquette": "phone number",
+                "score": 0.999
+              },
+              {
+                "texte": "noellatev@tutanota.com",
+                "etiquette": "email address",
+                "score": 0.998
+              }
+            ]
+          },
+          {
+            "texte": "À l'attention de Luo Boni Lavicka, veuillez trouver ci-joint la liste des documents requis pour le projet d'histoire de l'architecture des bâtiments civiques, y compris votre CHE-049-243-855 et votre ",
+            "predictions": [
+              {
+                "texte": "CHE-049-243-855",
+                "etiquette": "postal code",
+                "score": 0.775
+              },
+              {
+                "texte": "O@aol.com",
+                "etiquette": "email address",
+                "score": 0.958
+              }
+            ]
+          },
+          {
+            "texte": "Je suis perdu Mhamed, je ne peux pas trouver le chemin pour rejoindre le groupe de conversation à Oberengstringen. Pouvez-vous m'aider ?",
+            "predictions": [
+              {
+                "texte": "Mhamed",
+                "etiquette": "first name",
+                "score": 0.807
+              },
+              {
+                "texte": "Oberengstringen",
+                "etiquette": "city",
+                "score": 0.8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "modele": "fastino/gliner2-privacy-filter-PII-multi",
+        "device": "défaut bibliothèque",
+        "chargement_s": 52.2,
+        "temps_moyen_ms": 150,
+        "ram_ajoutee_mo": 401,
+        "entites_predites": 53,
+        "rappel_indicatif": 0.865
+      },
+      {
+        "modele": "fastino/gliner2-privacy-filter-PII-multi (aperçus)",
+        "apercus": [
+          {
+            "texte": " Nous vous rappelons que votre numéro de téléphone +33 19.411 0528 est enregistré dans notre base de données. Si vous souhaitez mettre à jour vos coordonnées, veuillez nous contacter à noellatev@tutan",
+            "predictions": [
+              {
+                "texte": "+33 19.411 0528",
+                "etiquette": "phone number"
+              },
+              {
+                "texte": "noellatev@tutanota.com",
+                "etiquette": "email address"
+              }
+            ]
+          },
+          {
+            "texte": "À l'attention de Luo Boni Lavicka, veuillez trouver ci-joint la liste des documents requis pour le projet d'histoire de l'architecture des bâtiments civiques, y compris votre CHE-049-243-855 et votre ",
+            "predictions": [
+              {
+                "texte": "Luo",
+                "etiquette": "first name"
+              },
+              {
+                "texte": "Lavicka",
+                "etiquette": "last name"
+              },
+              {
+                "texte": "CHE-049-243-855",
+                "etiquette": "phone number"
+              },
+              {
+                "texte": "O@aol.com",
+                "etiquette": "email address"
+              }
+            ]
+          },
+          {
+            "texte": "Je suis perdu Mhamed, je ne peux pas trouver le chemin pour rejoindre le groupe de conversation à Oberengstringen. Pouvez-vous m'aider ?",
+            "predictions": [
+              {
+                "texte": "Mhamed",
+                "etiquette": "first name"
+              },
+              {
+                "texte": "Oberengstringen",
+                "etiquette": "city"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "paddle_bench (cpu, seuils_10)": {
+    "date": "2026-11-26 22:40:39",
+    "split": "val",
+    "graine": 42,
+    "cpu_disponibles": 8,
+    "threads": 8,
+    "cles_resultat_paddle": [
+      "boxes",
+      "elapse",
+      "elapse_list",
+      "img",
+      "scores",
+      "txts",
+      "viser",
+      "word_results"
+    ],
+    "visuels": "data/reports/paddle_bench/seuils_10",
+    "configs": [
+      {
+        "nom": "small_ref",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "chargement_s": 0.8,
+        "formulaires": 10,
+        "temps_moyen_s": 2.78,
+        "boites_moyen": 73,
+        "rappel_mots": 0.913,
+        "rappel_mots_valeurs": 0.781,
+        "couverture_valeurs": 0.928
+      },
+      {
+        "nom": "small_bt03",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_params": {
+          "box_thresh": 0.3
+        },
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 2.92,
+        "boites_moyen": 73,
+        "rappel_mots": 0.916,
+        "rappel_mots_valeurs": 0.788,
+        "couverture_valeurs": 0.934
+      },
+      {
+        "nom": "small_bt03_t02",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_params": {
+          "box_thresh": 0.3,
+          "thresh": 0.2
+        },
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 2.85,
+        "boites_moyen": 73,
+        "rappel_mots": 0.92,
+        "rappel_mots_valeurs": 0.794,
+        "couverture_valeurs": 0.94
+      },
+      {
+        "nom": "small_bt03_u20",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_params": {
+          "box_thresh": 0.3,
+          "unclip_ratio": 2.0
+        },
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 2.73,
+        "boites_moyen": 73,
+        "rappel_mots": 0.927,
+        "rappel_mots_valeurs": 0.806,
+        "couverture_valeurs": 0.936
+      },
+      {
+        "nom": "small_bt02_t02_u20",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_params": {
+          "box_thresh": 0.2,
+          "thresh": 0.2,
+          "unclip_ratio": 2.0
+        },
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 2.72,
+        "boites_moyen": 73,
+        "rappel_mots": 0.924,
+        "rappel_mots_valeurs": 0.81,
+        "couverture_valeurs": 0.937
+      },
+      {
+        "nom": "small_bt03_2500",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "cote_max": 2500,
+        "det_params": {
+          "box_thresh": 0.3
+        },
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 3.76,
+        "boites_moyen": 74,
+        "rappel_mots": 0.922,
+        "rappel_mots_valeurs": 0.808,
+        "couverture_valeurs": 0.933
+      }
+    ]
+  },
+  "paddle_bench (cpu, diag_10)": {
+    "date": "2026-11-26 22:49:50",
+    "split": "val",
+    "graine": 42,
+    "cpu_disponibles": 8,
+    "threads": 8,
+    "cles_resultat_paddle": [
+      "boxes",
+      "elapse",
+      "elapse_list",
+      "img",
+      "scores",
+      "txts",
+      "viser",
+      "word_results"
+    ],
+    "visuels": "data/reports/paddle_bench/diag_10",
+    "configs": [
+      {
+        "nom": "small_bt03_t02",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_params": {
+          "box_thresh": 0.3,
+          "thresh": 0.2
+        },
+        "chargement_s": 1.8,
+        "formulaires": 10,
+        "temps_moyen_s": 2.86,
+        "boites_moyen": 73,
+        "rappel_mots": 0.92,
+        "rappel_mots_valeurs": 0.794,
+        "couverture_valeurs": 0.94,
+        "non_couverts_nb": 42,
+        "non_couverts": "fr_val_4.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:▣ ; fr_val_29.jpg:_ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:] ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□"
+      },
+      {
+        "nom": "hyb_det_v5mobile",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_version": "PP-OCRv5",
+        "det_taille": "mobile",
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 2.26,
+        "boites_moyen": 71,
+        "rappel_mots": 0.924,
+        "rappel_mots_valeurs": 0.806,
+        "couverture_valeurs": 0.973,
+        "non_couverts_nb": 20,
+        "non_couverts": "fr_val_45.jpg:) ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_29.jpg:com ; fr_val_29.jpg:_ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:] ; fr_val_29.jpg:□ ; fr_val_29.jpg:D"
+      },
+      {
+        "nom": "hyb_det_v5mobile_seuils",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_version": "PP-OCRv5",
+        "det_taille": "mobile",
+        "det_params": {
+          "box_thresh": 0.3,
+          "thresh": 0.2
+        },
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 2.19,
+        "boites_moyen": 74,
+        "rappel_mots": 0.927,
+        "rappel_mots_valeurs": 0.811,
+        "couverture_valeurs": 0.973,
+        "non_couverts_nb": 20,
+        "non_couverts": "fr_val_45.jpg:) ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_29.jpg:com ; fr_val_29.jpg:_ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:] ; fr_val_29.jpg:□ ; fr_val_29.jpg:D"
+      },
+      {
+        "nom": "hyb_det_v5server",
+        "moteur": "rapidocr",
+        "version": "PP-OCRv6",
+        "langue": "ch",
+        "taille": "small",
+        "det_version": "PP-OCRv5",
+        "det_taille": "server",
+        "chargement_s": 0.0,
+        "formulaires": 10,
+        "temps_moyen_s": 13.19,
+        "boites_moyen": 82,
+        "rappel_mots": 0.923,
+        "rappel_mots_valeurs": 0.807,
+        "couverture_valeurs": 0.942,
+        "non_couverts_nb": 43,
+        "non_couverts": "fr_val_45.jpg:) ; fr_val_45.jpg:□ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:□ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:□ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:▣ ; fr_val_26.jpg:□ ; fr_val_29.jpg:français ; fr_val_29.jpg:katell@hotmail. ; fr_val_29.jpg:com ; fr_val_29.jpg:_ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:] ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_29.jpg:Richard ; fr_val_29.jpg:19931010 ; fr_val_29.jpg:Lille ; fr_val_29.jpg:□ ; fr_val_29.jpg:Alain ; fr_val_29.jpg:012 392032 ; fr_val_29.jpg:□ ; fr_val_29.jpg:□ ; fr_val_16.jpg:□"
+      }
+    ]
+  }
+}

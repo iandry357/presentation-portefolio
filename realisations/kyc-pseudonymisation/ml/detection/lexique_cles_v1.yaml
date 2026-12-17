@@ -1,0 +1,3922 @@
+version: '1'
+genere: '2026-12-03'
+source: 'scripts/construire_lexique.py : REGLES de scripts/aide_annotation_xfund.py + clés vues dans XFUND train (pipeline/annotations/cles_xfund_v1.csv)'
+generiques:
+- type: contient
+  motif: date de naissance
+  statut: sensible
+  code: DATE_NAISSANCE
+- type: contient
+  motif: date naissance
+  statut: sensible
+  code: DATE_NAISSANCE
+- type: contient
+  motif: ne(e) le
+  statut: sensible
+  code: DATE_NAISSANCE
+- type: contient
+  motif: nee le
+  statut: sensible
+  code: DATE_NAISSANCE
+- type: contient
+  motif: ne le
+  statut: sensible
+  code: DATE_NAISSANCE
+- type: contient
+  motif: lieu de naissance
+  statut: sensible
+  code: LIEU_NAISSANCE
+- type: contient
+  motif: ville de naissance
+  statut: sensible
+  code: LIEU_NAISSANCE
+- type: contient
+  motif: commune de naissance
+  statut: sensible
+  code: LIEU_NAISSANCE
+- type: contient
+  motif: ne(e) a
+  statut: sensible
+  code: LIEU_NAISSANCE
+- type: contient
+  motif: iban
+  statut: sensible
+  code: IBAN
+- type: contient
+  motif: securite sociale
+  statut: sensible
+  code: NIR
+- type: egal
+  motif: nir
+  statut: sensible
+  code: NIR
+- type: contient
+  motif: passeport
+  statut: sensible
+  code: NUM_PIECE_ID
+- type: contient
+  motif: carte d'identite
+  statut: sensible
+  code: NUM_PIECE_ID
+- type: contient
+  motif: piece d'identite
+  statut: sensible
+  code: NUM_PIECE_ID
+- type: contient
+  motif: fiscal
+  statut: sensible
+  code: NUM_FISCAL
+- type: egal
+  motif: nif
+  statut: sensible
+  code: NUM_FISCAL
+- type: contient
+  motif: courriel
+  statut: sensible
+  code: EMAIL
+- type: contient
+  motif: e-mail
+  statut: sensible
+  code: EMAIL
+- type: contient
+  motif: email
+  statut: sensible
+  code: EMAIL
+- type: contient
+  motif: mail
+  statut: sensible
+  code: EMAIL
+- type: contient
+  motif: adresse electronique
+  statut: sensible
+  code: EMAIL
+- type: contient
+  motif: telephone
+  statut: sensible
+  code: TELEPHONE
+- type: contient
+  motif: portable
+  statut: sensible
+  code: TELEPHONE
+- type: contient
+  motif: mobile
+  statut: sensible
+  code: TELEPHONE
+- type: contient
+  motif: fax
+  statut: sensible
+  code: TELEPHONE
+- type: contient
+  motif: tel
+  statut: sensible
+  code: TELEPHONE
+- type: contient
+  motif: code postal
+  statut: sensible
+  code: CODE_POSTAL
+- type: egal
+  motif: cp
+  statut: sensible
+  code: CODE_POSTAL
+- type: contient
+  motif: ville
+  statut: sensible
+  code: VILLE
+- type: contient
+  motif: commune
+  statut: sensible
+  code: VILLE
+- type: contient
+  motif: localite
+  statut: sensible
+  code: VILLE
+- type: contient
+  motif: adresse
+  statut: sensible
+  code: ADRESSE
+- type: contient
+  motif: rue
+  statut: sensible
+  code: ADRESSE
+- type: contient
+  motif: domicile
+  statut: sensible
+  code: ADRESSE
+- type: contient
+  motif: nom de naissance
+  statut: sensible
+  code: NOM
+- type: contient
+  motif: nom d'usage
+  statut: sensible
+  code: NOM
+- type: contient
+  motif: nom de famille
+  statut: sensible
+  code: NOM
+- type: contient
+  motif: nom marital
+  statut: sensible
+  code: NOM
+- type: contient
+  motif: nom, prenom
+  statut: sensible
+  code: NOM
+- type: contient
+  motif: nom et prenom
+  statut: sensible
+  code: NOM
+- type: egal
+  motif: nom prenom
+  statut: sensible
+  code: NOM
+- type: egal
+  motif: nom
+  statut: sensible
+  code: NOM
+- type: egal
+  motif: noms
+  statut: sensible
+  code: NOM
+- type: contient
+  motif: prenom
+  statut: sensible
+  code: PRENOM
+- type: contient
+  motif: nationalite
+  statut: neutre
+  code: null
+- type: contient
+  motif: sexe
+  statut: neutre
+  code: null
+- type: contient
+  motif: civilite
+  statut: neutre
+  code: null
+- type: contient
+  motif: profession
+  statut: neutre
+  code: null
+- type: contient
+  motif: fonction
+  statut: neutre
+  code: null
+- type: contient
+  motif: signature
+  statut: neutre
+  code: null
+- type: contient
+  motif: situation familiale
+  statut: neutre
+  code: null
+- type: egal
+  motif: pays
+  statut: neutre
+  code: null
+cles:
+  (adresse):
+    statut: sensible
+    code: ADRESSE
+  (adresse),:
+    statut: sensible
+    code: ADRESSE
+  (lieu et date d'emission):
+    statut: neutre
+    code: null
+  (lieu et date):
+    statut: neutre
+    code: null
+  (nom et adresse de l'employeur):
+    statut: non_sensible
+    code: null
+  (nom et adresse du salarie):
+    statut: sensible
+    code: ADRESSE
+  (prenom et nom):
+    statut: sensible
+    code: NOM
+  (prenom, nom),:
+    statut: sensible
+    code: NOM
+  (residence):
+    statut: sensible
+    code: EMAIL
+  (signature):
+    statut: neutre
+    code: null
+  (soir):
+    statut: sensible
+    code: TELEPHONE
+  (telephone),:
+    statut: sensible
+    code: TELEPHONE
+  ',le':
+    statut: neutre
+    code: null
+  -adresse:
+    statut: sensible
+    code: ADRESSE
+  -nationalite:
+    statut: neutre
+    code: null
+  -nom et prenoms (1):
+    statut: sensible
+    code: NOM
+  1 - numero de serie (17 caracteres frappes sur la carrosserie):
+    statut: neutre
+    code: null
+  1- identification de l'eleve:
+    statut: non_sensible
+    code: null
+  1. la demande de modification vise:
+    statut: non_sensible
+    code: null
+  1. nom du candidat:
+    statut: sensible
+    code: NOM
+  1. titre du poste:
+    statut: neutre
+    code: null
+  11. adresse electronique:
+    statut: sensible
+    code: EMAIL
+  12. nationalite americaine:
+    statut: neutre
+    code: null
+  13. visa de resident permanent aux etats-unis oui:
+    statut: neutre
+    code: null
+  14a. no de securite sociale americaine (citoyens americains/residents permanents aux etats-unis):
+    statut: sensible
+    code: NIR
+  14b. no d'identification du pays:
+    statut: sensible
+    code: NUM_FISCAL
+  15. avez-vous legalement le droit de travailler dans ce pays?:
+    statut: non_sensible
+    code: null
+  16. en cas de recrutement, aurez-vous besoin d'amenagements pour accomplir toutes les taches et:
+    statut: non_sensible
+    code: null
+  17. en cas de candidature a un poste necessitant la conduite d'un vehicule du gouvernement des etats-:
+    statut: neutre
+    code: null
+  1ere echeance:
+    statut: non_sensible
+    code: null
+  2 - dimensions completes des pneumatiques (ex 195 / 65r 15 88 h):
+    statut: non_sensible
+    code: null
+  2. categorie d'organisation (marquer d'un x la categorie correspondant a votre organisation):
+    statut: non_sensible
+    code: null
+  2. grades:
+    statut: neutre
+    code: null
+  2. situation familiale (ces renseignements facultatifs sont destines a l'entraide):
+    statut: neutre
+    code: null
+  2. statut du candidat:
+    statut: non_sensible
+    code: null
+  2. statut du projet:
+    statut: non_sensible
+    code: null
+  3 declaration:
+    statut: non_sensible
+    code: null
+  3. adresse postale du siege de l'association/du candidat:
+    statut: sensible
+    code: ADRESSE
+  ? 3. je certifie que le candidat, s'il est admis, ne sera charge d'aucune autre fonction ou mission pendant la duree du
+    cours et que, pour le cours par teleenseignement intitule «programmation et politiques financieres (te/ppf)», le participant
+    sera autorise a s'y consacrer a mi-temps, sans etre decharge de ses fonctions actuelles et disposera de l'equipement (materiel
+    et logiciels) indique ci-dessous
+  : statut: non_sensible
+    code: null
+  3. no de l'avis de recrutement (le cas echeant):
+    statut: neutre
+    code: null
+  3. termes et conditions:
+    statut: non_sensible
+    code: null
+  3e ens agri:
+    statut: non_sensible
+    code: null
+  3e prepa metier:
+    statut: non_sensible
+    code: null
+  3eme:
+    statut: non_sensible
+    code: null
+  4 mois:
+    statut: non_sensible
+    code: null
+  4. date de creation de l'association (le cas echeant):
+    statut: neutre
+    code: null
+  4. langues parlees (en plus du francais):
+    statut: non_sensible
+    code: null
+  4.1 nom 1:
+    statut: sensible
+    code: NOM
+  4.2 nom 2:
+    statut: sensible
+    code: PRENOM
+  4e ens agri:
+    statut: non_sensible
+    code: null
+  4eme:
+    statut: non_sensible
+    code: null
+  5. nom de famille:
+    statut: sensible
+    code: NOM
+  5eme:
+    statut: non_sensible
+    code: null
+  6 mois:
+    statut: non_sensible
+    code: null
+  6. autres noms utilises:
+    statut: sensible
+    code: NOM
+  6. nombre de salaries / benevoles:
+    statut: non_sensible
+    code: null
+  7. date de naissance (mm-jj-aaaa):
+    statut: sensible
+    code: DATE_NAISSANCE
+  7. description de l'association (objectifs, missions, valeurs) ou de l'activite du candidat:
+    statut: non_sensible
+    code: null
+  8. lieu de naissance:
+    statut: sensible
+    code: LIEU_NAISSANCE
+  9. adresse actuelle:
+    statut: sensible
+    code: ADRESSE
+  '> poste ouvert aux personnes handicapees':
+    statut: non_sensible
+    code: null
+  '@':
+    statut: sensible
+    code: EMAIL
+  '[adresse]':
+    statut: sensible
+    code: ADRESSE
+  '[nom du bailleur]':
+    statut: sensible
+    code: NOM
+  '[nom du locataire]':
+    statut: sensible
+    code: NOM
+  '[signature]':
+    statut: neutre
+    code: null
+  a:
+    statut: neutre
+    code: null
+  a - etat-civil:
+    statut: neutre
+    code: null
+  a l'attention de (nom du preteur),:
+    statut: non_sensible
+    code: null
+  a l'attention de (nom et prenom du salarie):
+    statut: sensible
+    code: NOM
+  aaaa:
+    statut: non_sensible
+    code: null
+  aaaa-mm-jj:
+    statut: non_sensible
+    code: null
+  abonnement:
+    statut: non_sensible
+    code: null
+  abonnement (veuillez s'il vous plait cocher la case correspondante):
+    statut: non_sensible
+    code: null
+  academie:
+    statut: non_sensible
+    code: null
+  accident recent?:
+    statut: non_sensible
+    code: null
+  activite:
+    statut: non_sensible
+    code: null
+  activite en quartiers prioritaires de la politique de la ville:
+    statut: non_sensible
+    code: null
+  actuellement:
+    statut: non_sensible
+    code: null
+  addresse:
+    statut: sensible
+    code: ADRESSE
+  adresse:
+    statut: sensible
+    code: ADRESSE
+  adresse (rue, no):
+    statut: sensible
+    code: ADRESSE
+  adresse / siege social:
+    statut: sensible
+    code: ADRESSE
+  adresse actuelle:
+    statut: sensible
+    code: ADRESSE
+  adresse au maroc:
+    statut: sensible
+    code: ADRESSE
+  adresse civique:
+    statut: sensible
+    code: ADRESSE
+  adresse complete:
+    statut: sensible
+    code: ADRESSE
+  adresse complete de residence permanente:
+    statut: sensible
+    code: ADRESSE
+  adresse couriel:
+    statut: sensible
+    code: EMAIL
+  adresse courriel:
+    statut: sensible
+    code: EMAIL
+  adresse courriel preferee (veuillez fournir une adresse courriel a laquelle vous etes le (la) seul(e) a:
+    statut: sensible
+    code: EMAIL
+  adresse d'envoi des cours (au besoin, indiquez « chez m. ... »):
+    statut: sensible
+    code: ADRESSE
+  adresse de correspondance (valable pour l'envoi de la convocation):
+    statut: sensible
+    code: ADRESSE
+  adresse de l'employeur:
+    statut: non_sensible
+    code: null
+  adresse de l'organisme:
+    statut: non_sensible
+    code: null
+  adresse de residence actuelle / current postal address:
+    statut: sensible
+    code: ADRESSE
+  adresse du candidat:
+    statut: sensible
+    code: ADRESSE
+  adresse du courrier electronique de l'organisme:
+    statut: non_sensible
+    code: null
+  adresse du domicile:
+    statut: sensible
+    code: ADRESSE
+  adresse du domicile (no et rue):
+    statut: sensible
+    code: ADRESSE
+  adresse du lieu d'accueil (futur):
+    statut: sensible
+    code: ADRESSE
+  adresse du siege d'exploitation:
+    statut: sensible
+    code: ADRESSE
+  adresse du siege social:
+    statut: non_sensible
+    code: null
+  adresse du site internet de l'institution ou le dernier diplome a ete obtenu:
+    statut: non_sensible
+    code: null
+  adresse du site web de l'organisme:
+    statut: non_sensible
+    code: null
+  adresse e-mail:
+    statut: sensible
+    code: EMAIL
+  adresse e-mail papa:
+    statut: sensible
+    code: EMAIL
+  adresse effective du domicile/siege (preciser le pays):
+    statut: sensible
+    code: ADRESSE
+  adresse electronique:
+    statut: sensible
+    code: EMAIL
+  adresse electronique (bureau):
+    statut: sensible
+    code: EMAIL
+  adresse electronique (lettres moulees):
+    statut: sensible
+    code: EMAIL
+  adresse email:
+    statut: sensible
+    code: EMAIL
+  adresse email de reception des candidatures:
+    statut: non_sensible
+    code: null
+  adresse en russie:
+    statut: sensible
+    code: ADRESSE
+  adresse locale no et rue:
+    statut: sensible
+    code: ADRESSE
+  adresse mail:
+    statut: sensible
+    code: EMAIL
+  adresse mail / e-mail address:
+    statut: sensible
+    code: EMAIL
+  adresse permanente:
+    statut: sensible
+    code: ADRESSE
+  adresse physique:
+    statut: sensible
+    code: ADRESSE
+  adresse postale:
+    statut: sensible
+    code: ADRESSE
+  adresse postale (facultatif):
+    statut: sensible
+    code: ADRESSE
+  adresse postale numero, rue:
+    statut: sensible
+    code: ADRESSE
+  adresse postale |:
+    statut: sensible
+    code: ADRESSE
+  adresse precise du logement faisant l'objet de la demande:
+    statut: sensible
+    code: ADRESSE
+  adresse principale no:
+    statut: sensible
+    code: ADRESSE
+  adresse privee et telephone:
+    statut: sensible
+    code: ADRESSE
+  adresse professionnelle ou du lieu d'etudes:
+    statut: sensible
+    code: ADRESSE
+  adresse, ville:
+    statut: sensible
+    code: ADRESSE
+  adresses electroniques (veuillez indiquer deux adresses electroniques distinctes):
+    statut: sensible
+    code: EMAIL
+  adultes:
+    statut: non_sensible
+    code: null
+  age:
+    statut: neutre
+    code: null
+  age et classe:
+    statut: neutre
+    code: null
+  agissant au nom de:
+    statut: sensible
+    code: NOM
+  agissant pour:
+    statut: neutre
+    code: null
+  alimentation:
+    statut: non_sensible
+    code: null
+  ancien nom de famille (si different):
+    statut: sensible
+    code: NOM
+  ancien prenom (si different):
+    statut: sensible
+    code: PRENOM
+  annee:
+    statut: non_sensible
+    code: null
+  annee academique:
+    statut: non_sensible
+    code: null
+  annee d'etudes:
+    statut: non_sensible
+    code: null
+  annee d'obtention:
+    statut: non_sensible
+    code: null
+  annee d'obtention (le cas echeant):
+    statut: neutre
+    code: null
+  annee de fondation de l'organisme:
+    statut: non_sensible
+    code: null
+  annee de premiere inscription en these:
+    statut: neutre
+    code: null
+  annee du vehicule:
+    statut: neutre
+    code: null
+  annee preparatoire faculte/institut:
+    statut: non_sensible
+    code: null
+  annee scolaire:
+    statut: non_sensible
+    code: null
+  annee supplementaire,:
+    statut: non_sensible
+    code: null
+  annexes:
+    statut: non_sensible
+    code: null
+  appartement:
+    statut: non_sensible
+    code: null
+  association:
+    statut: non_sensible
+    code: null
+  attestation sur l'honneur a completer par le demandeur:
+    statut: non_sensible
+    code: null
+  au:
+    statut: neutre
+    code: null
+  au_:
+    statut: neutre
+    code: null
+  auteur(s):
+    statut: sensible
+    code: NOM
+  automne decembre 2020:
+    statut: non_sensible
+    code: null
+  autorisation photos:
+    statut: non_sensible
+    code: null
+  autorisez-vous le cned a communiquer vos coordonnees aux inscrits qui suivent la meme formation ?:
+    statut: non_sensible
+    code: null
+  autre courriel:
+    statut: sensible
+    code: EMAIL
+  autre nationalite:
+    statut: neutre
+    code: null
+  autre nom de l'eleve:
+    statut: sensible
+    code: NOM
+  autre numero de telecopie:
+    statut: non_sensible
+    code: null
+  autre tel:
+    statut: sensible
+    code: TELEPHONE
+  autre(s) prenom(s):
+    statut: sensible
+    code: PRENOM
+  autres (precisez):
+    statut: sensible
+    code: NOM
+  autres coordonnees (reseaux sociaux, pages associees, etc.):
+    statut: neutre
+    code: null
+  autres langues parlees et ecrites:
+    statut: neutre
+    code: null
+  autres prenoms:
+    statut: sensible
+    code: PRENOM
+  avez vous particite ou participerez-vous a des expositions locales durant l'annee?:
+    statut: non_sensible
+    code: null
+  avez-vous d'autres problemes de sante non-mentionnes ci-dessus?:
+    statut: non_sensible
+    code: null
+  avez-vous de l'experience dans le journalisme de recherche (d'investigation) ?:
+    statut: non_sensible
+    code: null
+  avez-vous deja eu un contrat a l'udem ?:
+    statut: non_sensible
+    code: null
+  avez-vous deja fait du yoga?:
+    statut: non_sensible
+    code: null
+  avez-vous deja fait une demande en 2019 pour devenir correcteur d'un examen de module cpa?:
+    statut: non_sensible
+    code: null
+  avez-vous deja interrompu votre scolarite plus d'une annee scolaire ?:
+    statut: non_sensible
+    code: null
+  avez-vous des enfants a charge?:
+    statut: non_sensible
+    code: null
+  avez-vous des problemes de dos, problemes articulaires (nuque, genoux?):
+    statut: non_sensible
+    code: null
+  ? avez-vous effectue une demande de bourse aupres du crous (oui/non) ? - nb les etudiants beneficiant d'une bourse du crous
+    ne sont pas eligibles au present programme de bourses du meae / did you apply to the crous scholarship (yes/no) ? nb students
+    who hold a crous scholarship are not eligible to the present scholarship programme
+  : statut: non_sensible
+    code: null
+  avez-vous votre propre fondation ? (si oui, fournir les etats financiers):
+    statut: non_sensible
+    code: null
+  avis du directeur de these:
+    statut: non_sensible
+    code: null
+  b) adresse professionnelle et coordonnees detaillees (rue, numero, ville, pays, code postal):
+    statut: sensible
+    code: ADRESSE
+  baccalaureat option:
+    statut: non_sensible
+    code: null
+  bat:
+    statut: non_sensible
+    code: null
+  beneficiaire:
+    statut: non_sensible
+    code: null
+  benevoles (nombre):
+    statut: non_sensible
+    code: null
+  besoin d'allocation en faveur des demandeurs d'emploi en formation:
+    statut: non_sensible
+    code: null
+  besoins supplementaires:
+    statut: non_sensible
+    code: null
+  bic:
+    statut: non_sensible
+    code: null
+  breve description de l'association:
+    statut: non_sensible
+    code: null
+  breve presentation du projet et de ses buts:
+    statut: non_sensible
+    code: null
+  bte:
+    statut: non_sensible
+    code: null
+  budget de developpement total:
+    statut: non_sensible
+    code: null
+  budget de production total (developpement compris):
+    statut: non_sensible
+    code: null
+  bureau:
+    statut: sensible
+    code: TELEPHONE
+  c.i.n no:
+    statut: sensible
+    code: NUM_PIECE_ID
+  c.n.i:
+    statut: sensible
+    code: NUM_PIECE_ID
+  cachet et signature du responsable:
+    statut: neutre
+    code: null
+  cadre reserve a l'urssaf:
+    statut: non_sensible
+    code: null
+  caf de:
+    statut: non_sensible
+    code: null
+  caisse d'epargne de l'etat:
+    statut: non_sensible
+    code: null
+  canton/pays:
+    statut: neutre
+    code: null
+  cap:
+    statut: non_sensible
+    code: null
+  capacite annuelle d'arbres plantes:
+    statut: non_sensible
+    code: null
+  carrosserie:
+    statut: non_sensible
+    code: null
+  carte d'identite de l'etudiant(e) ou numero d'inscription (le cas echeant):
+    statut: sensible
+    code: NUM_PIECE_ID
+  carte no:
+    statut: neutre
+    code: null
+  categorie:
+    statut: non_sensible
+    code: null
+  categories:
+    statut: non_sensible
+    code: null
+  ce formulaire est a retourner complete avec les annexes a:
+    statut: non_sensible
+    code: null
+  ce vehicule sera-t-il presente pour la premiere fois au salon auto sport?:
+    statut: non_sensible
+    code: null
+  cell:
+    statut: sensible
+    code: TELEPHONE
+  cell de l'eleve:
+    statut: sensible
+    code: TELEPHONE
+  cell. lu pere:
+    statut: sensible
+    code: TELEPHONE
+  cellulaire:
+    statut: sensible
+    code: TELEPHONE
+  centre de (1):
+    statut: non_sensible
+    code: null
+  ? cette formation fait-elle suite a l'obtention partielle de la certification visee lors d'une procedure de validation des
+    acquis de l'experience ?
+  : statut: non_sensible
+    code: null
+  cette personne:
+    statut: neutre
+    code: null
+  cfc:
+    statut: non_sensible
+    code: null
+  chef du service (precisez) (ou directeur):
+    statut: sensible
+    code: NOM
+  chien:
+    statut: non_sensible
+    code: null
+  chirurgie recente (2 dernieres annees)?:
+    statut: non_sensible
+    code: null
+  choix de cours en art:
+    statut: non_sensible
+    code: null
+  choix du motif (biffer mentions inutiles):
+    statut: non_sensible
+    code: null
+  choix du stage:
+    statut: non_sensible
+    code: null
+  cite:
+    statut: sensible
+    code: VILLE
+  citoyennete:
+    statut: neutre
+    code: null
+  citoyennete canadienne:
+    statut: non_sensible
+    code: null
+  civilite:
+    statut: neutre
+    code: null
+  classe:
+    statut: non_sensible
+    code: null
+  cochez la case corresponante:
+    statut: non_sensible
+    code: null
+  cochez la case correspondant a votre statut:
+    statut: non_sensible
+    code: null
+  code permanent:
+    statut: neutre
+    code: null
+  code postal:
+    statut: sensible
+    code: CODE_POSTAL
+  code postal et localite:
+    statut: sensible
+    code: CODE_POSTAL
+  code postal ville:
+    statut: sensible
+    code: CODE_POSTAL
+  code postal/ville:
+    statut: sensible
+    code: CODE_POSTAL
+  code postale / ville:
+    statut: sensible
+    code: CODE_POSTAL
+  codirection ou cotutelle:
+    statut: non_sensible
+    code: null
+  colocation:
+    statut: non_sensible
+    code: null
+  comment avez-vous entendu parler de moi?:
+    statut: non_sensible
+    code: null
+  comment connaissez-vous fact ?:
+    statut: non_sensible
+    code: null
+  commentaires/ inquietudes:
+    statut: non_sensible
+    code: null
+  commune:
+    statut: sensible
+    code: VILLE
+  commune / pays:
+    statut: sensible
+    code: VILLE
+  commune/ville:
+    statut: sensible
+    code: VILLE
+  communication:
+    statut: non_sensible
+    code: null
+  comptable public:
+    statut: sensible
+    code: NOM
+  conditions donnant droit au service:
+    statut: non_sensible
+    code: null
+  conseil departemental:
+    statut: non_sensible
+    code: null
+  contact (en cas de question):
+    statut: sensible
+    code: TELEPHONE
+  contact en cas d'urgence:
+    statut: sensible
+    code: NOM
+  conteste la contravention qui vient de m'etre adressee pour le motif suivant:
+    statut: non_sensible
+    code: null
+  contrat no:
+    statut: neutre
+    code: null
+  contrat remunere d'apprentissage ?:
+    statut: non_sensible
+    code: null
+  coordonnees:
+    statut: neutre
+    code: null
+  cotisation:
+    statut: non_sensible
+    code: null
+  couleur et type de peinture:
+    statut: non_sensible
+    code: null
+  courriel:
+    statut: sensible
+    code: EMAIL
+  courriel / e-mail (obligatoire):
+    statut: sensible
+    code: EMAIL
+  courriel de la personne contact:
+    statut: sensible
+    code: EMAIL
+  courriel du pere:
+    statut: sensible
+    code: EMAIL
+  courriel general de l'organisation:
+    statut: non_sensible
+    code: null
+  courriel institutionnel udem:
+    statut: sensible
+    code: EMAIL
+  courriel secondaire:
+    statut: sensible
+    code: EMAIL
+  courrier:
+    statut: sensible
+    code: EMAIL
+  courrier electronique:
+    statut: sensible
+    code: EMAIL
+  courrier electronique (de l'institution):
+    statut: non_sensible
+    code: null
+  cours choisi:
+    statut: non_sensible
+    code: null
+  cout:
+    statut: non_sensible
+    code: null
+  cout total:
+    statut: non_sensible
+    code: null
+  cp:
+    statut: sensible
+    code: CODE_POSTAL
+  cp/ville:
+    statut: sensible
+    code: VILLE
+  cpa/dima:
+    statut: non_sensible
+    code: null
+  criteres d'admission:
+    statut: non_sensible
+    code: null
+  customer who selected yes:
+    statut: non_sensible
+    code: null
+  cycle:
+    statut: non_sensible
+    code: null
+  d) langue(s) de travail:
+    statut: non_sensible
+    code: null
+  dans ce cas, veuillez declarer votre revenu et votre fortune dans le questionnaire de la page 2 et:
+    statut: non_sensible
+    code: null
+  ? dans l'affirmative, indiquez la categorie du permis de conduire dans l'affirmative, conduite sans incident au cours des
+    trois dernieres annees ?
+  : statut: non_sensible
+    code: null
+  dans le cadre du dif, je souhaite suivre la formation suivante:
+    statut: non_sensible
+    code: null
+  dans les 12 mois precedant votre demande vous avez recu:
+    statut: non_sensible
+    code: null
+  dans quel departement ?:
+    statut: neutre
+    code: null
+  date:
+    statut: neutre
+    code: null
+  date (annee / mois / jour):
+    statut: neutre
+    code: null
+  date (annee/mois/jour):
+    statut: neutre
+    code: null
+  date (jj/mm/aaaa):
+    statut: neutre
+    code: null
+  date d'arrivee en russie:
+    statut: neutre
+    code: null
+  date d'entree:
+    statut: neutre
+    code: null
+  date d'entree dans l'administration:
+    statut: neutre
+    code: null
+  date d'entree dans l'entreprise:
+    statut: neutre
+    code: null
+  date d'entree souhaitee:
+    statut: neutre
+    code: null
+  date d'expiration:
+    statut: neutre
+    code: null
+  date d'inscription:
+    statut: neutre
+    code: null
+  date d'inscription a pole emploi:
+    statut: neutre
+    code: null
+  date d'obtention du dernier diplome:
+    statut: neutre
+    code: null
+  date de 1ere inscription a l'ordre:
+    statut: neutre
+    code: null
+  date de creation de la structure:
+    statut: neutre
+    code: null
+  date de debut:
+    statut: neutre
+    code: null
+  date de delivrance:
+    statut: neutre
+    code: null
+  date de depot de cette demande:
+    statut: neutre
+    code: null
+  date de depot des pieces au centre:
+    statut: neutre
+    code: null
+  date de deroulement du projet:
+    statut: neutre
+    code: null
+  date de fin du projet:
+    statut: neutre
+    code: null
+  date de la cessation:
+    statut: neutre
+    code: null
+  date de la derniere assemblee generale:
+    statut: neutre
+    code: null
+  date de la derniere assemblee generale annuelle:
+    statut: neutre
+    code: null
+  date de la session:
+    statut: neutre
+    code: null
+  date de la signature:
+    statut: neutre
+    code: null
+  date de naissance:
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de naissance (annee/mois/jour):
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de naissance (j/m/a):
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de naissance (jj/mm/aaaa):
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de naissance (les mineurs doivent etre accompagnes):
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de naissance / date of birth:
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de naissance jour/mm/annee:
+    statut: sensible
+    code: DATE_NAISSANCE
+  date de retraite hospitaliere:
+    statut: neutre
+    code: null
+  date de retraite liberale:
+    statut: neutre
+    code: null
+  date de retraite salariee:
+    statut: neutre
+    code: null
+  date de sortie de l'entreprise:
+    statut: neutre
+    code: null
+  date de soutenance:
+    statut: neutre
+    code: null
+  date de tournage prevue:
+    statut: neutre
+    code: null
+  date de votre dernier exercice financier:
+    statut: neutre
+    code: null
+  date debut:
+    statut: neutre
+    code: null
+  date du:
+    statut: neutre
+    code: null
+  date du deces:
+    statut: neutre
+    code: null
+  date du mariage et contrat ou:
+    statut: neutre
+    code: null
+  date et lieu de naissance:
+    statut: sensible
+    code: DATE_NAISSANCE
+  date et lieu de naissance (jj/mm/aaaa):
+    statut: sensible
+    code: DATE_NAISSANCE
+  date et lieu de naissance le:
+    statut: sensible
+    code: DATE_NAISSANCE
+  date et signature:
+    statut: neutre
+    code: null
+  date et signature du demandeur-euse:
+    statut: neutre
+    code: null
+  date et signature du-de la directeur-trice du mas edd-bat:
+    statut: neutre
+    code: null
+  date limite de candidature:
+    statut: neutre
+    code: null
+  dates (de - a):
+    statut: neutre
+    code: null
+  dates de depart du quebec et de retour, si vous les avez deja prevues:
+    statut: neutre
+    code: null
+  de quel regime juridique beneficiez-vous ?:
+    statut: non_sensible
+    code: null
+  declaration no __:
+    statut: non_sensible
+    code: null
+  degre:
+    statut: non_sensible
+    code: null
+  delai de resiliation aupres de l'employeur actuel _:
+    statut: non_sensible
+    code: null
+  delivre le:
+    statut: neutre
+    code: null
+  demande d'inscription:
+    statut: non_sensible
+    code: null
+  demande de derogation:
+    statut: non_sensible
+    code: null
+  demande de duplicata d'attestation(10 euros):
+    statut: non_sensible
+    code: null
+  demande speciale:
+    statut: sensible
+    code: NOM
+  demander des documents officiels (releves de notes, attestation d'etudes et autres documents ou formulaires officiels):
+    statut: non_sensible
+    code: null
+  dematerialisation des documents budgetaires:
+    statut: non_sensible
+    code: null
+  demeurant:
+    statut: sensible
+    code: ADRESSE
+  denomination commerciale:
+    statut: non_sensible
+    code: null
+  departement:
+    statut: non_sensible
+    code: null
+  departement de naissance:
+    statut: sensible
+    code: LIEU_NAISSANCE
+  departement ou pays de naissance:
+    statut: neutre
+    code: null
+  depose a la commune de:
+    statut: sensible
+    code: VILLE
+  dernier diplome (doctorat, mastere, maitrise, licence, etc.) obtenu:
+    statut: non_sensible
+    code: null
+  derniere mise a jour:
+    statut: neutre
+    code: null
+  derogation,:
+    statut: non_sensible
+    code: null
+  description:
+    statut: non_sensible
+    code: null
+  description du programme:
+    statut: non_sensible
+    code: null
+  designation:
+    statut: non_sensible
+    code: null
+  designation de la collectivite ou du groupement de collectivites:
+    statut: non_sensible
+    code: null
+  detail de la disponibilite (cocher toutes les cases correspondants a votre disponibilite):
+    statut: non_sensible
+    code: null
+  deuxieme prenom:
+    statut: sensible
+    code: PRENOM
+  deuxieme prenom du repondant:
+    statut: sensible
+    code: PRENOM
+  diplome:
+    statut: non_sensible
+    code: null
+  diplome le plus eleve:
+    statut: non_sensible
+    code: null
+  diplome obtenu:
+    statut: non_sensible
+    code: null
+  diplome obtenu (le cas echeant):
+    statut: non_sensible
+    code: null
+  diplome obtenu (licence / master / ingenieur d'etat / doctorat):
+    statut: non_sensible
+    code: null
+  diplome, certificat, brevet:
+    statut: non_sensible
+    code: null
+  directeur general / directrice generale des services:
+    statut: sensible
+    code: NOM
+  direction:
+    statut: non_sensible
+    code: null
+  discipline:
+    statut: non_sensible
+    code: null
+  docteur (ou monsieur):
+    statut: sensible
+    code: NOM
+  document 1:
+    statut: non_sensible
+    code: null
+  documents obligatoires:
+    statut: non_sensible
+    code: null
+  domaine d'action principal de l'organisme:
+    statut: non_sensible
+    code: null
+  domicile:
+    statut: sensible
+    code: ADRESSE
+  domicile dans le canton de fribourg depuis le:
+    statut: neutre
+    code: null
+  domicile res ., bat ., no, voie, lieu-dit:
+    statut: sensible
+    code: ADRESSE
+  domicilie(e) a:
+    statut: sensible
+    code: VILLE
+  donnees personnelles:
+    statut: sensible
+    code: NOM
+  donnees personnelles du candidat:
+    statut: non_sensible
+    code: null
+  dossier a renvoyer a:
+    statut: sensible
+    code: ADRESSE
+  dossier complet a renvoyer a:
+    statut: non_sensible
+    code: null
+  du:
+    statut: neutre
+    code: null
+  duree - heure:
+    statut: non_sensible
+    code: null
+  duree de l'evenement ou de l'activite:
+    statut: non_sensible
+    code: null
+  duree des etudes:
+    statut: non_sensible
+    code: null
+  duree du projet:
+    statut: non_sensible
+    code: null
+  duree du sejour previsible:
+    statut: non_sensible
+    code: null
+  duree en minutes:
+    statut: non_sensible
+    code: null
+  e) autres connaissances linguistiques (indiquer le niveau debutant, intermediaire, avance, maitrise parfaite):
+    statut: non_sensible
+    code: null
+  e-mail:
+    statut: sensible
+    code: EMAIL
+  e-mail (valide):
+    statut: sensible
+    code: EMAIL
+  e-mail _:
+    statut: sensible
+    code: EMAIL
+  e-mail personnel (2):
+    statut: sensible
+    code: EMAIL
+  e-mail prive:
+    statut: sensible
+    code: EMAIL
+  e.mail1:
+    statut: sensible
+    code: EMAIL
+  ecole:
+    statut: non_sensible
+    code: null
+  ecole actuelle:
+    statut: non_sensible
+    code: null
+  ecole doctorale:
+    statut: non_sensible
+    code: null
+  ects:
+    statut: non_sensible
+    code: null
+  email:
+    statut: sensible
+    code: EMAIL
+  email 1:
+    statut: sensible
+    code: EMAIL
+  employeur:
+    statut: non_sensible
+    code: null
+  en cas de chute:
+    statut: non_sensible
+    code: null
+  en cas de fievre des:
+    statut: non_sensible
+    code: null
+  en euros:
+    statut: non_sensible
+    code: null
+  endroit de travail:
+    statut: non_sensible
+    code: null
+  enfants:
+    statut: non_sensible
+    code: null
+  engagement souhaite:
+    statut: non_sensible
+    code: null
+  entite choisie:
+    statut: non_sensible
+    code: null
+  entree en fonction possible le:
+    statut: neutre
+    code: null
+  entreprise:
+    statut: non_sensible
+    code: null
+  envoi(reserve a l'ecole):
+    statut: non_sensible
+    code: null
+  envoyez le tout a:
+    statut: non_sensible
+    code: null
+  epouse:
+    statut: sensible
+    code: NOM
+  esc:
+    statut: sensible
+    code: ADRESSE
+  espace requis:
+    statut: non_sensible
+    code: null
+  est-ce que le candidat a deja suivi le parcours d'anglais enrichi au secondaire:
+    statut: non_sensible
+    code: null
+  est-ce que votre installation requiert une prise electrique ?:
+    statut: non_sensible
+    code: null
+  est-ce que votre vehicule fait partie d'un kiosque commercial ou d'un club?:
+    statut: non_sensible
+    code: null
+  et prenoms des enfants:
+    statut: sensible
+    code: NOM
+  et titre du cours:
+    statut: non_sensible
+    code: null
+  etablissement:
+    statut: non_sensible
+    code: null
+  etage:
+    statut: non_sensible
+    code: null
+  etat:
+    statut: neutre
+    code: null
+  etat civil:
+    statut: neutre
+    code: null
+  etat-civil (ecrire une lettre par case en lettres capitales):
+    statut: neutre
+    code: null
+  ete septembre 2020:
+    statut: non_sensible
+    code: null
+  etes-vous au benefice d'une rente ?:
+    statut: non_sensible
+    code: null
+  etes-vous au benefice de prestations complementaires ?:
+    statut: non_sensible
+    code: null
+  etes-vous en situation de handicap ?:
+    statut: neutre
+    code: null
+  etes-vous enceinte?:
+    statut: non_sensible
+    code: null
+  etes-vous membre d'un groupe ou association en cinema ou video? precisez lequel:
+    statut: non_sensible
+    code: null
+  etudes completees:
+    statut: non_sensible
+    code: null
+  etudes faites:
+    statut: non_sensible
+    code: null
+  etudiants:
+    statut: non_sensible
+    code: null
+  exemple:
+    statut: non_sensible
+    code: null
+  exercice prevu pour l'adoption du referentiel budgetaire et comptable m57:
+    statut: non_sensible
+    code: null
+  existe-t-il un sinistre en cours?:
+    statut: non_sensible
+    code: null
+  experience en formation ou en correction:
+    statut: non_sensible
+    code: null
+  ? experience en realisation documentaire (titres et durees des productions; annee de production; fonction exercee par le/la
+    candidat/e dans la production; appartenance a un groupe de production independante)
+  : statut: non_sensible
+    code: null
+  experience professionnelle:
+    statut: non_sensible
+    code: null
+  expiration:
+    statut: neutre
+    code: null
+  faculte/institut:
+    statut: non_sensible
+    code: null
+  faire une modification a mon programme d'etudes:
+    statut: non_sensible
+    code: null
+  faire, annuler ou modifier mes choix de cours:
+    statut: non_sensible
+    code: null
+  fait a:
+    statut: neutre
+    code: null
+  fait a beauvoir sur mer, le:
+    statut: neutre
+    code: null
+  fait a paris, le:
+    statut: neutre
+    code: null
+  fait a reims le:
+    statut: neutre
+    code: null
+  famille monoparentale:
+    statut: neutre
+    code: null
+  fax:
+    statut: sensible
+    code: TELEPHONE
+  fax (avec indicatif du pays et indicatif de zone):
+    statut: sensible
+    code: TELEPHONE
+  fille(s) => age:
+    statut: non_sensible
+    code: null
+  finalisation de l'inscription au service de transport a la demande porte-a-porte:
+    statut: non_sensible
+    code: null
+  fonction:
+    statut: neutre
+    code: null
+  fonction et realisations:
+    statut: non_sensible
+    code: null
+  formation initiale reconnue:
+    statut: non_sensible
+    code: null
+  formations et developpement professionnel:
+    statut: non_sensible
+    code: null
+  forme juridique:
+    statut: non_sensible
+    code: null
+  forme juridique (dans le cas d'une entreprise):
+    statut: non_sensible
+    code: null
+  formules:
+    statut: non_sensible
+    code: null
+  fournir ou obtenir de l'information sur mes bourses de l'universite d'ottawa:
+    statut: non_sensible
+    code: null
+  fournir ou obtenir des renseignements concernant mon compte financier:
+    statut: non_sensible
+    code: null
+  fournir ou obtenir des renseignements concernant mon dossier d'admission:
+    statut: non_sensible
+    code: null
+  frere(s) ou sœur(s) presentement au jnd:
+    statut: non_sensible
+    code: null
+  garage:
+    statut: non_sensible
+    code: null
+  garcon(s) => age:
+    statut: non_sensible
+    code: null
+  garde alternee ?:
+    statut: non_sensible
+    code: null
+  gardiennage:
+    statut: non_sensible
+    code: null
+  gaz a effet de serre:
+    statut: non_sensible
+    code: null
+  geme:
+    statut: non_sensible
+    code: null
+  genre:
+    statut: neutre
+    code: null
+  genre rue/rang/route:
+    statut: sensible
+    code: ADRESSE
+  gsm:
+    statut: sensible
+    code: TELEPHONE
+  h - demande d'allocation aux adultes handicapes et de complement de ressources:
+    statut: non_sensible
+    code: null
+  hebergement en residence crous souhaite ? (oui/non) / accommodation in crous public:
+    statut: non_sensible
+    code: null
+  heure exacte de naissance:
+    statut: non_sensible
+    code: null
+  heure(s), jour(s) d'appel preferentiel(s):
+    statut: non_sensible
+    code: null
+  hopital (precisez):
+    statut: non_sensible
+    code: null
+  horaire1:
+    statut: non_sensible
+    code: null
+  horaires:
+    statut: non_sensible
+    code: null
+  http:
+    statut: non_sensible
+    code: null
+  i - demande relative au travail, a l'emploi et a l'orientation professionnelle:
+    statut: non_sensible
+    code: null
+  i - documents administratifs a fournir:
+    statut: non_sensible
+    code: null
+  id:
+    statut: neutre
+    code: null
+  identifiant creancier sepa:
+    statut: sensible
+    code: IBAN
+  identifiant demandeur d'emploi:
+    statut: neutre
+    code: null
+  identite du demandeur:
+    statut: neutre
+    code: null
+  il s'agit d'une formation ouverte a distance:
+    statut: non_sensible
+    code: null
+  il s'agit de:
+    statut: non_sensible
+    code: null
+  ile-de-france:
+    statut: neutre
+    code: null
+  immeuble / adresse:
+    statut: sensible
+    code: ADRESSE
+  incendie/secourisme/soft skills:
+    statut: non_sensible
+    code: null
+  ind. reg. & no de tel:
+    statut: sensible
+    code: TELEPHONE
+  indicateur du prive:
+    statut: non_sensible
+    code: null
+  information sur l'etudiant ou l'etudiante:
+    statut: non_sensible
+    code: null
+  informations importantes concernant cette personne:
+    statut: neutre
+    code: null
+  informations personnelles:
+    statut: neutre
+    code: null
+  initiale du 2e prenom:
+    statut: sensible
+    code: PRENOM
+  inscrire les chiffres 1 pour le 1er choix, 2 pour le 2e choix et 3 pour le 3e choix:
+    statut: non_sensible
+    code: null
+  inscrit(e) depuis le:
+    statut: neutre
+    code: null
+  institut de formation:
+    statut: non_sensible
+    code: null
+  interieur:
+    statut: non_sensible
+    code: null
+  intitule du poste:
+    statut: neutre
+    code: null
+  intitule exact de l'enseignement a inscrire:
+    statut: non_sensible
+    code: null
+  ircc id du client:
+    statut: neutre
+    code: null
+  ? j'accepte de recevoir, aux coordonnees mentionnees dans le formulaire, les courriels faisant la promotion et la vente
+    d'articles ou d'evenements organises par l'ecole de mon enfant
+  : statut: non_sensible
+    code: null
+  j'autorise linguistic loustic a prendre toutes les mesures medicales necessaires en cas:
+    statut: non_sensible
+    code: null
+  j'autorise linguistic loustic a publier la photo de l'enfant (site web, publicite ... ):
+    statut: non_sensible
+    code: null
+  j'autorise mon enfant a participer a toutes activites & sorties (sans transport):
+    statut: non_sensible
+    code: null
+  j'autorise mon enfant a regagner seul le domicile:
+    statut: non_sensible
+    code: null
+  j'utiliserai la navette gratuite de:
+    statut: non_sensible
+    code: null
+  ? je (soussigne/e) demande mon inscription a un cas du mas en energie et developpement durable dans l'environnement bati
+    (une inscription par cas)
+  : statut: non_sensible
+    code: null
+  je declare etre:
+    statut: non_sensible
+    code: null
+  je desire offrir mes services a titre de:
+    statut: neutre
+    code: null
+  je desire offrir mes services de facon:
+    statut: neutre
+    code: null
+  je desire offrir une disponibilite a:
+    statut: neutre
+    code: null
+  je souhaite beneficier de la bourse de mobilite offerte aux 18-35 ans:
+    statut: non_sensible
+    code: null
+  je soussigne(e) nom:
+    statut: sensible
+    code: NOM
+  je suis informe(e):
+    statut: non_sensible
+    code: null
+  jj:
+    statut: non_sensible
+    code: null
+  joindre a ce formulaire:
+    statut: non_sensible
+    code: null
+  jour:
+    statut: neutre
+    code: null
+  journee:
+    statut: sensible
+    code: TELEPHONE
+  jours et heures d'ouverture:
+    statut: non_sensible
+    code: null
+  jr fu in cri:
+    statut: non_sensible
+    code: null
+  l'autorisation de sejour (veuillez joindre une copie de votre permis d'etrangers.):
+    statut: non_sensible
+    code: null
+  l'enfant habite:
+    statut: neutre
+    code: null
+  la demande est a transmettre au centre des examens des permis de conduire de saint priest par l'un des moyens suivants:
+    statut: non_sensible
+    code: null
+  la region ou vous preferez enseigner:
+    statut: non_sensible
+    code: null
+  langue choisie:
+    statut: non_sensible
+    code: null
+  langue de correction (maitrise exigee):
+    statut: non_sensible
+    code: null
+  langue de la version originale:
+    statut: non_sensible
+    code: null
+  langue etrangere:
+    statut: neutre
+    code: null
+  langue maternelle:
+    statut: neutre
+    code: null
+  langue parlee a la maison:
+    statut: neutre
+    code: null
+  langue principale parlee a la maison:
+    statut: neutre
+    code: null
+  langue(s) parlee(s):
+    statut: neutre
+    code: null
+  langues et niveau de fluidite:
+    statut: non_sensible
+    code: null
+  langues maitrisees et niveau:
+    statut: non_sensible
+    code: null
+  lausanne, le:
+    statut: neutre
+    code: null
+  le:
+    statut: neutre
+    code: null
+  le (date):
+    statut: neutre
+    code: null
+  le [date]:
+    statut: neutre
+    code: null
+  le demandeur:
+    statut: neutre
+    code: null
+  le descriptif de ac ou se a ete remis a l'interesse:
+    statut: non_sensible
+    code: null
+  le dossier medical devra comprendre au minimum:
+    statut: non_sensible
+    code: null
+  le formulaire est a renvoyer a:
+    statut: non_sensible
+    code: null
+  le no:
+    statut: neutre
+    code: null
+  le participant recoit:
+    statut: non_sensible
+    code: null
+  le present formulaire doit etre complete obligatoirement de facon dactylographiee avec les pieces suivantes:
+    statut: non_sensible
+    code: null
+  le revenu mensuel de votre menage est-il superieur a 3 loyers mensuels bruts?:
+    statut: non_sensible
+    code: null
+  le(date):
+    statut: neutre
+    code: null
+  le,:
+    statut: neutre
+    code: null
+  les documents de suivi post operatoire:
+    statut: non_sensible
+    code: null
+  ? les documents suivants doivent egalement etre joints (dans l'une des langues de travail du secretariat de l'unesco - anglais
+    ou francais)
+  : statut: non_sensible
+    code: null
+  ? les personnes en sejour temporaire doivent respecter les conditions liees a leur statut d'immigration a defaut de quoi
+    elles peuvent
+  : statut: non_sensible
+    code: null
+  ? les postes offerts aux capitales de quebec sont nombreux et tres varies. veuillez cocher toutes les categories qui vous
+    plaisent (ces postes ne sont pas necessairement disponibles presentement)
+  : statut: non_sensible
+    code: null
+  lesquelles ?:
+    statut: non_sensible
+    code: null
+  lien avec cette personne _:
+    statut: neutre
+    code: null
+  lien avec l'enfant:
+    statut: neutre
+    code: null
+  lien de parente:
+    statut: neutre
+    code: null
+  lien familial:
+    statut: non_sensible
+    code: null
+  lieu:
+    statut: neutre
+    code: null
+  lieu / pays:
+    statut: neutre
+    code: null
+  lieu d'origine:
+    statut: sensible
+    code: VILLE
+  lieu de deces:
+    statut: neutre
+    code: null
+  lieu de la visite (adresse complete):
+    statut: sensible
+    code: ADRESSE
+  lieu de naissance:
+    statut: sensible
+    code: LIEU_NAISSANCE
+  lieu de naissance (ville):
+    statut: sensible
+    code: LIEU_NAISSANCE
+  lieu et date:
+    statut: neutre
+    code: null
+  lieu et date de la demande:
+    statut: neutre
+    code: null
+  lieu et date de naissance:
+    statut: sensible
+    code: DATE_NAISSANCE
+  lieu et tel:
+    statut: sensible
+    code: TELEPHONE
+  lieu, date:
+    statut: neutre
+    code: null
+  lieux d'accueil:
+    statut: non_sensible
+    code: null
+  lieux de formation:
+    statut: non_sensible
+    code: null
+  localite:
+    statut: sensible
+    code: VILLE
+  logement:
+    statut: non_sensible
+    code: null
+  loyer brut chf:
+    statut: non_sensible
+    code: null
+  m:
+    statut: neutre
+    code: null
+  mail:
+    statut: sensible
+    code: EMAIL
+  maire ou president / presidente:
+    statut: sensible
+    code: NOM
+  maman:
+    statut: sensible
+    code: TELEPHONE
+  marque:
+    statut: non_sensible
+    code: null
+  marque du vehicule:
+    statut: non_sensible
+    code: null
+  matieres:
+    statut: non_sensible
+    code: null
+  matricule d'etudiant:
+    statut: neutre
+    code: null
+  matricule du service:
+    statut: neutre
+    code: null
+  medecin de l'enfant:
+    statut: sensible
+    code: NOM
+  medecin traitant:
+    statut: sensible
+    code: NOM
+  membre d'uni3:
+    statut: non_sensible
+    code: null
+  mention:
+    statut: non_sensible
+    code: null
+  mentions, prix ou distinctions obtenus par le chercheur dans le cadre de son:
+    statut: non_sensible
+    code: null
+  merci d'indiquer si oui ou non vous etes au benefice de prestations complementaires telles que:
+    statut: non_sensible
+    code: null
+  mesure de protection juridique:
+    statut: non_sensible
+    code: null
+  metier appris:
+    statut: neutre
+    code: null
+  milds:
+    statut: non_sensible
+    code: null
+  mission de l'organisme (telle qu'ecrite dans les lettres patentes):
+    statut: non_sensible
+    code: null
+  mme[ 7]mie |m. inom:
+    statut: sensible
+    code: NOM
+  mobil homme nbre:
+    statut: non_sensible
+    code: null
+  mobile:
+    statut: sensible
+    code: TELEPHONE
+  mobilite:
+    statut: non_sensible
+    code: null
+  mode de paiement:
+    statut: non_sensible
+    code: null
+  modele de carrosserie:
+    statut: non_sensible
+    code: null
+  modifier certains renseignements personnels (ex. changement d'adresse):
+    statut: non_sensible
+    code: null
+  mois:
+    statut: non_sensible
+    code: null
+  mon etat civil:
+    statut: neutre
+    code: null
+  monsieur:
+    statut: sensible
+    code: NOM
+  monsieur prenom nom:
+    statut: sensible
+    code: NOM
+  montant:
+    statut: non_sensible
+    code: null
+  montant de l'inscription:
+    statut: non_sensible
+    code: null
+  montant total du pret sollicite:
+    statut: non_sensible
+    code: null
+  moscou, le:
+    statut: neutre
+    code: null
+  moteur:
+    statut: non_sensible
+    code: null
+  motif:
+    statut: non_sensible
+    code: null
+  motif du libre passage:
+    statut: non_sensible
+    code: null
+  motivation:
+    statut: non_sensible
+    code: null
+  mr/mme:
+    statut: sensible
+    code: NOM
+  municipalite:
+    statut: neutre
+    code: null
+  natel:
+    statut: sensible
+    code: TELEPHONE
+  nationalite:
+    statut: neutre
+    code: null
+  nationalite du repondant:
+    statut: neutre
+    code: null
+  nationalite francaise:
+    statut: neutre
+    code: null
+  nationalite presente:
+    statut: neutre
+    code: null
+  nationalite(s):
+    statut: neutre
+    code: null
+  nationalite(s) et/ou residence(s) permanente(s):
+    statut: neutre
+    code: null
+  nationalites:
+    statut: neutre
+    code: null
+  nature des apports de chaque partenaire (financier, conseil, logistique etc ... ):
+    statut: non_sensible
+    code: null
+  nature du handicap (1):
+    statut: non_sensible
+    code: null
+  ne ( e):
+    statut: sensible
+    code: DATE_NAISSANCE
+  ne(e) a:
+    statut: sensible
+    code: LIEU_NAISSANCE
+  ne(e) le:
+    statut: sensible
+    code: DATE_NAISSANCE
+  nif ou cin:
+    statut: sensible
+    code: NUM_FISCAL
+  niveau:
+    statut: non_sensible
+    code: null
+  niveau d'avancement du projet:
+    statut: non_sensible
+    code: null
+  niveau d'etudes:
+    statut: non_sensible
+    code: null
+  niveau d'etudes (ba ou ma):
+    statut: non_sensible
+    code: null
+  niveau de langue:
+    statut: non_sensible
+    code: null
+  niveau en yoga (cochez la case correspondant a votre niveau):
+    statut: non_sensible
+    code: null
+  'no':
+    statut: neutre
+    code: null
+  no appt:
+    statut: non_sensible
+    code: null
+  no avs:
+    statut: sensible
+    code: NIR
+  no carte club:
+    statut: neutre
+    code: null
+  no civique:
+    statut: sensible
+    code: ADRESSE
+  no d'app:
+    statut: neutre
+    code: null
+  no d'employe:
+    statut: neutre
+    code: null
+  no d'enregistrement du dossier:
+    statut: neutre
+    code: null
+  no d'etudiant:
+    statut: neutre
+    code: null
+  no d'immatriculation:
+    statut: neutre
+    code: null
+  no d'immatriculation de l'universite suisse (sauf si unil):
+    statut: non_sensible
+    code: null
+  no d'immeuble / rue, route, chemin, rang, etc:
+    statut: sensible
+    code: ADRESSE
+  no de c.p:
+    statut: neutre
+    code: null
+  no de carte:
+    statut: neutre
+    code: null
+  no de circuit:
+    statut: neutre
+    code: null
+  no de compte/depot:
+    statut: sensible
+    code: IBAN
+  no de depot:
+    statut: neutre
+    code: null
+  no de fiche:
+    statut: neutre
+    code: null
+  no de plaques:
+    statut: non_sensible
+    code: null
+  no de reference individuel:
+    statut: neutre
+    code: null
+  no de reference wes:
+    statut: neutre
+    code: null
+  no de rr:
+    statut: neutre
+    code: null
+  no de securite sociale:
+    statut: sensible
+    code: NIR
+  no de siret:
+    statut: non_sensible
+    code: null
+  no de telephone:
+    statut: sensible
+    code: TELEPHONE
+  no de telephone / phone number:
+    statut: sensible
+    code: TELEPHONE
+  no de telephone _:
+    statut: sensible
+    code: TELEPHONE
+  no de telephone mobile:
+    statut: sensible
+    code: TELEPHONE
+  no de telephone prive:
+    statut: sensible
+    code: TELEPHONE
+  no du registre du commerce:
+    statut: non_sensible
+    code: null
+  no et rue:
+    statut: sensible
+    code: ADRESSE
+  no etudiant:
+    statut: neutre
+    code: null
+  ? no ine (identifiant national etudiant). pour tout etudiant inscrit dans l'enseignement superieur depuis 1994, il figure
+    sur l'ancienne carte d'etudiant
+  : statut: neutre
+    code: null
+  no isan:
+    statut: non_sensible
+    code: null
+  no licence:
+    statut: neutre
+    code: null
+  no natel:
+    statut: sensible
+    code: TELEPHONE
+  no national:
+    statut: sensible
+    code: NIR
+  no postal/localite:
+    statut: sensible
+    code: CODE_POSTAL
+  no registre national:
+    statut: sensible
+    code: NIR
+  no tel fixe:
+    statut: sensible
+    code: TELEPHONE
+  no telephone:
+    statut: sensible
+    code: TELEPHONE
+  no tva:
+    statut: non_sensible
+    code: null
+  no voie, rue, boulevard:
+    statut: sensible
+    code: ADRESSE
+  no. de carte affiliation:
+    statut: neutre
+    code: null
+  no.ecole:
+    statut: neutre
+    code: null
+  nom:
+    statut: sensible
+    code: NOM
+  nom & prenom du responsable legal:
+    statut: sensible
+    code: NOM
+  nom - prenom:
+    statut: sensible
+    code: NOM
+  nom / prenom:
+    statut: sensible
+    code: NOM
+  nom / raison sociale:
+    statut: sensible
+    code: NOM
+  nom / surname:
+    statut: sensible
+    code: NOM
+  nom d'epouse ou nom d'usage:
+    statut: sensible
+    code: NOM
+  nom d'epoux(se):
+    statut: sensible
+    code: NOM
+  nom d'exercice:
+    statut: sensible
+    code: NOM
+  nom d'un parent:
+    statut: sensible
+    code: NOM
+  nom d'usage:
+    statut: sensible
+    code: NOM
+  nom de famille:
+    statut: sensible
+    code: NOM
+  nom de famille (de naissance):
+    statut: sensible
+    code: NOM
+  nom de famille (de naissance) (suivi, s'il y a lieu du nom d'usage):
+    statut: sensible
+    code: NOM
+  nom de famille a la naissance:
+    statut: sensible
+    code: NOM
+  nom de famille a la naissance (si different du nom ci-dessus):
+    statut: sensible
+    code: NOM
+  nom de famille apres le mariage (s'il y a lieu):
+    statut: sensible
+    code: NOM
+  nom de famille de l'eleve:
+    statut: sensible
+    code: NOM
+  nom de famille du repondant:
+    statut: sensible
+    code: NOM
+  nom de famille et prenoms de la mere:
+    statut: sensible
+    code: NOM
+  nom de famille et prenoms du pere:
+    statut: sensible
+    code: NOM
+  nom de jeune fille:
+    statut: sensible
+    code: NOM
+  nom de l'ecole frequentee:
+    statut: non_sensible
+    code: null
+  nom de l'editeur et version du logiciel financier de tenue de la comptabilite de la collectivite:
+    statut: non_sensible
+    code: null
+  nom de l'eleve:
+    statut: sensible
+    code: NOM
+  nom de l'employeur:
+    statut: non_sensible
+    code: null
+  nom de l'enseigne:
+    statut: non_sensible
+    code: null
+  nom de l'entreprise:
+    statut: non_sensible
+    code: null
+  nom de l'equipe d'accueil:
+    statut: non_sensible
+    code: null
+  nom de l'etablissement:
+    statut: non_sensible
+    code: null
+  nom de l'etablissement d'enseignement:
+    statut: non_sensible
+    code: null
+  nom de l'etablissement scolaire frequente _:
+    statut: non_sensible
+    code: null
+  nom de l'institut:
+    statut: non_sensible
+    code: null
+  nom de l'institution ayant delivre le dernier diplome:
+    statut: non_sensible
+    code: null
+  nom de l'organisation:
+    statut: non_sensible
+    code: null
+  nom de l'organisme:
+    statut: non_sensible
+    code: null
+  nom de l'organisme de securite sociale:
+    statut: non_sensible
+    code: null
+  nom de l'organisme promoteur:
+    statut: non_sensible
+    code: null
+  nom de l'organisme selon la charte d'incorporation:
+    statut: non_sensible
+    code: null
+  nom de l'universite ou de l'ecole:
+    statut: non_sensible
+    code: null
+  nom de la commune:
+    statut: sensible
+    code: VILLE
+  nom de la personne assignee a l'inscription l:
+    statut: sensible
+    code: NOM
+  nom de la personne contact:
+    statut: sensible
+    code: PRENOM
+  nom de la personne responsable:
+    statut: sensible
+    code: NOM
+  nom de mariage:
+    statut: sensible
+    code: NOM
+  nom de naissance:
+    statut: sensible
+    code: NOM
+  nom des partenaires:
+    statut: sensible
+    code: NOM
+  nom du (ou des) realisateur(s):
+    statut: sensible
+    code: NOM
+  nom du candidat:
+    statut: sensible
+    code: NOM
+  nom du codirecteur:
+    statut: sensible
+    code: NOM
+  nom du contact d'urgence (autre que le parent):
+    statut: sensible
+    code: NOM
+  nom du demandeur:
+    statut: sensible
+    code: NOM
+  nom du directeur de these:
+    statut: sensible
+    code: NOM
+  nom du donateur:
+    statut: sensible
+    code: NOM
+  nom du mandataire ou de l'entreprise:
+    statut: sensible
+    code: NOM
+  nom du medecin:
+    statut: sensible
+    code: NOM
+  nom du parent a:
+    statut: sensible
+    code: NOM
+  nom du pere:
+    statut: sensible
+    code: NOM
+  nom du po:
+    statut: sensible
+    code: NOM
+  nom du projet:
+    statut: non_sensible
+    code: null
+  nom du realisateur/trice:
+    statut: sensible
+    code: NOM
+  nom du requerant (personne autorisee):
+    statut: sensible
+    code: NOM
+  nom du responsable:
+    statut: sensible
+    code: NOM
+  nom du responsable (veuillez ecrire en majuscules):
+    statut: sensible
+    code: NOM
+  nom du responsable legal:
+    statut: sensible
+    code: NOM
+  nom du responsable ou nom de l'enseignant (e):
+    statut: sensible
+    code: NOM
+  nom du service:
+    statut: non_sensible
+    code: null
+  nom du service intervenant a domicile:
+    statut: non_sensible
+    code: null
+  nom du verificateur comptable:
+    statut: sensible
+    code: NOM
+  nom du/de la salarie(e):
+    statut: sensible
+    code: NOM
+  nom et adresse de l'entreprise:
+    statut: non_sensible
+    code: null
+  nom et lieu de l'etablissement:
+    statut: non_sensible
+    code: null
+  nom et prenom:
+    statut: sensible
+    code: NOM
+  nom et prenom de l'accompagnateur majeur:
+    statut: sensible
+    code: NOM
+  nom et prenom de l'enfant:
+    statut: sensible
+    code: NOM
+  nom et prenom de l'enfant/des enfants:
+    statut: sensible
+    code: NOM
+  nom et prenom de l'enseignant:
+    statut: sensible
+    code: NOM
+  nom et prenom de l'etudiant:
+    statut: sensible
+    code: NOM
+  nom et prenom des parents:
+    statut: sensible
+    code: NOM
+  nom et prenom du debiteur:
+    statut: sensible
+    code: NOM
+  nom et prenom du declarant:
+    statut: sensible
+    code: NOM
+  nom et prenom du dirigeant:
+    statut: sensible
+    code: NOM
+  nom et prenoms:
+    statut: sensible
+    code: NOM
+  nom et qualite du prepose:
+    statut: sensible
+    code: NOM
+  nom prenom:
+    statut: sensible
+    code: NOM
+  nom sur la carte_:
+    statut: sensible
+    code: PRENOM
+  nom usuel:
+    statut: sensible
+    code: NOM
+  nom(s):
+    statut: sensible
+    code: NOM
+  nom(s) et nationalite(s) co-producteur(s) prevus:
+    statut: sensible
+    code: NOM
+  nom, prenom:
+    statut: sensible
+    code: NOM
+  nom, prenom et annee de naissance de l'enfant/des enfants:
+    statut: sensible
+    code: NOM
+  nom, prenom(s):
+    statut: sensible
+    code: NOM
+  nom/prenom du conjoint:
+    statut: sensible
+    code: PRENOM
+  nombre d'adultes:
+    statut: non_sensible
+    code: null
+  nombre d'annees d'experiences professionnelles en journalisme:
+    statut: non_sensible
+    code: null
+  nombre d'emplois (y compris le demandeur):
+    statut: non_sensible
+    code: null
+  nombre d'enfant(s):
+    statut: neutre
+    code: null
+  nombre d'enfants:
+    statut: neutre
+    code: null
+  nombre d'enfants (moins de 12 ans):
+    statut: non_sensible
+    code: null
+  nombre d'etp (total des agents titulaires et non titulaires, tels que figurant a l'etat du:
+    statut: non_sensible
+    code: null
+  nombre d'exemplaires:
+    statut: non_sensible
+    code: null
+  nombre d'inscriptions deja effectuees:
+    statut: non_sensible
+    code: null
+  nombre de benevoles:
+    statut: non_sensible
+    code: null
+  nombre de groupes membres:
+    statut: non_sensible
+    code: null
+  nombre de membres individuels:
+    statut: non_sensible
+    code: null
+  nombre de personnes presentes:
+    statut: non_sensible
+    code: null
+  nombre de personnes travaillant au sein de la structure:
+    statut: non_sensible
+    code: null
+  nombre de pieces:
+    statut: non_sensible
+    code: null
+  nombre de pieces jointes:
+    statut: non_sensible
+    code: null
+  nombre de salaries a temps partiel:
+    statut: non_sensible
+    code: null
+  nombre de salaries a temps plein:
+    statut: non_sensible
+    code: null
+  nombre et date de naissance des enfants:
+    statut: sensible
+    code: DATE_NAISSANCE
+  nombre total d'associes (y compris le demandeur):
+    statut: non_sensible
+    code: null
+  nomenclature budgetaire et comptable appliquee au 1er janvier 2019:
+    statut: non_sensible
+    code: null
+  noms et prenoms:
+    statut: sensible
+    code: NOM
+  noms et prenoms des adultes:
+    statut: sensible
+    code: NOM
+  noms,:
+    statut: sensible
+    code: NOM
+  non, precisez:
+    statut: neutre
+    code: null
+  npa + localite:
+    statut: sensible
+    code: CODE_POSTAL
+  npa localite:
+    statut: sensible
+    code: CODE_POSTAL
+  npa, localite:
+    statut: sensible
+    code: CODE_POSTAL
+  npa, ville:
+    statut: sensible
+    code: VILLE
+  npa/lieu:
+    statut: sensible
+    code: VILLE
+  numero:
+    statut: neutre
+    code: null
+  numero d'enregistrement a titre d'organisme de charite (revenu canada):
+    statut: non_sensible
+    code: null
+  numero d'entreprise:
+    statut: non_sensible
+    code: null
+  numero d'entreprise du quebec (neq):
+    statut: non_sensible
+    code: null
+  numero d'onss:
+    statut: non_sensible
+    code: null
+  numero de depot:
+    statut: neutre
+    code: null
+  numero de dossier:
+    statut: neutre
+    code: null
+  numero de l'offre:
+    statut: non_sensible
+    code: null
+  numero de registre national:
+    statut: sensible
+    code: NIR
+  numero de securite sociale:
+    statut: sensible
+    code: NIR
+  numero de securite sociale du demandeur:
+    statut: sensible
+    code: NIR
+  numero de telecopie de l'organisme:
+    statut: non_sensible
+    code: null
+  numero de telephone:
+    statut: sensible
+    code: TELEPHONE
+  numero de telephone a la maison (precisez l'indicatif regional):
+    statut: sensible
+    code: TELEPHONE
+  numero de telephone de l'organisme:
+    statut: non_sensible
+    code: null
+  numero de telephone mobile (precisez l'indicatif regional):
+    statut: sensible
+    code: TELEPHONE
+  numero de telephone personnel:
+    statut: sensible
+    code: TELEPHONE
+  numero de telephone principal:
+    statut: sensible
+    code: TELEPHONE
+  numero departemental:
+    statut: neutre
+    code: null
+  numero du contrat collectif:
+    statut: non_sensible
+    code: null
+  numero du cours:
+    statut: non_sensible
+    code: null
+  numero du passeport:
+    statut: sensible
+    code: NUM_PIECE_ID
+  numero national:
+    statut: sensible
+    code: NIR
+  numero neph (numero d'enregistrement prefectoral):
+    statut: sensible
+    code: NUM_PIECE_ID
+  numero passeport:
+    statut: sensible
+    code: NUM_PIECE_ID
+  numero passeport ou piece d'identite nationale:
+    statut: sensible
+    code: NUM_PIECE_ID
+  numero rpps:
+    statut: neutre
+    code: null
+  numero siret:
+    statut: non_sensible
+    code: null
+  n°:
+    statut: neutre
+    code: null
+  n° gsm:
+    statut: sensible
+    code: TELEPHONE
+  objectifs:
+    statut: non_sensible
+    code: null
+  objet:
+    statut: non_sensible
+    code: null
+  obtenir des renseignements sur mon dossier scolaire (notes finales, historique d'inscription):
+    statut: non_sensible
+    code: null
+  obtenir des renseignements sur mon inscription, programme d'etudes, releve de notes ou diplome obtenu:
+    statut: non_sensible
+    code: null
+  occupation _:
+    statut: neutre
+    code: null
+  occupation actuelle:
+    statut: neutre
+    code: null
+  oeuvre originale/adaptation:
+    statut: non_sensible
+    code: null
+  organisme responsable de votre arrivee et inscription en russie:
+    statut: non_sensible
+    code: null
+  originaire de:
+    statut: sensible
+    code: VILLE
+  ou:
+    statut: non_sensible
+    code: null
+  ou adresse url directe de reponse (si option choisie):
+    statut: non_sensible
+    code: null
+  ou avez-vous entendu parler de la mdc ?:
+    statut: non_sensible
+    code: null
+  ou de l'hypotension?:
+    statut: non_sensible
+    code: null
+  ou pays:
+    statut: neutre
+    code: null
+  ou?:
+    statut: neutre
+    code: null
+  our:
+    statut: non_sensible
+    code: null
+  paiement:
+    statut: non_sensible
+    code: null
+  par courrier:
+    statut: non_sensible
+    code: null
+  par la poste:
+    statut: non_sensible
+    code: null
+  par mail:
+    statut: sensible
+    code: EMAIL
+  parent a:
+    statut: neutre
+    code: null
+  parent b:
+    statut: neutre
+    code: null
+  paris, le:
+    statut: neutre
+    code: null
+  passeport no:
+    statut: sensible
+    code: NUM_PIECE_ID
+  payement par:
+    statut: non_sensible
+    code: null
+  pays:
+    statut: neutre
+    code: null
+  pays 1:
+    statut: neutre
+    code: null
+  pays d'origine:
+    statut: neutre
+    code: null
+  pays de citoyennete:
+    statut: neutre
+    code: null
+  pays de la nationalite:
+    statut: neutre
+    code: null
+  pays de naissance:
+    statut: neutre
+    code: null
+  pays de residence:
+    statut: neutre
+    code: null
+  pays ou departement:
+    statut: neutre
+    code: null
+  pays ou etat/region ou departement/commune ou ville:
+    statut: sensible
+    code: VILLE
+  periode de reference:
+    statut: neutre
+    code: null
+  periodes de frequentation actuelle:
+    statut: non_sensible
+    code: null
+  permis de conduire:
+    statut: non_sensible
+    code: null
+  permis de sejour valable jusqu'au:
+    statut: neutre
+    code: null
+  permis de travail:
+    statut: non_sensible
+    code: null
+  permis de travail joindre une copie:
+    statut: non_sensible
+    code: null
+  permis et validite:
+    statut: non_sensible
+    code: null
+  personne a contacter:
+    statut: sensible
+    code: NOM
+  personne a contacter en cas d'urgence:
+    statut: sensible
+    code: NOM
+  personne a faibles ressources:
+    statut: non_sensible
+    code: null
+  personne a mobilite reduite:
+    statut: neutre
+    code: null
+  personne a prevenir en cas d'urgence:
+    statut: sensible
+    code: NOM
+  personne de contact:
+    statut: sensible
+    code: NOM
+  personne(s) autorisee(s) a reprendre l'enfant:
+    statut: sensible
+    code: NOM
+  personnel:
+    statut: non_sensible
+    code: null
+  peut voyager sur les lignes de bus a plancher bas (1):
+    statut: non_sensible
+    code: null
+  peut voyager sur les lignes de tramway et busway (1):
+    statut: non_sensible
+    code: null
+  pieces a fournir (lors du depot ou de l'envoi de votre dossier d'inscription au cnam en grand est):
+    statut: non_sensible
+    code: null
+  pieces justificatives:
+    statut: non_sensible
+    code: null
+  plateforme de diffusion:
+    statut: non_sensible
+    code: null
+  poids:
+    statut: non_sensible
+    code: null
+  point de ramassage «nom du quartier ou de l'arret>:
+    statut: neutre
+    code: null
+  population totale (selon dernier recensement insee):
+    statut: non_sensible
+    code: null
+  portable:
+    statut: sensible
+    code: TELEPHONE
+  poste:
+    statut: sensible
+    code: TELEPHONE
+  poste a pourvoir:
+    statut: non_sensible
+    code: null
+  poste demande:
+    statut: neutre
+    code: null
+  poste occupe:
+    statut: neutre
+    code: null
+  poste occupe (emploi ou statut universitaire):
+    statut: neutre
+    code: null
+  poste telephonique:
+    statut: sensible
+    code: TELEPHONE
+  pour 4e et 5e secondaire, choix de la sequence mathematique:
+    statut: non_sensible
+    code: null
+  pour l'annee 2018:
+    statut: non_sensible
+    code: null
+  pour l'annee 2019:
+    statut: non_sensible
+    code: null
+  pour l'annee 2020:
+    statut: non_sensible
+    code: null
+  pour l'habitant, locataire de son logement:
+    statut: non_sensible
+    code: null
+  pour l'habitant, proprietaire de son logement:
+    statut: non_sensible
+    code: null
+  pour les patients en prevention secondaire, veuillez indiquer le diagnostic cardiaque:
+    statut: neutre
+    code: null
+  pour qui?:
+    statut: non_sensible
+    code: null
+  pour souscrire:
+    statut: non_sensible
+    code: null
+  precisez le nom du territoire d'intervention:
+    statut: neutre
+    code: null
+  premier film:
+    statut: non_sensible
+    code: null
+  prenez-vous des medicaments?:
+    statut: non_sensible
+    code: null
+  prenom:
+    statut: sensible
+    code: PRENOM
+  prenom (s):
+    statut: sensible
+    code: PRENOM
+  prenom / first name:
+    statut: sensible
+    code: PRENOM
+  prenom _:
+    statut: sensible
+    code: PRENOM
+  prenom a la naissance (si different du prenom ci-dessus):
+    statut: sensible
+    code: PRENOM
+  prenom d'exercice:
+    statut: sensible
+    code: PRENOM
+  prenom de l'eleve:
+    statut: sensible
+    code: PRENOM
+  prenom de l'eleve au registre de l'etat civil:
+    statut: sensible
+    code: PRENOM
+  prenom de la mere:
+    statut: sensible
+    code: PRENOM
+  prenom de naissance:
+    statut: sensible
+    code: PRENOM
+  prenom du parent a:
+    statut: sensible
+    code: PRENOM
+  prenom du pere:
+    statut: sensible
+    code: PRENOM
+  prenom du repondant:
+    statut: sensible
+    code: PRENOM
+  prenom et nom du representant legal:
+    statut: sensible
+    code: NOM
+  prenom et sexe:
+    statut: sensible
+    code: PRENOM
+  prenom usuel (tel qu'il figurera sur le tableau public des membres de l'ordre):
+    statut: sensible
+    code: PRENOM
+  prenom(s):
+    statut: sensible
+    code: PRENOM
+  prenom(s)/nom(s)/raison sociale:
+    statut: sensible
+    code: NOM
+  prenom, nom et titre:
+    statut: sensible
+    code: NOM
+  prenoms:
+    statut: sensible
+    code: PRENOM
+  prenoms (dans l'ordre de l'etat civil):
+    statut: sensible
+    code: PRENOM
+  prescription de pole emploi:
+    statut: non_sensible
+    code: null
+  ? preuve de residence au quebec j'atteste avoir pris connaissance des documents originaux presentes pour confirmer la residence
+  : statut: non_sensible
+    code: null
+  printemps juillet 2020:
+    statut: non_sensible
+    code: null
+  prise de vues effectuee a:
+    statut: non_sensible
+    code: null
+  prix:
+    statut: non_sensible
+    code: null
+  prix chf:
+    statut: non_sensible
+    code: null
+  prix total:
+    statut: non_sensible
+    code: null
+  problemes cardiaques ou respiratoires? si oui, lesquels?:
+    statut: non_sensible
+    code: null
+  problemes de digestion? si oui, lesquels?:
+    statut: non_sensible
+    code: null
+  problemes de sommeil?:
+    statut: non_sensible
+    code: null
+  procuration:
+    statut: non_sensible
+    code: null
+  producteur/-rice:
+    statut: sensible
+    code: NOM
+  prof de l'annee derniere:
+    statut: non_sensible
+    code: null
+  profession:
+    statut: neutre
+    code: null
+  profession du conjoint:
+    statut: neutre
+    code: null
+  profession/ titre:
+    statut: neutre
+    code: null
+  programme d'etudes:
+    statut: non_sensible
+    code: null
+  prov./pays:
+    statut: neutre
+    code: null
+  province:
+    statut: neutre
+    code: null
+  province/territoire/etat:
+    statut: neutre
+    code: null
+  qu'est-ce que vous recherchez a travers le yoga?:
+    statut: non_sensible
+    code: null
+  qualite:
+    statut: non_sensible
+    code: null
+  qualite de la personne a inscrire:
+    statut: non_sensible
+    code: null
+  quand?:
+    statut: non_sensible
+    code: null
+  quart:
+    statut: non_sensible
+    code: null
+  quel est le nom du departement duquel releve ce projet ?:
+    statut: non_sensible
+    code: null
+  quelle est votre situation actuelle ? vous beneficiez de:
+    statut: non_sensible
+    code: null
+  quelle orientation souhaitez- vous ?:
+    statut: non_sensible
+    code: null
+  quels sont vos activites physiques regulieres?:
+    statut: non_sensible
+    code: null
+  raison sociale:
+    statut: non_sensible
+    code: null
+  raison sociale du cocontractant:
+    statut: non_sensible
+    code: null
+  raison sociale ou denomination:
+    statut: non_sensible
+    code: null
+  realisation:
+    statut: non_sensible
+    code: null
+  recu d'impot au montant de:
+    statut: non_sensible
+    code: null
+  recue le:
+    statut: neutre
+    code: null
+  reference:
+    statut: neutre
+    code: null
+  reference(s) du/des permis d'environnement:
+    statut: non_sensible
+    code: null
+  region administrative:
+    statut: non_sensible
+    code: null
+  region et service souhaite:
+    statut: non_sensible
+    code: null
+  reglement:
+    statut: non_sensible
+    code: null
+  reglements:
+    statut: non_sensible
+    code: null
+  repondant(e)(s):
+    statut: sensible
+    code: NOM
+  reserve numero de recu _:
+    statut: non_sensible
+    code: null
+  residence principale:
+    statut: non_sensible
+    code: null
+  responsabilite ou fonction:
+    statut: neutre
+    code: null
+  responsable:
+    statut: sensible
+    code: NOM
+  responsable du projet:
+    statut: sensible
+    code: NOM
+  revenu annuel en chf (a indiquer en tranches de 10'000, par ex. 50'000 a 60'000):
+    statut: non_sensible
+    code: null
+  role au sein de l'association:
+    statut: neutre
+    code: null
+  rue:
+    statut: sensible
+    code: ADRESSE
+  rue / no:
+    statut: sensible
+    code: ADRESSE
+  rue et no:
+    statut: sensible
+    code: ADRESSE
+  rue, no:
+    statut: sensible
+    code: ADRESSE
+  salaries (etp):
+    statut: non_sensible
+    code: null
+  scenario:
+    statut: non_sensible
+    code: null
+  scolarite et formation en cinema (incluant les stages, s'il y a lieu):
+    statut: non_sensible
+    code: null
+  second prenom:
+    statut: sensible
+    code: PRENOM
+  secondaire inferieur:
+    statut: non_sensible
+    code: null
+  ? secondaire j'autorise mon enfant a circuler a l'exterieur des limites de l'ecole pour des activites educatives et recreatives,
+    lorsque cela s'inscrit dans l'horaire regulier ou dans les programmes particuliers de l'ecole. pour toutes autres sorties,
+    une demande d'autorisation vous sera acheminee afin d'obtenir votre consentement
+  : statut: non_sensible
+    code: null
+  secondaire superieur:
+    statut: non_sensible
+    code: null
+  secteur d'activite:
+    statut: non_sensible
+    code: null
+  secteur d'activites:
+    statut: non_sensible
+    code: null
+  section/division:
+    statut: non_sensible
+    code: null
+  segpa:
+    statut: non_sensible
+    code: null
+  sejour inferieur a 3 mois:
+    statut: non_sensible
+    code: null
+  sejour superieur a 3 mois:
+    statut: non_sensible
+    code: null
+  semestre:
+    statut: non_sensible
+    code: null
+  sexe:
+    statut: neutre
+    code: null
+  si applicable, titre de sejour:
+    statut: non_sensible
+    code: null
+  si indemnise, precisez:
+    statut: non_sensible
+    code: null
+  si non, est-ce prevu ?:
+    statut: non_sensible
+    code: null
+  si oui, laquelle:
+    statut: neutre
+    code: null
+  si oui, specifiez ci-dessous. eprouvez-vous des douleurs ailleurs? si oui, ou?:
+    statut: non_sensible
+    code: null
+  si vous avez deja ete inscrit au cned, indiquez votre dernier indicatif:
+    statut: non_sensible
+    code: null
+  siege:
+    statut: non_sensible
+    code: null
+  sigle de cours:
+    statut: non_sensible
+    code: null
+  sigle du cours:
+    statut: non_sensible
+    code: null
+  signature:
+    statut: neutre
+    code: null
+  signature (etudiant/e):
+    statut: neutre
+    code: null
+  signature (obligatoire):
+    statut: neutre
+    code: null
+  signature de l'employeur:
+    statut: neutre
+    code: null
+  signature de la direction:
+    statut: neutre
+    code: null
+  signature du (des) representant(s) legal (-aux) de l'enfant:
+    statut: neutre
+    code: null
+  signature du candidat:
+    statut: neutre
+    code: null
+  signature du cocontractant:
+    statut: neutre
+    code: null
+  signature du demandeur:
+    statut: neutre
+    code: null
+  signature du demandeur (ou du titulaire de l'autorite parentale si 13 ans et moins):
+    statut: neutre
+    code: null
+  signature du demandeur,:
+    statut: neutre
+    code: null
+  signature du medecin:
+    statut: neutre
+    code: null
+  signature du repondant:
+    statut: neutre
+    code: null
+  signature du responsable:
+    statut: neutre
+    code: null
+  signature du responsable de l'etablissement:
+    statut: neutre
+    code: null
+  signature parent:
+    statut: neutre
+    code: null
+  signature(s):
+    statut: neutre
+    code: null
+  signature, precedee de la mention « lu et approuve »:
+    statut: neutre
+    code: null
+  site internet:
+    statut: non_sensible
+    code: null
+  site internet (le cas echeant):
+    statut: non_sensible
+    code: null
+  site web:
+    statut: non_sensible
+    code: null
+  site/internet/page institutionnelle:
+    statut: non_sensible
+    code: null
+  situation de famille:
+    statut: neutre
+    code: null
+  situation du demandeur au regard de l'emploi:
+    statut: neutre
+    code: null
+  situation familiale:
+    statut: neutre
+    code: null
+  situation familiale actuelle (marie/e, remarie/e, concubinage, ... ):
+    statut: neutre
+    code: null
+  situation matrimoniale:
+    statut: neutre
+    code: null
+  situation professionnelle:
+    statut: neutre
+    code: null
+  ? situation professionnelle (si vous etes independant/e, veuillez joindre un extrait du registre du commerce de votre entreprise.)
+  : statut: neutre
+    code: null
+  situation professionnelle actuelle:
+    statut: neutre
+    code: null
+  situations admissibles:
+    statut: non_sensible
+    code: null
+  societe:
+    statut: non_sensible
+    code: null
+  soiree:
+    statut: sensible
+    code: TELEPHONE
+  soit (nbre de nuits):
+    statut: non_sensible
+    code: null
+  ? sollicite l'inscription a « l'annuaire operationnel » des personnes a contacter en cas de declenchement du plan communal
+    de sauvegarde (pcs) en qualite de
+  : statut: neutre
+    code: null
+  son syndicat:
+    statut: sensible
+    code: NOM
+  souhait d'experimenter le compte financier unique au titre des exercices:
+    statut: non_sensible
+    code: null
+  ? souhaitez-vous que votre jeune frequente l'ecole d'un autre quartier en 2019-2020? si oui. veuillez inscrire l'ecole ainsi
+    que la raison de cette demande
+  : statut: non_sensible
+    code: null
+  souhaitez-vous recevoir le reglement proxitan en braille:
+    statut: non_sensible
+    code: null
+  specialite:
+    statut: non_sensible
+    code: null
+  specialite de la formation:
+    statut: non_sensible
+    code: null
+  staff only:
+    statut: non_sensible
+    code: null
+  staff put response in demographics tab, voter reg. ucat 6:
+    statut: non_sensible
+    code: null
+  stage du:
+    statut: neutre
+    code: null
+  statut:
+    statut: non_sensible
+    code: null
+  statut (refugie, demandeur d'asile, autre) / status (refugee, asylum seeker,other):
+    statut: neutre
+    code: null
+  statut actuel:
+    statut: non_sensible
+    code: null
+  statut de la demande:
+    statut: non_sensible
+    code: null
+  statut juridique:
+    statut: non_sensible
+    code: null
+  statut juridique de l'organisme promoteur:
+    statut: non_sensible
+    code: null
+  suivi par:
+    statut: non_sensible
+    code: null
+  sujet de these:
+    statut: non_sensible
+    code: null
+  support original:
+    statut: non_sensible
+    code: null
+  syndicat:
+    statut: non_sensible
+    code: null
+  table tournante:
+    statut: non_sensible
+    code: null
+  taille:
+    statut: non_sensible
+    code: null
+  taille de la famille 1:
+    statut: non_sensible
+    code: null
+  tarifs:
+    statut: non_sensible
+    code: null
+  taux d'activite:
+    statut: non_sensible
+    code: null
+  taux d'invalidite:
+    statut: non_sensible
+    code: null
+  tef canada:
+    statut: non_sensible
+    code: null
+  tefaq:
+    statut: non_sensible
+    code: null
+  tel:
+    statut: sensible
+    code: TELEPHONE
+  tel domicile:
+    statut: sensible
+    code: TELEPHONE
+  tel fixe:
+    statut: sensible
+    code: TELEPHONE
+  tel mobile:
+    statut: sensible
+    code: TELEPHONE
+  tel portable:
+    statut: sensible
+    code: TELEPHONE
+  tel principal:
+    statut: sensible
+    code: TELEPHONE
+  tel professionnel:
+    statut: sensible
+    code: TELEPHONE
+  tel. (cell.):
+    statut: sensible
+    code: TELEPHONE
+  tel. (domicile):
+    statut: sensible
+    code: TELEPHONE
+  tel. (en cas d'urgence):
+    statut: sensible
+    code: TELEPHONE
+  tel. (en cas d'urgence) _:
+    statut: sensible
+    code: TELEPHONE
+  tel. (res.):
+    statut: sensible
+    code: TELEPHONE
+  tel. (trav.):
+    statut: sensible
+    code: TELEPHONE
+  tel. (travail):
+    statut: sensible
+    code: TELEPHONE
+  tel. cell:
+    statut: sensible
+    code: TELEPHONE
+  tel. fixe:
+    statut: sensible
+    code: TELEPHONE
+  tel. mobile:
+    statut: sensible
+    code: TELEPHONE
+  tel. mobile eleve:
+    statut: sensible
+    code: TELEPHONE
+  tel. personnel (2):
+    statut: sensible
+    code: TELEPHONE
+  tel. portable:
+    statut: sensible
+    code: TELEPHONE
+  tel. portable (2):
+    statut: sensible
+    code: TELEPHONE
+  tel. portable papa:
+    statut: sensible
+    code: TELEPHONE
+  tel. prive:
+    statut: sensible
+    code: TELEPHONE
+  tel. prive papa:
+    statut: sensible
+    code: TELEPHONE
+  tel. prof:
+    statut: sensible
+    code: TELEPHONE
+  tel. prof. papa:
+    statut: sensible
+    code: TELEPHONE
+  tel. professionnel:
+    statut: sensible
+    code: TELEPHONE
+  tel. residence:
+    statut: sensible
+    code: TELEPHONE
+  telecopieur:
+    statut: sensible
+    code: TELEPHONE
+  telecopieur (bureau):
+    statut: sensible
+    code: TELEPHONE
+  telecopieur de la personne contact:
+    statut: sensible
+    code: TELEPHONE
+  telephone:
+    statut: sensible
+    code: TELEPHONE
+  telephone (avec indicatif du pays et indicatif de zone):
+    statut: sensible
+    code: TELEPHONE
+  telephone (avec l'indicatif):
+    statut: sensible
+    code: TELEPHONE
+  telephone (bureau):
+    statut: sensible
+    code: TELEPHONE
+  telephone (de l'eleve majeur ou du responsable legal de l'enfant mineur):
+    statut: sensible
+    code: TELEPHONE
+  telephone (domicile):
+    statut: sensible
+    code: TELEPHONE
+  telephone (jour):
+    statut: sensible
+    code: TELEPHONE
+  telephone (obligatoire):
+    statut: sensible
+    code: TELEPHONE
+  telephone (portable):
+    statut: sensible
+    code: TELEPHONE
+  telephone (professionnel/lieu d'etudes):
+    statut: sensible
+    code: TELEPHONE
+  telephone (s):
+    statut: sensible
+    code: TELEPHONE
+  telephone (soir):
+    statut: sensible
+    code: TELEPHONE
+  telephone 06/ 201 91/ 21/ 41 qualite:
+    statut: non_sensible
+    code: null
+  telephone 0662839283:
+    statut: sensible
+    code: TELEPHONE
+  telephone 1:
+    statut: sensible
+    code: TELEPHONE
+  telephone 2:
+    statut: sensible
+    code: TELEPHONE
+  telephone accessible durant les heures de bureau:
+    statut: sensible
+    code: TELEPHONE
+  telephone au domicile:
+    statut: sensible
+    code: TELEPHONE
+  telephone bureau:
+    statut: sensible
+    code: TELEPHONE
+  telephone cellulaire:
+    statut: sensible
+    code: TELEPHONE
+  telephone d'urgence:
+    statut: sensible
+    code: TELEPHONE
+  telephone de la personne a prevenir en cas d'accident:
+    statut: sensible
+    code: TELEPHONE
+  telephone de la personne contact:
+    statut: sensible
+    code: TELEPHONE
+  telephone fixe:
+    statut: sensible
+    code: TELEPHONE
+  telephone habitation:
+    statut: sensible
+    code: TELEPHONE
+  telephone maison:
+    statut: sensible
+    code: TELEPHONE
+  telephone portable:
+    statut: sensible
+    code: TELEPHONE
+  telephone portable 2:
+    statut: sensible
+    code: TELEPHONE
+  telephone portable resp. legal 1:
+    statut: sensible
+    code: TELEPHONE
+  telephone pour toute question:
+    statut: sensible
+    code: TELEPHONE
+  telephone prive:
+    statut: sensible
+    code: TELEPHONE
+  telephone residence:
+    statut: sensible
+    code: TELEPHONE
+  telephone travail, parent a (1):
+    statut: sensible
+    code: TELEPHONE
+  telephone(s) |:
+    statut: sensible
+    code: TELEPHONE
+  telephone1:
+    statut: sensible
+    code: TELEPHONE
+  telephones:
+    statut: sensible
+    code: TELEPHONE
+  territoire d'intervention de l'organisme:
+    statut: neutre
+    code: null
+  thematique concernee:
+    statut: non_sensible
+    code: null
+  titre:
+    statut: non_sensible
+    code: null
+  titre (m./mme):
+    statut: neutre
+    code: null
+  titre / titre:
+    statut: neutre
+    code: null
+  titre d'emploi:
+    statut: neutre
+    code: null
+  titre de la these:
+    statut: non_sensible
+    code: null
+  titre de la visite:
+    statut: non_sensible
+    code: null
+  titre du projet:
+    statut: non_sensible
+    code: null
+  titre du projet documentaire:
+    statut: non_sensible
+    code: null
+  titre du repondant:
+    statut: neutre
+    code: null
+  titre et fonction:
+    statut: neutre
+    code: null
+  titre ou diplome obtenu, ou statut actuel en tant qu'etudiant:
+    statut: non_sensible
+    code: null
+  titulaire du permis de conduire no:
+    statut: sensible
+    code: NUM_PIECE_ID
+  total:
+    statut: non_sensible
+    code: null
+  transmise le:
+    statut: neutre
+    code: null
+  transport:
+    statut: non_sensible
+    code: null
+  travail:
+    statut: sensible
+    code: TELEPHONE
+  type d'adresse:
+    statut: neutre
+    code: null
+  type d'enseignement:
+    statut: non_sensible
+    code: null
+  type d'organisme:
+    statut: non_sensible
+    code: null
+  type de projet:
+    statut: non_sensible
+    code: null
+  type du projet:
+    statut: non_sensible
+    code: null
+  ultramarin:
+    statut: non_sensible
+    code: null
+  universite:
+    statut: non_sensible
+    code: null
+  universite d'origine / faculte:
+    statut: non_sensible
+    code: null
+  utiliserez-vous le car ?:
+    statut: non_sensible
+    code: null
+  utiliserez-vous le train ?:
+    statut: non_sensible
+    code: null
+  validation par pole emploi:
+    statut: non_sensible
+    code: null
+  vehicule personnel:
+    statut: non_sensible
+    code: null
+  verifie:
+    statut: non_sensible
+    code: null
+  version:
+    statut: non_sensible
+    code: null
+  veuillez cocher les facteurs de risque de maladie coronarienne du patient:
+    statut: non_sensible
+    code: null
+  veuillez completer les informations ci-dessous (en lettres capitales) et renvoyer ce formulaire signe:
+    statut: non_sensible
+    code: null
+  veuillez envoyer votre candidature dument remplie a:
+    statut: sensible
+    code: EMAIL
+  veuillez nous preciser la raison de l'obtention de la rente al:
+    statut: non_sensible
+    code: null
+  veuillez remplir ce formulaire et l'envoyer par la poste avec le reste de votre dossier. le dossier doit inclure:
+    statut: non_sensible
+    code: null
+  veuillez soumettre ce formulaire a:
+    statut: non_sensible
+    code: null
+  ville:
+    statut: sensible
+    code: VILLE
+  ville / code postal:
+    statut: sensible
+    code: CODE_POSTAL
+  ville / municipalite:
+    statut: sensible
+    code: VILLE
+  ville d'etude:
+    statut: neutre
+    code: null
+  ville de naissance:
+    statut: sensible
+    code: LIEU_NAISSANCE
+  ville de residence:
+    statut: sensible
+    code: VILLE
+  ville et code postal de l'organisme:
+    statut: non_sensible
+    code: null
+  visa de sejour (ou enregistrement) no:
+    statut: sensible
+    code: NUM_PIECE_ID
+  voie:
+    statut: sensible
+    code: ADRESSE
+  voie et nom de la voie:
+    statut: sensible
+    code: ADRESSE
+  voir:
+    statut: non_sensible
+    code: null
+  volontaires (service civique/ nombre):
+    statut: non_sensible
+    code: null
+  vos nom et prenoms:
+    statut: sensible
+    code: NOM
+  votre adresse:
+    statut: sensible
+    code: ADRESSE
+  votre courriel:
+    statut: sensible
+    code: EMAIL
+  votre date de naissance:
+    statut: sensible
+    code: DATE_NAISSANCE
+  votre enfant a des problemes alimentaires/intolerances/allergies:
+    statut: non_sensible
+    code: null
+  votre enfant a-t'il deja une carte de transport oura !:
+    statut: non_sensible
+    code: null
+  votre enfant est autorise a rentrer seul a son domicile:
+    statut: non_sensible
+    code: null
+  votre enfant prend des medicaments:
+    statut: non_sensible
+    code: null
+  votre enfant souffre d'un handicap:
+    statut: non_sensible
+    code: null
+  votre enfant vient seul a l'uape:
+    statut: non_sensible
+    code: null
+  votre lieu de naissance:
+    statut: sensible
+    code: LIEU_NAISSANCE
+  votre nationalite:
+    statut: neutre
+    code: null
+  votre no d'allocataire (allocations familiales, si vous en avez un):
+    statut: neutre
+    code: null
+  votre no de securite sociale (si vous en avez, un):
+    statut: sensible
+    code: NIR
+  votre no de telephone:
+    statut: sensible
+    code: TELEPHONE
+  votre nom:
+    statut: sensible
+    code: NOM
+  votre partenaire prefere (au besoin):
+    statut: non_sensible
+    code: null
+  votre projet est-il presente par une seule structure ou par un consortium ?:
+    statut: non_sensible
+    code: null
+  votre situation professionnelle:
+    statut: neutre
+    code: null
+  votre stage est-il pris en charge par une entreprise ?:
+    statut: non_sensible
+    code: null
+  vous devez fournir les documents suivant:
+    statut: non_sensible
+    code: null
+  vous etes:
+    statut: neutre
+    code: null
+  vous pouvez egalement nous joindre aux numeros de telephone suivants:
+    statut: sensible
+    code: TELEPHONE
+  vous pouvez soit:
+    statut: non_sensible
+    code: null
+  y a-t-il une fondation qui constitue pour vous une source de revenu permanente ?:
+    statut: non_sensible
+    code: null
+  · (soit) j'ai ete inscrit(e) comme electeur (3):
+    statut: non_sensible
+    code: null
+  · a l'etranger:
+    statut: non_sensible
+    code: null
+  · en entreprise:
+    statut: non_sensible
+    code: null
+  · je n'ai pas d'equipe et vous laisse le soin de m'inclure dans une equipe. mon handicap est:
+    statut: neutre
+    code: null
+  · je ne pourrai pas etre present, mais je souhaite faire un don de:
+    statut: non_sensible
+    code: null
+  ■nom:
+    statut: sensible
+    code: NOM
+  ■prenom:
+    statut: sensible
+    code: PRENOM
+  □ autre:
+    statut: neutre
+    code: null
+  □ pour les auditeur rice's de nationalite etrangere, une piece attestant de la situation reguliere:
+    statut: non_sensible
+    code: null
+  □ un justificatif de votre statut:
+    statut: non_sensible
+    code: null
+  □orientation / reclassement:
+    statut: non_sensible
+    code: null

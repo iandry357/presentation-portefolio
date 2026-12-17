@@ -1,0 +1,27 @@
+services:
+  kyc-ml-service:                              # nom unique : projet compose « ml » partagé avec les autres MVPs sur OVH
+                                               # (« ml-service » y désigne le conteneur Sanofi ml_ml-service_1)
+    image: kyc-ml-service:latest
+    build:
+      context: ..
+      dockerfile: ml/Dockerfile
+    container_name: kyc-ml-service
+    ports:
+      - "8010:8010"
+    volumes:
+      - ../data/modeles:/app/data/modeles:ro   # RapidOCR + cache Hugging Face (GLiNER2-PII, mdeberta-v3-base)
+      - ../data/exemples:/app/data/exemples:ro # exemples de la démo publique (scripts/preparer_exemples.py)
+      - kyc_tables:/app/tables                 # tables de correspondance chiffrées, à part des documents
+    env_file:
+      - ../.env                                # KYC_CLE_TABLE, KYC_JETON_SERVICE ; à la racine du MVP (hors Git, hors
+                                               # contexte Docker) ; modèle : ../.env.example
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8010/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+volumes:
+  kyc_tables:

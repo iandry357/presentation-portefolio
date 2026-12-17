@@ -61,6 +61,7 @@ resource "scaleway_container" "backend" {
     OVH_ML_PORT_BANQUE                       = "8007"
     OVH_ML_PORT_GESTION_PATRIMOINE           = "8008"
     OVH_ORCHESTRATOR_PORT                    = "8080"
+    OVH_ML_PORT_KYC                          = "8010"
   }
 
   secret_environment_variables = {
@@ -88,6 +89,7 @@ resource "scaleway_container" "backend" {
     GCP_SERVICE_ACCOUNT_JSON_TOP_OFFRES         = var.gcp_service_account_json_top_offres
     GCP_SERVICE_ACCOUNT_JSON_IMMOBILIER         = var.gcp_service_account_json_immobilier
     ACCESS_CODE                                 = var.access_code
+    KYC_JETON_SERVICE                           = var.kyc_jeton_service
   }
 
   lifecycle {

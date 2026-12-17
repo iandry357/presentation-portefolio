@@ -1,0 +1,311 @@
+{
+  "exemple": "fr_val_33",
+  "dossier": null,
+  "largeur": 2480,
+  "hauteur": 3508,
+  "entites": [
+    {
+      "pseudonyme": "NUM_FISCAL_1",
+      "code": "NUM_FISCAL",
+      "famille": "identifiant",
+      "score": 0.3214,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1920.0,
+          153.8,
+          2202.0,
+          205.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_FISCAL_2",
+      "code": "NUM_FISCAL",
+      "famille": "identifiant",
+      "score": 0.3765,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          2101.0,
+          648.9,
+          2256.0,
+          702.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_1",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.9827,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_contient",
+      "boites": [
+        [
+          892.0,
+          878.8,
+          1205.0,
+          931.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9813,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          869.0,
+          947.7,
+          977.0,
+          995.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_1",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.8981,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_contient",
+      "boites": [
+        [
+          824.0,
+          1016.7,
+          1049.0,
+          1069.7
+        ],
+        [
+          1041.6,
+          1059.1,
+          1378.5,
+          1076.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "DATE_NAISSANCE_1",
+      "code": "DATE_NAISSANCE",
+      "famille": "date",
+      "score": 0.0519,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          531.0,
+          1165.2,
+          673.0,
+          1216.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "CODE_POSTAL_1",
+      "code": "CODE_POSTAL",
+      "famille": "adresse",
+      "score": 0.9924,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1633.0,
+          1154.6,
+          1778.0,
+          1205.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9835,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_contient",
+      "boites": [
+        [
+          2026.0,
+          1158.1,
+          2139.0,
+          1209.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_FISCAL_3",
+      "code": "NUM_FISCAL",
+      "famille": "identifiant",
+      "score": 0.1078,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          198.1,
+          1285.4,
+          300.5,
+          1345.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_1",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9986,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          251.0,
+          1278.4,
+          517.0,
+          1331.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_1",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9938,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          825.0,
+          1274.8,
+          1092.0,
+          1327.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "EMAIL_1",
+      "code": "EMAIL",
+      "famille": "contact",
+      "score": 1.0,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:email",
+      "boites": [
+        [
+          1166.7,
+          1280.1,
+          1760.7,
+          1347.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_PIECE_ID_1",
+      "code": "NUM_PIECE_ID",
+      "famille": "identifiant",
+      "score": 0.3659,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          373.0,
+          2993.5,
+          487.0,
+          3048.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_PIECE_ID_2",
+      "code": "NUM_PIECE_ID",
+      "famille": "identifiant",
+      "score": 0.0574,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          526.0,
+          2993.5,
+          803.0,
+          3048.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_PIECE_ID_3",
+      "code": "NUM_PIECE_ID",
+      "famille": "identifiant",
+      "score": 0.0592,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          817.0,
+          2993.5,
+          999.0,
+          3048.3
+        ]
+      ]
+    }
+  ],
+  "controle": {
+    "alertes": 5,
+    "zones": [
+      {
+        "code": "CODE_POSTAL",
+        "famille": "adresse",
+        "score": 0.0586,
+        "boite": [
+          874.0,
+          1223.6,
+          933.0,
+          1289.0
+        ]
+      },
+      {
+        "code": "CODE_POSTAL",
+        "famille": "adresse",
+        "score": 0.0505,
+        "boite": [
+          874.0,
+          1223.6,
+          933.0,
+          1289.0
+        ]
+      },
+      {
+        "code": "CODE_POSTAL",
+        "famille": "adresse",
+        "score": 0.0602,
+        "boite": [
+          944.0,
+          1223.6,
+          984.0,
+          1289.0
+        ]
+      },
+      {
+        "code": "TELEPHONE",
+        "famille": "contact",
+        "score": 0.0658,
+        "boite": [
+          141.0,
+          1290.7,
+          205.0,
+          1347.3
+        ]
+      },
+      {
+        "code": "TELEPHONE",
+        "famille": "contact",
+        "score": 0.0658,
+        "boite": [
+          750.0,
+          1299.6,
+          808.0,
+          1345.6
+        ]
+      }
+    ]
+  },
+  "temps": {
+    "ocr_s": 2.179,
+    "detection_s": 1.512,
+    "rendu_s": 0.01,
+    "controle_s": 3.355,
+    "total_s": 7.056
+  },
+  "versions": {
+    "gliner": "gliner2_pii",
+    "seuil": 0.05,
+    "taxonomie": "1"
+  }
+}

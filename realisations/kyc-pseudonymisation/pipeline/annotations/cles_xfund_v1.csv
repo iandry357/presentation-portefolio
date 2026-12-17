@@ -1,0 +1,1666 @@
+﻿cle_normalisee;statut;code;occurrences_train;occurrences_val;exemple;propose_par
+nom;sensible;NOM;97;36;Nom;accord
+prenom;sensible;PRENOM;96;28;PRENOM :;accord
+adresse;sensible;ADRESSE;85;30;ADRESSE :;accord
+code postal;sensible;CODE_POSTAL;76;27;CODE POSTAL :;accord
+date de naissance;sensible;DATE_NAISSANCE;53;24;DATE DE NAISSANCE :;accord
+ville;sensible;VILLE;50;23;Ville :;accord
+telephone;sensible;TELEPHONE;53;16;Téléphone;accord
+sexe;neutre;;21;23;Sexe:;accord
+nationalite;neutre;;25;16;Nationalité:;accord
+date;neutre;;27;12;DATE :;revu
+signature;neutre;;32;6;SIGNATURE :;accord
+pays;neutre;;23;15;Pays :;accord
+courriel;sensible;EMAIL;29;9;COURRIEL :;accord
+province;neutre;;31;3;Province :;revu
+tel;sensible;TELEPHONE;24;10;Tél :;accord
+e-mail;sensible;EMAIL;20;8;E-mail :;accord
+email;sensible;EMAIL;15;12;Email :;accord
+enseignement de specialite a renseigner obligatoirement;non_sensible;;0;24;** Enseignement de spécialité à renseigner obligatoirement;llm
+lieu de naissance;sensible;LIEU_NAISSANCE;17;6;lieu de naissance;accord
+etat civil;neutre;;18;4;Etat civil *;llm
+diplome obtenu;non_sensible;;10;11;Diplôme obtenu;llm
+abonnement (veuillez s'il vous plait cocher la case correspondante);non_sensible;;20;0;Abonnement (veuillez s'il vous plaît cocher la case correspondante);llm
+fonction;neutre;;14;5;Fonction;accord
+a;neutre;;15;4;A;revu
+commune;sensible;VILLE;15;3;COMMUNE :;revu
+rue;sensible;ADRESSE;15;3;Rue :;revu
+fax;sensible;TELEPHONE;12;6;Fax :;accord
+les postes offerts aux capitales de quebec sont nombreux et tres varies. veuillez cocher toutes les categories qui vous plaisent (ces postes ne sont pas necessairement disponibles presentement);non_sensible;;17;0;Les postes offerts aux Capitales de Québec sont nombreux et très variés. Veuillez cocher toutes les catégories qui vous plaisent (ces postes ne sont pas nécessairement disponibles présentement);llm
+annee;non_sensible;;12;4;ANNÉE;llm
+motif du libre passage;non_sensible;;15;0;Motif du libre passage;llm
+pieces a fournir (lors du depot ou de l'envoi de votre dossier d'inscription au cnam en grand est);non_sensible;;15;0;PIÈCES A FOURNIR (lors du depôt ou de l'envoi de votre dossier d'inscription au Cnam en Grand Est);llm
+prenoms;sensible;PRENOM;11;3;Prénoms:;llm
+situation familiale;neutre;;11;3;Situation Familiale :;accord
+nom d'usage;sensible;NOM;10;3;Nom d'usage*;revu
+gardiennage;non_sensible;;13;0;Gardiennage;llm
+situations admissibles;non_sensible;;13;0;Situations admissibles;llm
+nom de famille;sensible;NOM;10;2;Nom de famille:;accord
+votre situation professionnelle;neutre;;12;0;Votre situation professionnelle;llm
+montant de l'inscription;non_sensible;;12;0;Montant de l'Inscription :;llm
+localite;sensible;VILLE;9;3;Localité :;revu
+nombre d'annees d'experiences professionnelles en journalisme;non_sensible;;12;0;Nombre d'années d'expériences professionnelles en Journalisme;llm
+diplome, certificat, brevet;non_sensible;;8;4;Diplôme, certificat, brevet;llm
+categorie c cocher les cases correspondantes aux documents que vous annexez a votre demande de designation;non_sensible;;0;12;Catégorie C : Cocher les cases correspondantes aux documents que vous annexez à votre demande de désignation:;llm
+nom, prenom;sensible;NOM;10;1;Nom, prénom :;accord
+nom de naissance;sensible;NOM;8;3;Nom de naissance;accord
+ne(e) le;sensible;DATE_NAISSANCE;10;1;Né(e) le;accord
+numero de telephone;sensible;TELEPHONE;5;6;Numéro de téléphone;accord
+no;sensible;ADRESSE;9;2;Nº :;revu
+incendie/secourisme/soft skills;non_sensible;;11;0;Incendie/Secourisme/Soft skills;llm
+les documents suivants doivent egalement etre joints (dans l'une des langues de travail du secretariat de l'unesco - anglais ou francais);non_sensible;;11;0;Les documents suivants doivent également être joints (dans l'une des langues de travail du Secrétariat de l'UNESCO - anglais ou français) :;llm
+designation;non_sensible;;11;0;DESIGNATION;llm
+prix chf;non_sensible;;11;0;PRIX CHF;llm
+plus haut niveau d'etudes complete ne cochez (√) qu'une seul case;neutre;;0;11;PLUS HAUT NIVEAU D'ÉTUDES COMPLÉTÉ NE COCHEZ (√) QU'UNE SEUL CASE;llm
+informations et conditions particulieres;non_sensible;;0;11;Informations et conditions particulières :;revu
+profession;neutre;;9;1;Profession :;accord
+le;neutre;;6;4;Le ...;revu
+cours choisi;non_sensible;;10;0;COURS CHOISI;llm
+communication;non_sensible;;10;0;Communication;llm
+centre de (1);non_sensible;;10;0;Centre de (1);llm
+etudiant.e.s en m1 ou m2;non_sensible;;0;10;Etudiant.e.s en M1 ou M2 :;llm
+adresse courriel;sensible;EMAIL;7;2;Adresse courriel :;accord
+cochez la case correspondant a votre statut;non_sensible;;9;0;Cochez la case correspondant à votre statut :;llm
+adresse electronique;sensible;EMAIL;9;0;Adresse électronique;accord
+langue maternelle;neutre;;5;4;Langue maternelle;llm
+mail;sensible;EMAIL;7;2;MAIL :;accord
+lieu;neutre;;9;0;Lieu;revu
+quel est le nom du departement duquel releve ce projet ?;non_sensible;;9;0;Quel est le nom du département duquel relève ce projet ?;llm
+description du programme;non_sensible;;9;0;Description du programme:;llm
+telephone portable;sensible;TELEPHONE;8;1;Téléphone Portable:;accord
+jour;neutre;;6;3;Jour;revu
+les documents de suivi post operatoire;non_sensible;;9;0;Les documents de suivi post opératoire :;llm
+prenom(s);sensible;PRENOM;6;3;Prénom(s);llm
+i - documents administratifs a fournir;non_sensible;;9;0;I - DOCUMENTS ADMINISTRATIFS A FOURNIR;llm
+civilite;neutre;;7;2;Civilité :;accord
+je (soussigne/e) demande mon inscription a un cas du mas en energie et developpement durable dans l'environnement bati (une inscription par cas);non_sensible;;9;0;Je (soussigné/e) demande mon inscription à un CAS du MAS en Energie et développement durable dans l'environnement bâti (une inscription par CAS):;llm
+date debut;neutre;;9;0;DATE DEBUT;revu
+duree - heure;non_sensible;;9;0;DUREE - HEURE;llm
+ects;non_sensible;;9;0;ECTS;llm
+etudiant.e.s en doctorat;non_sensible;;0;9;Etudiant.e.s en doctorat :;llm
+2. categorie d'organisation (marquer d'un x la categorie correspondant a votre organisation);non_sensible;;8;0;2. Catégorie d'organisation: (Marquer d'un X la catégorie correspondant à votre organisation);llm
+portable;sensible;TELEPHONE;4;4;Portable;accord
+je declare etre;non_sensible;;8;0;Je déclare être :;llm
+telephone fixe;sensible;TELEPHONE;7;1;Telephone:Fixe:;accord
+tef canada;non_sensible;;8;0;TEF Canada;llm
+telecopieur;sensible;TELEPHONE;7;1;Télécopieur;llm
+site internet;non_sensible;;6;2;Site Internet;llm
+reglements;non_sensible;;8;0;Règlements;llm
+conteste la contravention qui vient de m'etre adressee pour le motif suivant;non_sensible;;8;0;conteste la contravention qui vient de m'être adressée pour le motif suivant :;revu
+l'autorisation de sejour (veuillez joindre une copie de votre permis d'etrangers.);non_sensible;;8;0;L'autorisation de séjour (Veuillez joindre une copie de votre permis d'étrangers.);llm
+secondaire inferieur;non_sensible;;4;4;Secondaire inférieur;llm
+secondaire superieur;non_sensible;;4;4;Secondaire supérieur;llm
+categories;non_sensible;;8;0;Catégories;llm
+dans le cadre du dif, je souhaite suivre la formation suivante;non_sensible;;8;0;Dans le cadre du DIF, je souhaite suivre la formation suivante :;llm
+annexes;non_sensible;;8;0;Annexes:;llm
+etes-vous au benefice d'une rente ?;non_sensible;;8;0;Etes-vous au bénéfice d'une rente ?;llm
+de quel regime juridique beneficiez-vous ?;non_sensible;;8;0;De quel régime juridique bénéficiez-vous ?;llm
+periode de reference;neutre;;8;0;Période de référence;revu
+qualite de la personne a inscrire;non_sensible;;3;5;QUALITE DE LA PERSONNE A INSCRIRE :;llm
+ultramarin;non_sensible;;8;0;Ultramarin :;llm
+conditions donnant droit au service;non_sensible;;7;0;Conditions donnant droit au service :;llm
+fait a;neutre;;6;1;Fait à;revu
+e) autres connaissances linguistiques (indiquer le niveau debutant, intermediaire, avance, maitrise parfaite);non_sensible;;7;0;e) Autres connaissances linguistiques: (indiquer le niveau: débutant, intermédiaire, avancé, maîtrise parfaite);llm
+genre;neutre;;7;0;Genre :;llm
+motivation;non_sensible;;7;0;Motivation;llm
+categorie;non_sensible;;5;2;Catégorie :;llm
+lien de parente;neutre;;6;1;Lien de parenté :;llm
+situation professionnelle (si vous etes independant/e, veuillez joindre un extrait du registre du commerce de votre entreprise.);neutre;;7;0;Situation professionnelle * (Si vous êtes indépendant/e, veuillez joindre un extrait du Registre du commerce de votre entreprise.);llm
+1. la demande de modification vise;non_sensible;;7;0;1. La demande de modification vise :;llm
+abonnement;non_sensible;;7;0;Abonnement;llm
+horaires;non_sensible;;7;0;Horaires;llm
+nom et prenom;sensible;NOM;5;2;Nom et prénom :;accord
+veuillez cocher les facteurs de risque de maladie coronarienne du patient;non_sensible;;7;0;Veuillez cocher les facteurs de risque de maladie coronarienne du patient :;llm
+cp;sensible;CODE_POSTAL;3;4;CP :;revu
+transport;non_sensible;;7;0;TRANSPORT :;llm
+statut;non_sensible;;2;5;Statut;llm
+3. termes et conditions;non_sensible;;7;0;3. TERMES ET CONDITIONS;llm
+dossier a renvoyer a;sensible;ADRESSE;7;0;Dossier à renvoyer à :;llm
+quelle orientation souhaitez- vous ?;non_sensible;;7;0;Quelle orientation souhaitez- vous ?;llm
+alimentation;non_sensible;;7;0;Alimentation;llm
+veuillez nous preciser la raison de l'obtention de la rente al;non_sensible;;7;0;Veuillez nous préciser la raison de l'obtention de la rente Al :;llm
+mobilite;non_sensible;;7;0;Mobilité;llm
+par la poste;non_sensible;;7;0;Par la poste:;llm
+diplome le plus eleve;non_sensible;;1;6;DIPLÔME LE PLUS ÉLEVÉ :;llm
+2. situation familiale (ces renseignements facultatifs sont destines a l'entraide);neutre;;7;0;2. SITUATION FAMILIALE (Ces renseignements facultatifs sont destinés à l'Entraide);accord
+avant de remplir ce formulaire, lisez attentivement ce qui suit;non_sensible;;0;7;Avant de remplir ce formulaire, lisez attentivement ce qui suit :;llm
+restauration en fonctionnement;non_sensible;;0;7;Restauration en fonctionnement :;llm
+nom de l'etablissement scolaire frequente _;non_sensible;;6;0;NOM DE L'ÉTABLISSEMENT SCOLAIRE FRÉQUENTÉ :_;llm
+mois;non_sensible;;3;3;MOIS;llm
+veuillez remplir ce formulaire et l'envoyer par la poste avec le reste de votre dossier. le dossier doit inclure;non_sensible;;6;0;Veuillez remplir ce formulaire et l'envoyer par la poste avec le reste de votre dossier. Le dossier doit inclure :;llm
+situation de famille;neutre;;3;3;Situation de famille :;llm
+no de telephone;sensible;TELEPHONE;2;4;Nº de Téléphone :;accord
+comment connaissez-vous fact ?;non_sensible;;6;0;Comment connaissez-vous FACT ?;llm
+le demandeur;neutre;;6;0;Le demandeur :;revu
+pour les patients en prevention secondaire, veuillez indiquer le diagnostic cardiaque;neutre;;6;0;Pour les patients en prévention secondaire, Veuillez indiquer le diagnostic cardiaque:;revu
+adresse postale;sensible;ADRESSE;3;3;Adresse postale :;accord
+avez-vous deja eu un contrat a l'udem ?;non_sensible;;6;0;Avez-vous déjà eu un contrat à l'UdeM ?;llm
+langue(s) parlee(s);neutre;;6;0;Langue(s) parlée(s);llm
+cellulaire;sensible;TELEPHONE;6;0;Cellulaire;llm
+raison sociale;non_sensible;;3;3;Raison sociale.;llm
+cette personne;neutre;;6;0;Cette personne :;revu
+3 declaration;non_sensible;;6;0;3 DÉCLARATION;llm
+1. de quelle(s) facon(s) avez-vous ete informes qu'il etait temps d'inscrire votre enfant a une des ecoles de la cslf?;non_sensible;;0;6;1. De quelle(s) façon(s) avez-vous été informés qu'il était temps d'inscrire votre enfant à une des écoles de la CSLF?;llm
+lycee;non_sensible;;0;6;Lycée :;llm
+course title / titre du cours;non_sensible;;0;6;COURSE TITLE / TITRE DU COURS;llm
+avez-vous reussi ?;non_sensible;;0;6;Avez-vous réussi ?;llm
+si vous etes non-canadien, precisez votre statut actuel;neutre;;0;6;SI VOUS ÊTES NON-CANADIEN, PRÉCISEZ VOTRE STATUT ACTUEL;llm
+opposition pour les seuls organes suivants;non_sensible;;0;6;OPPOSITION pour les SEULS organes suivants :;llm
+no telephone;sensible;TELEPHONE;3;2;Nº TELEPHONE :;accord
+mode de paiement;non_sensible;;5;0;MODE DE PAIEMENT :;llm
+nom & prenom du responsable legal;sensible;NOM;5;0;NOM & PRÉNOM DU RESPONSABLE LÉGAL :;revu
+lieu et date;neutre;;5;0;Lieu et date :;revu
+adresses electroniques (veuillez indiquer deux adresses electroniques distinctes);sensible;EMAIL;5;0;Adresses électroniques (veuillez indiquer deux adresses électroniques distinctes):;llm
+tel. portable;sensible;TELEPHONE;4;1;Tél. portable;accord
+sollicite l'inscription a « l'annuaire operationnel » des personnes a contacter en cas de declenchement du plan communal de sauvegarde (pcs) en qualite de;neutre;;5;0;Sollicite l'inscription à « l'annuaire opérationnel » des personnes à contacter en cas de déclenchement du Plan Communal de Sauvegarde (PCS) en qualité de :;revu
+pays de la nationalite;neutre;;5;0;Pays de la nationalité **;accord
+vous etes;neutre;;5;0;Vous êtes :;llm
+nom de l'organisme;non_sensible;;3;2;Nom de l'organisme;llm
+formules;non_sensible;;5;0;FORMULES;llm
+6 mois;non_sensible;;5;0;6 Mois;llm
+4 mois;non_sensible;;5;0;4 Mois;llm
+gsm;sensible;TELEPHONE;2;3;GSM :;llm
+statut juridique de l'organisme promoteur;non_sensible;;5;0;STATUT JURIDIQUE DE L'ORGANISME PROMOTEUR;llm
+le participant recoit;non_sensible;;5;0;Le participant reçoit:;llm
+veuillez soumettre ce formulaire a;non_sensible;;5;0;Veuillez soumettre ce formulaire à :;llm
+exemple;non_sensible;;5;0;Exemple:;revu
+demande d'inscription;non_sensible;;5;0;Demande d'inscription;llm
+le dossier medical devra comprendre au minimum;non_sensible;;5;0;Le dossier médical devra comprendre au minimum :;llm
+niveau de langue;non_sensible;;5;0;NIVEAU DE LANGUE;llm
+tarifs;non_sensible;;5;0;Tarifs;llm
+parent a;neutre;;5;0;PARENT A;llm
+parent b;neutre;;5;0;PARENT B;llm
+adresse e-mail;sensible;EMAIL;2;3;Adresse e-mail;accord
+choix du motif (biffer mentions inutiles);non_sensible;;5;0;Choix du motif (biffer mentions inutiles) :;llm
+quelle est votre situation actuelle ? vous beneficiez de;non_sensible;;5;0;Quelle est votre situation actuelle ? Vous bénéficiez de :;llm
+permis de travail joindre une copie;non_sensible;;5;0;Permis de travail joindre une copie;llm
+identite du demandeur;neutre;;3;2;Identité du demandeur;llm
+nature du handicap (1);non_sensible;;5;0;Nature du handicap (1) :;llm
+niveau en yoga (cochez la case correspondant a votre niveau);non_sensible;;5;0;Niveau en Yoga (cochez la case correspondant à votre niveau) :;llm
+si vous ne pouvez pas utiliser les sel, veuillez remplir le present formulaire de maintien d'inscription et nous le faire parvenir, accompagne des pieces justificatives requises et de votre paiement, a l'adresse suivante;non_sensible;;0;5;Si vous ne pouvez pas utiliser les SEL, veuillez remplir le présent formulaire de maintien d'inscription et nous le faire parvenir, accompagné des pièces justificatives requises et de votre paiement, à l'adresse suivante :;llm
+attention je suis informe(e);non_sensible;;0;5;ATTENTION : Je suis informé(e) :;llm
+options et dispositifs particuliers;non_sensible;;0;5;Options et dispositifs particuliers;llm
+comment avez-vous connu cette formation ?;non_sensible;;0;5;Comment avez-vous connu cette formation ?;llm
+l'intermediaire financier (cochez ce qui convient);non_sensible;;0;5;L'INTERMÉDIAIRE FINANCIER (cochez ce qui convient) :;llm
+opposition pour les seuls tissus suivants;non_sensible;;0;5;OPPOSITION pour les SEULS tissus suivants :;llm
+adresse mail;sensible;EMAIL;2;2;ADRESSE MAIL :;accord
+le descriptif de ac ou se a ete remis a l'interesse;non_sensible;;4;0;Le descriptif de ac ou se a été remis à l'intéressé;llm
+prenom (s);sensible;PRENOM;3;1;Prénom (s) : .....;accord
+degre;non_sensible;;4;0;DEGRÉ:;llm
+dossier complet a renvoyer a;non_sensible;;4;0;Dossier complet à renvoyer à :;revu
+nom de famille (de naissance);sensible;NOM;2;2;Nom de famille (de naissance);accord
+annee d'obtention;non_sensible;;2;2;Année d'obtention :;llm
+etat-civil (ecrire une lettre par case en lettres capitales);neutre;;4;0;Etat-Civil (Écrire une lettre par case en lettres CAPITALES);llm
+le (date);neutre;;4;0;Le (date);revu
+maman;sensible;TELEPHONE;4;0;Maman :;revu
+titre du projet;non_sensible;;4;0;Titre du projet;llm
+tefaq;non_sensible;;4;0;TEFaQ;llm
+documents obligatoires;non_sensible;;4;0;DOCUMENTS OBLIGATOIRES;llm
+date de naissance (jj/mm/aaaa);sensible;DATE_NAISSANCE;4;0;Date de naissance (jj/mm/aaaa) *;accord
+niveau;non_sensible;;4;0;Niveau :;llm
+bte;non_sensible;;4;0;Bte :;llm
+adresse complete;sensible;ADRESSE;3;1;Adresse complète:;accord
+situation professionnelle actuelle;neutre;;4;0;Situation professionnelle actuelle :;llm
+avez-vous de l'experience dans le journalisme de recherche (d'investigation) ?;non_sensible;;4;0;Avez-vous de l'expérience dans le journalisme de recherche (d'investigation) ?*;llm
+delivre le;neutre;;3;1;délivré le :;revu
+date d'inscription;neutre;;4;0;Date d'inscription :;revu
+tel. prive;sensible;TELEPHONE;2;2;Tél. privé;accord
+criteres d'admission;non_sensible;;4;0;Critères d'admission:;llm
+horaire1;non_sensible;;4;0;Horaire1;llm
+3. je certifie que le candidat, s'il est admis, ne sera charge d'aucune autre fonction ou mission pendant la duree du cours et que, pour le cours par teleenseignement intitule «programmation et politiques financieres (te/ppf)», le participant sera autorise a s'y consacrer a mi-temps, sans etre decharge de ses fonctions actuelles et disposera de l'equipement (materiel et logiciels) indique ci-dessous;non_sensible;;4;0;3. Je certifie que le candidat, s'il est admis, ne sera chargé d'aucune autre fonction ou mission pendant la durée du cours et que, pour le cours par téléenseignement intitulé «Programmation et politiques financières (TE/PPF)», le participant sera autorisé à s'y consacrer à mi-temps, sans être déchargé de ses fonctions actuelles et disposera de l'équipement (matériel et logiciels) indiqué ci-dessous :;revu
+permis de travail;non_sensible;;3;1;PERMIS DE TRAVAIL;llm
+bureau;neutre;;1;3;Bureau;revu
+motif;non_sensible;;4;0;MOTIF :;llm
+au;neutre;;3;1;AU;revu
+repondant(e)(s);sensible;NOM;4;0;RÉPONDANT(E)(S) :;revu
+type d'adresse;neutre;;4;0;TYPE D'ADRESSE;llm
+adresse actuelle;sensible;ADRESSE;4;0;Adresse actuelle :;accord
+date et lieu de naissance;sensible;DATE_NAISSANCE;3;1;Date et lieu de naissance :;revu
+numero;sensible;NUM_PIECE_ID;1;3;Numero;revu
+2 - dimensions completes des pneumatiques (ex 195 / 65r 15 88 h);non_sensible;;4;0;2 - Dimensions complètes des pneumatiques (ex : 195 / 65R 15 88 H);llm
+adresse email;sensible;EMAIL;4;0;Adresse email :;accord
+du;neutre;;3;1;du :;revu
+nom de jeune fille;sensible;NOM;1;3;Nom de jeune fille;llm
+region et service souhaite;non_sensible;;4;0;Région et service souhaité :*;llm
+lieu et date de naissance;sensible;DATE_NAISSANCE;2;2;Lieu et date de naissance;revu
+pour l'habitant, proprietaire de son logement;non_sensible;;4;0;Pour l'habitant, propriétaire de son logement:;llm
+lesquelles ?;non_sensible;;4;0;Lesquelles ?;llm
+je suis informe(e);non_sensible;;4;0;Je suis informé(e) :;llm
+verifie;non_sensible;;4;0;VÉRIFIÉ;llm
+ville de naissance;sensible;LIEU_NAISSANCE;3;1;Ville de naissance :;revu
+situation matrimoniale;neutre;;4;0;Situation Matrimoniale :;llm
+si oui, laquelle;neutre;;4;0;Si oui, laquelle :;llm
+2. statut du candidat;non_sensible;;4;0;2. Statut du candidat;llm
+dans ce cas, veuillez declarer votre revenu et votre fortune dans le questionnaire de la page 2 et;non_sensible;;4;0;Dans ce cas, veuillez déclarer votre revenu et votre fortune dans le questionnaire de la page 2 et;llm
+27. comment avez-vous entendu parler de l'appel a solutions innovation et competences de i'pit?;non_sensible;;0;4;27. Comment avez-vous entendu parler de l'Appel à solutions : innovation et compétences de I'PIT?;llm
+choix de la periode;non_sensible;;0;4;Choix de la période :;llm
+important;non_sensible;;0;4;Important :;llm
+je souhaite recevoir des sms, notamment en cas de suspension des services de transport departementaux;non_sensible;;0;4;Je souhaite recevoir des SMS, notamment en cas de suspension des services de transport départementaux;llm
+effectif de l'etablissement;non_sensible;;0;4;Effectif de l'établissement :;llm
+3. section au cycle d'orientation;non_sensible;;0;4;3. Section au cycle d'orientation;llm
+par courrier postal;non_sensible;;0;4;Par courrier postal :;llm
+if non canadian your status is si vous n'etes pas canadien/ne votre statut est;neutre;;0;4;IF NON CANADIAN YOUR STATUS IS SI VOUS N'ÊTES PAS CANADIEN/NE VOTRE STATUT EST;llm
+highest level of education completed check one (√) only;non_sensible;;0;4;HIGHEST LEVEL OF EDUCATION COMPLETED CHECK ONE (√) ONLY;llm
+annee d'etude souhaitee;non_sensible;;0;4;Année d'étude souhaitée :;llm
+trimestre;non_sensible;;0;4;TRIMESTRE;llm
+personne a mobilite reduite;neutre;;3;0;Personne à Mobilité Réduite :;revu
+tel fixe;sensible;TELEPHONE;1;2;TÉL FIXE :;accord
+(residence);sensible;EMAIL;3;0;(résidence);llm
+site web;non_sensible;;1;2;SITE WEB :;llm
+envoyez le tout a;non_sensible;;3;0;Envoyez le tout à :;revu
+12. nationalite americaine;neutre;;3;0;12. Nationalité américaine;accord
+13. visa de resident permanent aux etats-unis oui;neutre;;3;0;13. Visa de résident permanent aux Etats-Unis Oui;llm
+17. en cas de candidature a un poste necessitant la conduite d'un vehicule du gouvernement des etats-;neutre;;3;0;17. En cas de candidature à un poste nécessitant la conduite d'un véhicule du gouvernement des États-;llm
+nom usuel;sensible;NOM;2;1;Nom usuel;llm
+prescription de pole emploi;non_sensible;;3;0;Prescription de Pôle emploi;llm
+choix de cours en art;non_sensible;;3;0;Choix de cours en art :;llm
+pour 4e et 5e secondaire, choix de la sequence mathematique;non_sensible;;3;0;Pour 4e et 5e secondaire, choix de la séquence mathématique :;llm
+pays de naissance;neutre;;2;1;Pays de naissance .;llm
+@;sensible;EMAIL;2;1;@;revu
+autorisez-vous le cned a communiquer vos coordonnees aux inscrits qui suivent la meme formation ?;non_sensible;;3;0;Autorisez-vous le CNED à communiquer vos coordonnées aux inscrits qui suivent la même formation ?;llm
+pays de residence;neutre;;3;0;Pays de résidence;llm
+semestre;non_sensible;;3;0;Semestre :;llm
+date de la session;neutre;;3;0;Date de la session;revu
+· (soit) j'ai ete inscrit(e) comme electeur (3);non_sensible;;3;0;· (soit) j'ai été inscrit(e) comme électeur (3) :;llm
+vous devez fournir les documents suivant;non_sensible;;3;0;Vous devez fournir les documents suivant :;llm
+nom du demandeur;sensible;NOM;2;1;Nom du demandeur:;llm
+montant;non_sensible;;3;0;Montant:;llm
+nom(s);sensible;NOM;1;2;Nom(s);llm
+cadre reserve a l'urssaf;non_sensible;;3;0;CADRE RÉSERVÉ À L'URSSAF;llm
+informations importantes concernant cette personne;neutre;;3;0;Informations importantes concernant cette personne;revu
+specialite;non_sensible;;2;1;Spécialité :;llm
+employeur;non_sensible;;2;1;Employeur;revu
+joindre a ce formulaire;non_sensible;;3;0;JOINDRE A CE FORMULAIRE :;llm
+etudes faites;non_sensible;;3;0;ETUDES FAITES :;llm
+votre nationalite;neutre;;3;0;Votre nationalité;accord
+situation du demandeur au regard de l'emploi;neutre;;3;0;Situation du demandeur au regard de l'emploi;llm
+attestation sur l'honneur a completer par le demandeur;non_sensible;;3;0;Attestation sur l'honneur à compléter par le demandeur;llm
+cout;non_sensible;;3;0;COÛT :;llm
+j'utiliserai la navette gratuite de;non_sensible;;3;0;J'utiliserai la navette gratuite de :;llm
+age;neutre;;3;0;Age;llm
+si applicable, titre de sejour;non_sensible;;2;1;SI APPLICABLE, TITRE DE SEJOUR;llm
+permis de conduire;non_sensible;;2;1;PERMIS DE CONDUIRE;llm
+vehicule personnel;non_sensible;;2;1;VEHICULE PERSONNEL;llm
+ou avez-vous entendu parler de la mdc ?;non_sensible;;3;0;OÙ AVEZ-VOUS ENTENDU PARLER DE LA MDC ?;llm
+etudes completees;non_sensible;;3;0;ÉTUDES COMPLÉTÉES;llm
+souhaitez-vous que votre jeune frequente l'ecole d'un autre quartier en 2019-2020? si oui. veuillez inscrire l'ecole ainsi que la raison de cette demande;non_sensible;;3;0;SOUHAITEZ-VOUS QUE VOTRE JEUNE FRÉQUENTE L'ÉCOLE D'UN AUTRE QUARTIER EN 2019-2020? SI OUI. VEUILLEZ INSCRIRE L'ÉCOLE AINSI QUE LA RAISON DE CETTE DEMANDE.;revu
+espace requis;non_sensible;;3;0;Espace requis:;llm
+syndicat;non_sensible;;3;0;SYNDICAT :;llm
+statut actuel;non_sensible;;3;0;STATUT ACTUEL :;llm
+quart;non_sensible;;3;0;QUART :;llm
+telephone cellulaire;sensible;TELEPHONE;1;2;TÉLÉPHONE CELLULAIRE;accord
+envoi(reserve a l'ecole);non_sensible;;3;0;ENVOI(Réservé à l'école);llm
+telephone residence;sensible;TELEPHONE;1;2;TÉLÉPHONE RESIDENCE;accord
+inscrire les chiffres 1 pour le 1er choix, 2 pour le 2e choix et 3 pour le 3e choix;non_sensible;;3;0;Inscrire les chiffres 1 pour le 1er choix, 2 pour le 2e choix et 3 pour le 3e choix :;llm
+periodes de frequentation actuelle;non_sensible;;3;0;PÉRIODES DE FRÉQUENTATION ACTUELLE;llm
+les personnes en sejour temporaire doivent respecter les conditions liees a leur statut d'immigration a defaut de quoi elles peuvent;non_sensible;;3;0;Les personnes en séjour temporaire doivent respecter les conditions liées à leur statut d'immigration à défaut de quoi elles peuvent :;llm
+veuillez completer les informations ci-dessous (en lettres capitales) et renvoyer ce formulaire signe;non_sensible;;3;0;Veuillez compléter les informations ci-dessous (en lettres capitales) et renvoyer ce formulaire signé :;llm
+choix du stage;non_sensible;;3;0;Choix du stage;llm
+nom de l'employeur;non_sensible;;3;0;Nom de l'employeur;revu
+rue et no;sensible;ADRESSE;3;0;Rue et nº :;accord
+i - demande relative au travail, a l'emploi et a l'orientation professionnelle;non_sensible;;3;0;I - Demande relative au travail, à l'emploi et à l'orientation professionnelle;llm
+□orientation / reclassement;non_sensible;;3;0;□Orientation / Reclassement :;llm
+cochez la case corresponante;non_sensible;;3;0;COCHEZ LA CASE CORRESPONANTE :;llm
+no et rue;sensible;ADRESSE;3;0;Nº et Rue :;accord
+coordonnees;neutre;;3;0;Coordonnées;llm
+gaz a effet de serre;non_sensible;;3;0;Gaz à effet de serre;llm
+lieux d'accueil;non_sensible;;3;0;Lieux d'accueil;llm
+adresse du siege social;non_sensible;;3;0;Adresse du siège social:;revu
+customer who selected yes;non_sensible;;3;0;Customer who selected YES:;llm
+mobil homme nbre;non_sensible;;3;0;Mobil homme Nbre :;llm
+objet;non_sensible;;1;2;Objet :;llm
+tel. prof;sensible;TELEPHONE;2;1;Tél. prof .:;accord
+pour l'habitant, locataire de son logement;non_sensible;;3;0;Pour l'habitant, locataire de son logement:;llm
+etes-vous au benefice de prestations complementaires ?;non_sensible;;3;0;Etes-vous au bénéfice de prestations complémentaires ?;llm
+merci d'indiquer si oui ou non vous etes au benefice de prestations complementaires telles que;non_sensible;;3;0;Merci d'indiquer si oui ou non vous êtes au bénéfice de prestations complémentaires telles que :;llm
+pour souscrire;non_sensible;;3;0;Pour souscrire :;llm
+prenoms (dans l'ordre de l'etat civil);sensible;PRENOM;1;2;Prénoms (dans l'ordre de l'état civil);llm
+titre;non_sensible;;2;1;Titre;llm
+□ pour les auditeur rice's de nationalite etrangere, une piece attestant de la situation reguliere;non_sensible;;3;0;□ Pour les auditeur rice's de nationalité étrangère, une pièce attestant de la situation régulière :;revu
+numero de securite sociale;sensible;NIR;1;2;numéro de sécurité sociale :;accord
+nom de l'etablissement;non_sensible;;2;1;Nom de l'établissement;llm
+qualite;non_sensible;;1;2;Qualité :;llm
+nationalite francaise;neutre;;3;0;Nationalité Française :;accord
+avez-vous deja fait une demande en 2019 pour devenir correcteur d'un examen de module cpa?;non_sensible;;3;0;Avez-vous déjà fait une demande en 2019 pour devenir correcteur d'un examen de module CPA?;llm
+choix du programme;non_sensible;;0;3;Choix du programme :;llm
+document obtenu pour verifier la date de naissance;non_sensible;;0;3;Document obtenu pour vérifier la date de naissance :;revu
+document obtenu pour verifier le statut de l'eleve;non_sensible;;0;3;Document obtenu pour vérifier le statut de l'élève :;llm
+· prenom;sensible;PRENOM;0;3;· PRÉNOM;accord
+college;non_sensible;;0;3;Collège;llm
+transport 2020-2021;non_sensible;;0;3;TRANSPORT 2020-2021;llm
+pieces a fournir;non_sensible;;0;3;Pièces à fournir:;llm
+3 justificatifs a fournir;non_sensible;;0;3;3 Justificatifs à fournir * :;llm
+boite;non_sensible;;0;3;Boîte :;llm
+le present formulaire de candidature sera obligatoirement accompagne des documents suivants;non_sensible;;0;3;Le présent formulaire de candidature sera obligatoirement accompagné des documents suivants :;llm
+informations scoutes;non_sensible;;0;3;INFORMATIONS SCOUTES;llm
+1/ je complete les informations suivantes;non_sensible;;0;3;1/ JE COMPLETE LES INFORMATIONS SUIVANTES;llm
+3/ je souhaite que ma confirmation d'inscription me soit envoyee;non_sensible;;0;3;3/ JE SOUHAITE QUE MA CONFIRMATION D'INSCRIPTION ME SOIT ENVOYEE;llm
+courrier;sensible;EMAIL;2;0;Courrier;llm
+demande de derogation;non_sensible;;2;0;Demande de dérogation :;llm
+personne a faibles ressources;non_sensible;;2;0;Personne à faibles ressources :;llm
+1ere echeance;non_sensible;;2;0;1ère échéance :;llm
+nom de l'eleve;sensible;NOM;2;0;NOM DE L'ÉLÈVE :;llm
+tel. mobile eleve;sensible;TELEPHONE;2;0;TÉL. MOBILE ÉLÈVE :;accord
+classe;non_sensible;;1;1;CLASSE :;llm
+nom / prenom;sensible;NOM;2;0;NOM / PRÉNOM :;revu
+discipline;non_sensible;;2;0;DISCIPLINE :;llm
+cell;sensible;TELEPHONE;2;0;cell.:;llm
+second prenom;sensible;PRENOM;1;1;Second prénom;accord
+14a. no de securite sociale americaine (citoyens americains/residents permanents aux etats-unis);sensible;NIR;2;0;14a. Nº de sécurité sociale américaine (citoyens américains/résidents permanents aux États-Unis);revu
+15. avez-vous legalement le droit de travailler dans ce pays?;non_sensible;;2;0;15. Avez-vous légalement le droit de travailler dans ce pays?;llm
+16. en cas de recrutement, aurez-vous besoin d'amenagements pour accomplir toutes les taches et;non_sensible;;2;0;16. En cas de recrutement, aurez-vous besoin d'aménagements pour accomplir toutes les tâches et;llm
+dans l'affirmative, indiquez la categorie du permis de conduire dans l'affirmative, conduite sans incident au cours des trois dernieres annees ?;non_sensible;;2;0;Dans l'affirmative, indiquez la catégorie du permis de conduire Dans l'affirmative, conduite sans incident au cours des trois dernières années ?;llm
+souhait d'experimenter le compte financier unique au titre des exercices;non_sensible;;2;0;* Souhait d'expérimenter le compte financier unique au titre des exercices :;llm
+dematerialisation des documents budgetaires;non_sensible;;2;0;* Dématérialisation des documents budgétaires :;llm
+cette formation fait-elle suite a l'obtention partielle de la certification visee lors d'une procedure de validation des acquis de l'experience ?;non_sensible;;2;0;Cette formation fait-elle suite à l'obtention partielle de la certification visée lors d'une procédure de Validation des Acquis de l'Expérience ?;llm
+· en entreprise;non_sensible;;2;0;· en entreprise;llm
+· a l'etranger;non_sensible;;2;0;· à l'étranger;llm
+il s'agit d'une formation ouverte a distance;non_sensible;;2;0;Il s'agit d'une formation ouverte à distance;llm
+jr fu in cri;non_sensible;;2;0;JR fu in cri;llm
+validation par pole emploi;non_sensible;;2;0;Validation par Pôle emploi;revu
+telephone (jour);sensible;TELEPHONE;2;0;Téléphone : (jour);accord
+deuxieme prenom;sensible;PRENOM;2;0;Deuxième prénom:;accord
+b) adresse professionnelle et coordonnees detaillees (rue, numero, ville, pays, code postal);sensible;ADRESSE;2;0;b) Adresse professionnelle et coordonnées détaillées: (rue, numéro, ville, pays, code postal);revu
+date et lieu de naissance (jj/mm/aaaa);sensible;DATE_NAISSANCE;2;0;Date et lieu de naissance:(jj/mm/aaaa);revu
+d) langue(s) de travail;non_sensible;;2;0;d) Langue(s) de travail:;llm
+nom du candidat;sensible;NOM;2;0;NOM DU CANDIDAT :;llm
+tel. (res.);sensible;TELEPHONE;2;0;Tel. (res.) :;accord
+tel. (trav.);sensible;TELEPHONE;2;0;Tél. (trav.) :;accord
+est-ce que le candidat a deja suivi le parcours d'anglais enrichi au secondaire;non_sensible;;2;0;Est-ce que le candidat a déjà suivi le parcours d'anglais enrichi au secondaire :;llm
+tel. (cell.);sensible;TELEPHONE;2;0;Tél. (cell.) :;accord
+departement de naissance;sensible;LIEU_NAISSANCE;2;0;Département de naissance;llm
+tel. fixe;sensible;TELEPHONE;2;0;Tél. fixe;accord
+autre tel;sensible;TELEPHONE;2;0;Autre tél.;accord
+si vous avez deja ete inscrit au cned, indiquez votre dernier indicatif;non_sensible;;2;0;Si vous avez déjà été inscrit au CNED, indiquez votre dernier indicatif;llm
+je soussigne(e) nom;sensible;NOM;1;1;Je soussigné(e) : NOM :;llm
+membre d'uni3;non_sensible;;2;0;Membre d'Uni3 :;llm
+specialite de la formation;non_sensible;;1;1;Spécialité de la formation :;llm
+institut de formation;non_sensible;;1;1;Institut de formation :;llm
+poste a pourvoir;non_sensible;;1;1;Poste à pourvoir :;llm
+diplome obtenu (licence / master / ingenieur d'etat / doctorat);non_sensible;;1;1;Diplôme obtenu (Licence / Master / Ingénieur d'Etat / Doctorat):;llm
+adresse de correspondance (valable pour l'envoi de la convocation);sensible;ADRESSE;1;1;Adresse de correspondance (valable pour l'envoi de la convocation) :;accord
+c.n.i;sensible;NUM_PIECE_ID;1;1;C.N.I :;llm
+demande de duplicata d'attestation(10 euros);non_sensible;;2;0;Demande de duplicata d'attestation(10 euros);llm
+signature (obligatoire);neutre;;2;0;Signature (obligatoire);revu
+activite en quartiers prioritaires de la politique de la ville;non_sensible;;2;0;Activité en quartiers prioritaires de la politique de la ville;revu
+mon etat civil;neutre;;2;0;MON ÉTAT CIVIL;llm
+logement;non_sensible;;2;0;Logement;llm
+colocation;non_sensible;;2;0;Colocation;llm
+code postal ville;sensible;CODE_POSTAL;2;0;Code Postal Ville;revu
+lieu, date;neutre;;2;0;Lieu, Date;revu
+telephones;sensible;TELEPHONE;2;0;Téléphones :;llm
+adresse permanente;sensible;ADRESSE;2;0;Adresse permanente :;accord
+le(date);neutre;;2;0;Le(date);revu
+epouse;sensible;NOM;2;0;Epouse;revu
+le,;neutre;;2;0;le,;revu
+rue / no;sensible;ADRESSE;2;0;Rue / No. *;accord
+lieu / pays;neutre;;2;0;Lieu / Pays *;revu
+telephone prive;sensible;TELEPHONE;1;1;Téléphone privé *;accord
+le revenu mensuel de votre menage est-il superieur a 3 loyers mensuels bruts?;non_sensible;;2;0;Le revenu mensuel de votre ménage est-il supérieur à 3 loyers mensuels bruts? *;llm
+municipalite;neutre;;2;0;Municipalité;llm
+nom de l'entreprise;non_sensible;;2;0;NOM DE L'ENTREPRISE;llm
+lieux de formation;non_sensible;;2;0;Lieux de formation;llm
+nationalite(s) et/ou residence(s) permanente(s);neutre;;2;0;Nationalité(s) et/ou résidence(s) permanente(s);llm
+en euros;non_sensible;;2;0;En euros :;llm
+duree en minutes;non_sensible;;2;0;Durée en minutes :;llm
+signature du demandeur;neutre;;2;0;Signature du demandeur :;accord
+nombre d'emplois (y compris le demandeur);non_sensible;;2;0;Nombre d'emplois (y compris le demandeur) :;llm
+nom et prenoms;sensible;NOM;2;0;Nom et Prénoms;llm
+telephone (avec l'indicatif);sensible;TELEPHONE;2;0;Téléphone (avec l'indicatif);accord
+profession/ titre;neutre;;2;0;Profession/ Titre;accord
+ville de residence;sensible;VILLE;2;0;Ville de Résidence;accord
+veuillez envoyer votre candidature dument remplie a;sensible;EMAIL;2;0;Veuillez envoyer votre candidature dûment remplie à :;llm
+prenom du pere;sensible;PRENOM;2;0;Prénom du père :;accord
+e-mail prive;sensible;EMAIL;2;0;E-mail privé;accord
+tel. professionnel;sensible;TELEPHONE;2;0;Tél. professionnel;accord
+nom - prenom;sensible;NOM;2;0;Nom - Prénom :;revu
+taux d'activite;non_sensible;;2;0;Taux d'activité;llm
+date d'entree souhaitee;neutre;;2;0;Date d'entrée souhaitée :;revu
+titre (m./mme);neutre;;2;0;Titre (M./Mme) :;llm
+nom de l'organisation;non_sensible;;2;0;Nom de l'organisation :;llm
+titre de la these;non_sensible;;1;1;Titre de la thèse :;llm
+date et signature;neutre;;2;0;Date et signature;revu
+[adresse];sensible;ADRESSE;2;0;[adresse];llm
+donnees personnelles;sensible;NOM;2;0;DONNEES PERSONNELLES :;llm
+le present formulaire doit etre complete obligatoirement de facon dactylographiee avec les pieces suivantes;non_sensible;;2;0;Le présent formulaire doit être complété obligatoirement de façon dactylographiée avec les pièces suivantes :;llm
+la demande est a transmettre au centre des examens des permis de conduire de saint priest par l'un des moyens suivants;non_sensible;;2;0;La demande est à transmettre au centre des examens des permis de conduire de Saint Priest par l'un des moyens suivants :;llm
+telephone (obligatoire);sensible;TELEPHONE;1;1;Téléphone (obligatoire) :;accord
+nom du donateur;sensible;NOM;2;0;Nom du donateur;revu
+matricule d'etudiant;neutre;;2;0;Matricule d'étudiant;llm
+courriel institutionnel udem;sensible;EMAIL;2;0;Courriel institutionnel UdeM;accord
+programme d'etudes;non_sensible;;2;0;Programme d'études;llm
+numero de l'offre;non_sensible;;2;0;Numéro de l'offre;llm
+sigle du cours;non_sensible;;2;0;Sigle du cours;llm
+nom du responsable ou nom de l'enseignant (e);sensible;NOM;2;0;Nom du responsable ou nom de l'enseignant (e);revu
+ou?;neutre;;2;0;OÙ?;revu
+payement par;non_sensible;;2;0;Payement par :;llm
+nombre d'enfants;neutre;;2;0;Nombre d'enfants :;llm
+cycle;non_sensible;;1;1;Cycle;llm
+no national;sensible;NIR;1;1;Nº NATIONAL;revu
+domicile;sensible;ADRESSE;2;0;DOMICILE:;accord
+no tel fixe;sensible;TELEPHONE;1;1;Nº TEL FIXE;accord
+votre projet est-il presente par une seule structure ou par un consortium ?;non_sensible;;2;0;Votre projet est-il présenté par une seule structure ou par un consortium ?;llm
+forme juridique;non_sensible;;2;0;Forme juridique :;llm
+prenom et nom du representant legal;sensible;NOM;2;0;Prénom et nom du représentant légal :;revu
+lien avec l'enfant;neutre;;2;0;Lien avec l'enfant :;llm
+paiement;non_sensible;;2;0;Paiement;llm
+no de fiche;neutre;;2;0;No de fiche :;llm
+prenom de l'eleve;sensible;PRENOM;2;0;PRÉNOM DE L'ÉLÈVE;accord
+autres prenoms;sensible;PRENOM;2;0;AUTRES PRÉNOMS;llm
+code permanent;neutre;;2;0;Code permanent :;llm
+j'accepte de recevoir, aux coordonnees mentionnees dans le formulaire, les courriels faisant la promotion et la vente d'articles ou d'evenements organises par l'ecole de mon enfant;non_sensible;;2;0;J'accepte de recevoir, aux coordonnées mentionnées dans le formulaire, les courriels faisant la promotion et la vente d'articles ou d'événements organisés par l'école de mon enfant.;llm
+autorisation photos;non_sensible;;2;0;AUTORISATION PHOTOS;llm
+secondaire j'autorise mon enfant a circuler a l'exterieur des limites de l'ecole pour des activites educatives et recreatives, lorsque cela s'inscrit dans l'horaire regulier ou dans les programmes particuliers de l'ecole. pour toutes autres sorties, une demande d'autorisation vous sera acheminee afin d'obtenir votre consentement;non_sensible;;2;0;Secondaire : J'autorise mon enfant à circuler à l'extérieur des limites de l'école pour des activités éducatives et récréatives, lorsque cela s'inscrit dans l'horaire régulier ou dans les programmes particuliers de l'école. Pour toutes autres sorties, une demande d'autorisation vous sera acheminée afin d'obtenir votre consentement.;llm
+carrosserie;non_sensible;;2;0;Carrosserie:;llm
+table tournante;non_sensible;;2;0;Table tournante:;llm
+est-ce que votre installation requiert une prise electrique ?;non_sensible;;2;0;Est-ce que votre installation requiert une prise électrique ?;llm
+interieur;non_sensible;;2;0;Intérieur:;llm
+ce vehicule sera-t-il presente pour la premiere fois au salon auto sport?;non_sensible;;2;0;Ce véhicule sera-t-il présenté pour la PREMIÈRE FOIS au Salon Auto Sport?;llm
+avez vous particite ou participerez-vous a des expositions locales durant l'annee?;non_sensible;;2;0;Avez vous particite ou participerez-vous a des expositions locales durant l'année?;llm
+est-ce que votre vehicule fait partie d'un kiosque commercial ou d'un club?;non_sensible;;2;0;Est-ce que votre véhicule fait partie d'un kiosque commercial ou d'un club?;llm
+recu d'impot au montant de;non_sensible;;2;0;Reçu d'impôt au montant de :;llm
+entreprise;non_sensible;;2;0;Entreprise;llm
+vous pouvez soit;non_sensible;;2;0;Vous pouvez soit :;llm
+ecole;non_sensible;;1;1;ÉCOLE;llm
+genre rue/rang/route;sensible;ADRESSE;2;0;GENRE RUE/RANG/ROUTE;revu
+pays de citoyennete;neutre;;1;1;Pays de citoyenneté;llm
+raison sociale ou denomination;non_sensible;;2;0;Raison sociale ou denomination;llm
+type d'enseignement;non_sensible;;2;0;Type d'enseignement :;llm
+mr/mme;sensible;NOM;2;0;Mr/Mme;revu
+departement;non_sensible;;2;0;Département :;llm
+adresse privee et telephone;sensible;ADRESSE;2;0;Adresse privée et téléphone :;revu
+vous pouvez egalement nous joindre aux numeros de telephone suivants;sensible;TELEPHONE;2;0;Vous pouvez également nous joindre aux numéros de téléphone suivants :;accord
+h - demande d'allocation aux adultes handicapes et de complement de ressources;non_sensible;;2;0;H - Demande d'Allocation aux Adultes Handicapés et de complément de ressources;llm
+rue, no;sensible;ADRESSE;2;0;Rue, nº:;accord
+mobile;sensible;TELEPHONE;2;0;Mobile:;accord
+telephone 06/ 201 91/ 21/ 41 qualite;non_sensible;;2;0;TELEPHONE : 06/ 201 91/ 21/ 41 QUALITÉ : .;revu
+il s'agit de;non_sensible;;2;0;Il s'agit de :;llm
+no avs;sensible;NIR;1;1;Nº AVS;revu
+engagement souhaite;non_sensible;;2;0;Engagement souhaité :*;llm
+occupation actuelle;neutre;;2;0;Occupation actuelle :;llm
+garcon(s) => age;non_sensible;;2;0;garçon(s) => Age : .;llm
+fille(s) => age;non_sensible;;2;0;fille(s) => Age : ... .;llm
+date du mariage et contrat ou;neutre;;2;0;Date du mariage et contrat OU;revu
+ind. reg. & no de tel;sensible;TELEPHONE;2;0;IND. RÉG. & Nº DE TÉL.;accord
+je desire offrir mes services a titre de;neutre;;2;0;Je désire offrir mes services à titre de;llm
+je desire offrir mes services de facon;neutre;;2;0;Je désire offrir mes services de façon;llm
+je desire offrir une disponibilite a;neutre;;2;0;Je désire offrir une disponibilité à;llm
+avis du directeur de these;non_sensible;;2;0;Avis du directeur de thèse;llm
+annee supplementaire,;non_sensible;;2;0;Année supplémentaire,;llm
+derogation,;non_sensible;;2;0;Dérogation,;llm
+fait a paris, le;neutre;;2;0;Fait à Paris, le;revu
+etablissement;non_sensible;;2;0;Établissement :;llm
+paris, le;neutre;;2;0;Paris, le;revu
+adresse physique;sensible;ADRESSE;2;0;Adresse physique;accord
+etat;neutre;;2;0;État;llm
+activite;non_sensible;;1;1;Activité ...;llm
+ce formulaire est a retourner complete avec les annexes a;non_sensible;;2;0;Ce formulaire est à retourner complété avec les annexes à:;llm
+pieces justificatives;non_sensible;;2;0;PIECES JUSTIFICATIVES :;llm
+souhaitez-vous recevoir le reglement proxitan en braille;non_sensible;;2;0;Souhaitez-vous recevoir le règlement Proxitan en braille :;llm
+peut voyager sur les lignes de tramway et busway (1);non_sensible;;2;0;Peut voyager sur les lignes de Tramway et Busway (1) :;llm
+peut voyager sur les lignes de bus a plancher bas (1);non_sensible;;2;0;Peut voyager sur les lignes de bus à plancher bas (1) :;llm
+nom de famille (de naissance) (suivi, s'il y a lieu du nom d'usage);sensible;NOM;2;0;Nom de famille (de naissance) (suivi, s'il y a lieu du nom d'usage);accord
+no voie, rue, boulevard;sensible;ADRESSE;2;0;Nº Voie, rue, boulevard;accord
+commune/ville;sensible;VILLE;2;0;Commune/Ville;accord
+□ un justificatif de votre statut;non_sensible;;2;0;□ Un justificatif de votre statut :;llm
+etes-vous en situation de handicap ?;neutre;;2;0;Etes-vous en situation de handicap ?;llm
+utiliserez-vous le train ?;non_sensible;;2;0;Utiliserez-vous le train ?;llm
+utiliserez-vous le car ?;non_sensible;;2;0;Utiliserez-vous le car ?;llm
+votre enfant a-t'il deja une carte de transport oura !;non_sensible;;2;0;VOTRE ENFANT A-T'IL DÉJÀ UNE CARTE DE TRANSPORT OùRA !;llm
+(lieu et date d'emission);neutre;;2;0;(Lieu et date d'émission);revu
+a - etat-civil;neutre;;2;0;A - ETAT-CIVIL;llm
+numero de registre national;sensible;NIR;1;1;Numéro de Registre national :;revu
+no tva;non_sensible;;1;1;Nº TVA;llm
+automne decembre 2020;non_sensible;;2;0;Automne Décembre 2020;llm
+ete septembre 2020;non_sensible;;2;0;Été Septembre 2020;llm
+nom et prenom du participant;sensible;NOM;0;2;Nom et Prénom du participant;accord
+adresse/no;sensible;ADRESSE;0;2;Adresse/No;accord
+date de naissance (a/m/j);sensible;DATE_NAISSANCE;0;2;Date de naissance (A/M/J);accord
+courriel parent payeur ou participant (18 ans et +);sensible;EMAIL;0;2;Courriel parent payeur ou participant (18 ans et +);accord
+nom et prenom du parent payeur;sensible;NOM;0;2;Nom et prénom du parent payeur;accord
+no assurance sociale du parent payeur;sensible;NIR;0;2;No assurance sociale du parent payeur;llm
+numero d'assurance-maladie;sensible;NIR;0;2;Numéro d'assurance-maladie;llm
+telephone urgence (precisez);sensible;TELEPHONE;0;2;Téléphone urgence (précisez);accord
+boursier de la communaute francaise;non_sensible;;0;2;BOURSIER DE LA COMMUNAUTE FRANCAISE :;llm
+faut-il marquer votre linge;non_sensible;;0;2;Faut-il marquer votre linge :;llm
+desirez-vous le telephone;non_sensible;;0;2;Désirez-vous le téléphone :;revu
+prestation complementaire;non_sensible;;0;2;Prestation complémentaire :;llm
+allocation pour impotent;non_sensible;;0;2;Allocation pour impotent :;llm
+ville et code postal;sensible;CODE_POSTAL;0;2;Ville et code postal;revu
+le formulaire suivant est a remplir et a retourner avec demande d'accuse de reception a l'ove par voie electronique a;non_sensible;;0;2;Le formulaire suivant est à remplir et à retourner avec demande d'accusé de réception à l'OVE par voie électronique* à :;llm
+dossier d'immunisation recu;non_sensible;;0;2;Dossier d'immunisation reçu :;llm
+demande referee a un comite d'admission;non_sensible;;0;2;Demande référée à un comité d'admission :;llm
+numero publie;non_sensible;;0;2;Numéro publié :;llm
+motif de l'entree;non_sensible;;0;2;Motif de l'entrée :;revu
+fixe;sensible;TELEPHONE;0;2;Fixe :;llm
+agissant en qualite de;neutre;;0;2;Agissant en qualité de :;llm
+· nom;sensible;PRENOM;0;2;· NOM;llm
+· adresse;sensible;ADRESSE;0;2;· ADRESSE;accord
+· tel;sensible;TELEPHONE;0;2;· Tél.;accord
+adresse mail pour vous permettre de consulter votre dossier en ligne;sensible;EMAIL;0;2;Adresse mail pour vous permettre de consulter votre dossier en ligne:;accord
+carte pastel pour l'acces aux reseaux;non_sensible;;0;2;Carte Pastel pour l'accès aux réseaux :;llm
+port;non_sensible;;0;2;. Port;llm
+portable';sensible;TELEPHONE;0;2;Portable' :;llm
+participant;neutre;;0;2;Participant;llm
+service;non_sensible;;0;2;Service :;llm
+la formation est-elle prise en charge par l'entreprise ?;non_sensible;;0;2;La formation est-elle prise en charge par l'entreprise ?;llm
+responsable de formation;neutre;;0;2;Responsable de formation :;llm
+couverts;non_sensible;;0;2;Couverts;llm
+npa/localite;sensible;CODE_POSTAL;0;2;NPA/localité :;revu
+dans quelle dechetterie souhaitez-vous recuperer votre carte;non_sensible;;0;2;Dans quelle déchetterie souhaitez-vous récupérer votre carte :;llm
+telephone mobile;sensible;TELEPHONE;0;2;Téléphone mobile :;accord
+adresse (ligne 1);sensible;ADRESSE;0;2;Adresse (Ligne 1) :;accord
+province/etat;neutre;;0;2;Province/État :;llm
+sex sexe;neutre;;0;2;SEX SEXE;accord
+course number;non_sensible;;0;2;Course Number;llm
+option souhaitee;non_sensible;;0;2;Option souhaitée :;llm
+que dois-je faire avec ce formulaire ?;non_sensible;;0;2;Que dois-je faire avec ce formulaire ?;revu
+les tests de selection auront lieu entre debut fevrier et le 22 avril 2020. y-a-t-il des dates au cours de cette periode pendant lesquelles vous;non_sensible;;0;2;Les tests de sélection auront lieu entre début février et le 22 avril 2020. Y-a-t-il des dates au cours de cette période pendant lesquelles vous;llm
+absence;non_sensible;;0;2;Absence;llm
+decision du maitre de classe;non_sensible;;0;2;Décision du maître de classe;llm
+lieu de naissance ville;sensible;LIEU_NAISSANCE;0;2;Lieu de naissance : ville;revu
+numero d'allocataire ou numero de dossier;neutre;;0;2;Numéro d'allocataire ou numéro de dossier :;llm
+adresse mel;sensible;EMAIL;0;2;Adresse mél :;revu
+courriel du promoteur;sensible;EMAIL;0;2;Courriel du promoteur :;accord
+nom de son laboratoire ou service;non_sensible;;0;2;Nom de son laboratoire ou service :;llm
+votre enfant beneficiera;non_sensible;;0;2;Votre enfant bénéficiera :;llm
+langue de correspondance;neutre;;0;2;LANGUE DE CORRESPONDANCE;llm
+en quelle langue aimeriez-vous faire vos etudes?;neutre;;0;2;EN QUELLE LANGUE AIMERIEZ-VOUS FAIRE VOS ÉTUDES?;llm
+classification;non_sensible;;0;2;CLASSIFICATION;llm
+conditions d'inscription;non_sensible;;0;2;CONDITIONS D'INSCRIPTION;llm
+centres d'interet;non_sensible;;0;2;CENTRES D'INTÉRÊT;llm
+telephone au travail;sensible;TELEPHONE;0;2;Téléphone au travail :;accord
+telephone a la residence;sensible;TELEPHONE;0;2;Téléphone à la résidence :;accord
+dossier complet;non_sensible;;0;2;Dossier complet :;llm
+demande d'admission acceptee;non_sensible;;0;2;Demande d'admission acceptée :;llm
+opposition pour tous les organes;non_sensible;;0;2;OPPOSITION pour TOUS LES ORGANES :;llm
+opposition pour tous les tissus;non_sensible;;0;2;OPPOSITION pour TOUS LES TISSUS :;llm
+opposition pour la recherche scientifique (attention different du don du corps a la science);non_sensible;;0;2;OPPOSITION pour la recherche scientifique (attention : différent du don du corps à la science);llm
+opposition pour autopsie medicale (pour rechercher la cause du deces) exceptees les autopsies judiciaires auxquelles nul ne peut se soustraire;non_sensible;;0;2;OPPOSITION pour autopsie médicale (pour rechercher la cause du décès) exceptées les autopsies judiciaires auxquelles nul ne peut se soustraire;llm
+adresse postale |;sensible;ADRESSE;1;0;Adresse postale |;accord
+pays ou etat/region ou departement/commune ou ville;sensible;VILLE;1;0;Pays ou État/Region ou département/Commune ou ville;revu
+telephone(s) |;sensible;TELEPHONE;1;0;Téléphone(s) |;llm
+courrier electronique (de l'institution);non_sensible;;1;0;Courrier électronique (de l'institution);revu
+site/internet/page institutionnelle;non_sensible;;1;0;Site/Internet/page institutionnelle;llm
+responsabilite ou fonction;neutre;;1;0;Responsabilité ou fonction;accord
+informations personnelles;neutre;;1;0;Informations personnelles :;llm
+finalisation de l'inscription au service de transport a la demande porte-a-porte;non_sensible;;1;0;Finalisation de l'inscription au service de transport à la demande porte-à-porte :;llm
+identifiant creancier sepa;sensible;IBAN;1;0;IDENTIFIANT CREANCIER SEPA;llm
+nom et prenom du debiteur;sensible;NOM;1;0;Nom et prénom du débiteur : .;accord
+nom et prenom de l'etudiant;sensible;NOM;1;0;Nom et prénom de l'étudiant :;accord
+carte no;neutre;;1;0;CARTE Nº;revu
+no de circuit;neutre;;1;0;Nº DE CIRCUIT :;revu
+adresse du domicile (no et rue);sensible;ADRESSE;1;0;ADRESSE DU DOMICILE (Nº ET RUE) :;accord
+tel mobile;sensible;TELEPHONE;1;0;TÉL MOBILE :;accord
+our;non_sensible;;1;0;OUR;revu
+endroit de travail;non_sensible;;1;0;ENDROIT DE TRAVAIL :;llm
+adresse electronique (bureau);sensible;EMAIL;1;0;ADRESSE ÉLECTRONIQUE : (bureau);accord
+telephone (bureau);sensible;TELEPHONE;1;0;TÉLÉPHONE : (bureau);accord
+telecopieur (bureau);sensible;TELEPHONE;1;0;TÉLÉCOPIEUR : (bureau);revu
+autre(s) prenom(s);sensible;PRENOM;1;0;Autre(s) prénom(s);llm
+prenom a la naissance (si different du prenom ci-dessus);sensible;PRENOM;1;0;Prénom à la naissance (si différent du prénom ci-dessus);accord
+ancien nom de famille (si different);sensible;NOM;1;0;Ancien nom de famille (si différent);accord
+ancien prenom (si different);sensible;PRENOM;1;0;Ancien prénom (si différent);accord
+no d'app;neutre;;1;0;Nº d'app;llm
+numero de telephone mobile (precisez l'indicatif regional);sensible;TELEPHONE;1;0;Numéro de téléphone mobile (précisez l'indicatif régional);accord
+numero de telephone a la maison (precisez l'indicatif regional);sensible;TELEPHONE;1;0;Numéro de téléphone à la maison (précisez l'indicatif régional);accord
+no de rr;neutre;;1;0;Nº de RR;revu
+no de c.p;neutre;;1;0;Nº de C.P.;revu
+adresse du domicile;sensible;ADRESSE;1;0;Adresse du domicile;accord
+province/territoire/etat;neutre;;1;0;Province/Territoire/État;llm
+nom de famille a la naissance (si different du nom ci-dessus);sensible;NOM;1;0;Nom de famille à la naissance (si différent du nom ci-dessus);accord
+prenom usuel (tel qu'il figurera sur le tableau public des membres de l'ordre);sensible;PRENOM;1;0;Prénom usuel (tel qu'il figurera sur le tableau public des membres de l'Ordre);revu
+adresse courriel preferee (veuillez fournir une adresse courriel a laquelle vous etes le (la) seul(e) a;sensible;EMAIL;1;0;Adresse courriel préférée (veuillez fournir une adresse courriel à laquelle vous êtes le (la) seul(e) à;accord
+tel. residence;sensible;TELEPHONE;1;0;TÉL. : résidence :;accord
+travail;sensible;TELEPHONE;1;0;travail:;revu
+1. titre du poste;neutre;;1;0;1. Titre du poste;llm
+3. no de l'avis de recrutement (le cas echeant);neutre;;1;0;3. Nº de l'avis de recrutement (le cas échéant);revu
+2. grades;neutre;;1;0;2. Grades;llm
+5. nom de famille;sensible;NOM;1;0;5. Nom de famille;accord
+7. date de naissance (mm-jj-aaaa);sensible;DATE_NAISSANCE;1;0;7. Date de naissance (mm-jj-aaaa);accord
+6. autres noms utilises;sensible;NOM;1;0;6. Autres noms utilisés;revu
+8. lieu de naissance;sensible;LIEU_NAISSANCE;1;0;8. Lieu de naissance;accord
+9. adresse actuelle;sensible;ADRESSE;1;0;9. Adresse actuelle;accord
+11. adresse electronique;sensible;EMAIL;1;0;11. Adresse électronique;accord
+journee;sensible;TELEPHONE;1;0;Journée;llm
+soiree;sensible;TELEPHONE;1;0;Soirée;llm
+14b. no d'identification du pays;sensible;NUM_FISCAL;1;0;14b. Nº d'identification du pays;llm
+designation de la collectivite ou du groupement de collectivites;non_sensible;;1;0;Désignation de la collectivité ou du groupement de collectivités :;llm
+maire ou president / presidente;sensible;NOM;1;0;Maire ou président / présidente :;llm
+directeur general / directrice generale des services;sensible;NOM;1;0;Directeur général / directrice générale des services :;llm
+nom de l'editeur et version du logiciel financier de tenue de la comptabilite de la collectivite;non_sensible;;1;0;Nom de l'éditeur et version du logiciel financier de tenue de la comptabilité de la collectivité :;revu
+numero siret;non_sensible;;1;0;Numéro SIRET :;llm
+comptable public;sensible;NOM;1;0;Comptable public :;llm
+population totale (selon dernier recensement insee);non_sensible;;1;0;Population totale (selon dernier recensement INSEE) :;llm
+nombre d'etp (total des agents titulaires et non titulaires, tels que figurant a l'etat du;non_sensible;;1;0;Nombre d'ETP (total des agents titulaires et non titulaires, tels que figurant à l'état du;llm
+si non, est-ce prevu ?;non_sensible;;1;0;Si non, est-ce prévu ?;llm
+nomenclature budgetaire et comptable appliquee au 1er janvier 2019;non_sensible;;1;0;* Nomenclature budgétaire et comptable appliquée au 1er janvier 2019 :;llm
+exercice prevu pour l'adoption du referentiel budgetaire et comptable m57;non_sensible;;1;0;* Exercice prévu pour l'adoption du référentiel budgétaire et comptable M57 :;llm
+raison sociale du cocontractant;non_sensible;;1;0;Raison sociale du cocontractant :;llm
+noms,;sensible;NOM;1;0;Noms,;llm
+nationalites;neutre;;1;0;Nationalités:;llm
+signature du cocontractant;neutre;;1;0;Signature du cocontractant :;accord
+adresse complete de residence permanente;sensible;ADRESSE;1;0;Adresse complète de résidence permanente:;accord
+si indemnise, precisez;non_sensible;;1;0;Si indemnisé, précisez :;llm
+besoin d'allocation en faveur des demandeurs d'emploi en formation;non_sensible;;1;0;Besoin d'allocation en faveur des demandeurs d'emploi en formation :;llm
+inscrit(e) depuis le;neutre;;1;0;Inscrit(e) depuis le;revu
+identifiant demandeur d'emploi;neutre;;1;0;Identifiant demandeur d'emploi;llm
+personne a contacter;sensible;NOM;1;0;Personne à contacter :;revu
+(soir);sensible;TELEPHONE;1;0;(soir);llm
+occupation _;neutre;;1;0;Occupation : _;llm
+contact en cas d'urgence;sensible;NOM;1;0;Contact en cas d'urgence :;revu
+qu'est-ce que vous recherchez a travers le yoga?;non_sensible;;1;0;Qu'est-ce que vous recherchez à travers le yoga?;llm
+problemes cardiaques ou respiratoires? si oui, lesquels?;non_sensible;;1;0;Problèmes cardiaques ou respiratoires? Si oui, lesquels?;llm
+problemes de digestion? si oui, lesquels?;non_sensible;;1;0;Problèmes de digestion? Si oui, lesquels?;llm
+problemes de sommeil?;non_sensible;;1;0;Problèmes de sommeil?;llm
+avez-vous des problemes de dos, problemes articulaires (nuque, genoux?);non_sensible;;1;0;Avez-vous des problèmes de dos, problèmes articulaires (nuque, genoux?);llm
+si oui, specifiez ci-dessous. eprouvez-vous des douleurs ailleurs? si oui, ou?;non_sensible;;1;0;Si oui, spécifiez ci-dessous. Éprouvez-vous des douleurs ailleurs? Si oui, où?;llm
+avez-vous d'autres problemes de sante non-mentionnes ci-dessus?;non_sensible;;1;0;Avez-vous d'autres problèmes de santé non-mentionnés ci-dessus?;llm
+accident recent?;non_sensible;;1;0;Accident récent?;llm
+etes-vous enceinte?;non_sensible;;1;0;Êtes-vous enceinte?;llm
+quels sont vos activites physiques regulieres?;non_sensible;;1;0;Quels sont vos activités physiques régulières?;llm
+comment avez-vous entendu parler de moi?;non_sensible;;1;0;Comment avez-vous entendu parler de moi?;llm
+date de naissance jour/mm/annee;sensible;DATE_NAISSANCE;1;0;Date de naissance : jour/mm/année;accord
+ou de l'hypotension?;non_sensible;;1;0;ou de l'hypotension?;llm
+chirurgie recente (2 dernieres annees)?;non_sensible;;1;0;Chirurgie récente (2 dernières années)?;llm
+prenez-vous des medicaments?;non_sensible;;1;0;Prenez-vous des médicaments?;llm
+avez-vous deja fait du yoga?;non_sensible;;1;0;Avez-vous déjà fait du yoga?;llm
+nom et lieu de l'etablissement;non_sensible;;1;0;Nom et lieu de l'établissement:;revu
+dates (de - a);neutre;;1;0;Dates (de - à):;revu
+diplome;non_sensible;;1;0;Diplôme:;llm
+matieres;non_sensible;;1;0;Matières:;llm
+adresse / siege social;sensible;ADRESSE;1;0;Adresse / Siège social :;accord
+personne de contact;sensible;NOM;1;0;Personne de contact :;llm
+adresse du siege d'exploitation;sensible;ADRESSE;1;0;Adresse du siège d'exploitation :;accord
+reference(s) du/des permis d'environnement;non_sensible;;1;0;Référence(s) du/des permis d'environnement :;revu
+date de la cessation;neutre;;1;0;Date de la cessation :;revu
+nom / raison sociale;sensible;NOM;1;0;Nom / Raison sociale :;llm
+forme juridique (dans le cas d'une entreprise);non_sensible;;1;0;Forme juridique (dans le cas d'une entreprise) :;llm
+date de la signature;neutre;;1;0;Date de la signature :;revu
+e-mail (valide);sensible;EMAIL;1;0;E-mail (valide) : ......;accord
+nif ou cin;sensible;NUM_FISCAL;1;0;Nif ou CIN :;revu
+nom d'un parent;sensible;NOM;1;0;Nom d'un parent :;revu
+ville / code postal;sensible;CODE_POSTAL;1;0;Ville / Code postal :;revu
+frere(s) ou sœur(s) presentement au jnd;non_sensible;;1;0;Frère(s) ou sœur(s) présentement au JND :;llm
+lieu de naissance (ville);sensible;LIEU_NAISSANCE;1;0;Lieu de naissance (ville);accord
+fait a beauvoir sur mer, le;neutre;;1;0;Fait à Beauvoir sur Mer, le;revu
+nom, prenom(s);sensible;NOM;1;0;Nom, prénom(s) :;llm
+numero passeport ou piece d'identite nationale;sensible;NUM_PIECE_ID;1;0;Numéro passeport ou pièce d'identité nationale;accord
+adresse precise du logement faisant l'objet de la demande;sensible;ADRESSE;1;0;Adresse précise du logement faisant l'objet de la demande : ...;accord
+nombre d'exemplaires;non_sensible;;1;0;NOMBRE D'EXEMPLAIRES :;llm
+prix total;non_sensible;;1;0;PRIX TOTAL :;llm
+monsieur prenom nom;sensible;NOM;1;0;Monsieur Prénom Nom;revu
+docteur (ou monsieur);sensible;NOM;1;0;Docteur (ou Monsieur);revu
+hopital (precisez);non_sensible;;1;0;Hôpital (précisez);llm
+chef du service (precisez) (ou directeur);sensible;NOM;1;0;Chef du service (précisez) (ou Directeur);revu
+adresse e-mail papa;sensible;EMAIL;1;0;Adresse E-mail papa :;accord
+prenom et sexe;sensible;PRENOM;1;0;Prénom et sexe :;revu
+tel. prive papa;sensible;TELEPHONE;1;0;Tél. privé papa :;accord
+tel. prof. papa;sensible;TELEPHONE;1;0;Tél. prof. papa :;accord
+tel. portable papa;sensible;TELEPHONE;1;0;Tél. portable papa :;accord
+prenom _;sensible;PRENOM;1;0;Prénom : _;accord
+numero du passeport;sensible;NUM_PIECE_ID;1;0;Numéro du passeport :;accord
+duree du sejour previsible;non_sensible;;1;0;Durée du séjour prévisible :;llm
+sejour inferieur a 3 mois;non_sensible;;1;0;Séjour inférieur à 3 mois :;llm
+sejour superieur a 3 mois;non_sensible;;1;0;Séjour supérieur à 3 mois :;llm
+voir;non_sensible;;1;0;Voir :;llm
+demande speciale;sensible;NOM;1;0;Demande spéciale :;llm
+dates de depart du quebec et de retour, si vous les avez deja prevues;neutre;;1;0;Dates de départ du Québec et de retour, si vous les avez déjà prévues :;revu
+je souhaite beneficier de la bourse de mobilite offerte aux 18-35 ans;non_sensible;;1;0;Je souhaite bénéficier de la bourse de mobilité offerte aux 18-35 ans :;llm
+duree du projet;non_sensible;;1;0;Durée du projet;llm
+adresse postale numero, rue;sensible;ADRESSE;1;0;Adresse postale Numéro, rue;accord
+numero d'entreprise du quebec (neq);non_sensible;;1;0;Numéro d'entreprise du Québec (NEQ);llm
+prenom, nom et titre;sensible;NOM;1;0;Prénom, nom et titre;revu
+mission de l'organisme (telle qu'ecrite dans les lettres patentes);non_sensible;;1;0;Mission de l'organisme (telle qu'écrite dans les lettres patentes);llm
+nombre de benevoles;non_sensible;;1;0;Nombre de bénévoles :;llm
+autres coordonnees (reseaux sociaux, pages associees, etc.);neutre;;1;0;Autres coordonnées (réseaux sociaux, pages associées, etc.);revu
+nombre de groupes membres;non_sensible;;1;0;Nombre de groupes membres :;llm
+nombre de membres individuels;non_sensible;;1;0;Nombre de membres individuels :;llm
+nombre de salaries a temps plein;non_sensible;;1;0;Nombre de salariés à temps plein :;llm
+date de la derniere assemblee generale;neutre;;1;0;Date de la dernière assemblée générale :;revu
+nombre de salaries a temps partiel;non_sensible;;1;0;Nombre de salariés à temps partiel :;llm
+numero passeport;sensible;NUM_PIECE_ID;1;0;Numéro passeport **;accord
+demeurant;sensible;ADRESSE;1;0;Demeurant;llm
+titulaire du permis de conduire no;sensible;NUM_PIECE_ID;1;0;Titulaire du permis de conduire nº;llm
+immeuble / adresse;sensible;ADRESSE;1;0;Immeuble / adresse;accord
+date d'entree;neutre;;1;0;Date d'entrée;revu
+loyer brut chf;non_sensible;;1;0;Loyer brut CHF;llm
+nombre de pieces;non_sensible;;1;0;Nombre de pièces;llm
+besoins supplementaires;non_sensible;;1;0;Besoins supplémentaires;revu
+garage;non_sensible;;1;0;Garage;llm
+titre / titre;neutre;;1;0;Titre * / Titre;llm
+revenu annuel en chf (a indiquer en tranches de 10'000, par ex. 50'000 a 60'000);non_sensible;;1;0;Revenu annuel en CHF * (à indiquer en tranches de 10'000, par ex. 50'000 à 60'000);llm
+□ autre;neutre;;1;0;□ autre:;llm
+etage;non_sensible;;1;0;Étage;llm
+(nom et adresse du salarie);sensible;ADRESSE;1;0;(Nom et adresse du salarié);accord
+(nom et adresse de l'employeur);non_sensible;;1;0;(Nom et adresse de l'employeur);revu
+(lieu et date);neutre;;1;0;(Lieu et date);revu
+no carte club;neutre;;1;0;Nº carte Club :;revu
+no licence;neutre;;1;0;Nº Licence;revu
+fait a reims le;neutre;;1;0;Fait à Reims le;revu
+-adresse;sensible;ADRESSE;1;0;-adresse:;llm
+-nationalite;neutre;;1;0;-nationalité:;llm
+-nom et prenoms (1);sensible;NOM;1;0;-nom et prénoms (1) :;llm
+situation familiale actuelle (marie/e, remarie/e, concubinage, ... );neutre;;1;0;Situation familiale actuelle (marié/e, remarié/e, concubinage, ... ):;accord
+nom, prenom et annee de naissance de l'enfant/des enfants;sensible;NOM;1;0;Nom, prénom et année de naissance de l'enfant/des enfants:;revu
+situation professionnelle;neutre;;1;0;Situation professionnelle :;llm
+montant total du pret sollicite;non_sensible;;1;0;Montant total du prêt sollicité :;llm
+domicile dans le canton de fribourg depuis le;neutre;;1;0;Domicile dans le canton de Fribourg depuis le:;revu
+no. de carte affiliation;neutre;;1;0;No. de carte affiliation:;revu
+telephone 1;sensible;TELEPHONE;1;0;Téléphone 1:;accord
+adresse electronique (lettres moulees);sensible;EMAIL;1;0;Adresse électronique (lettres moulées);accord
+reserve numero de recu _;non_sensible;;1;0;Réservé: Numéro de reçu :_;llm
+id;neutre;;1;0;Id:;revu
+nom de l'organisme promoteur;non_sensible;;1;0;NOM DE L'ORGANISME PROMOTEUR :;llm
+nom du requerant (personne autorisee);sensible;NOM;1;0;NOM DU REQUÉRANT (PERSONNE AUTORISÉE) :;llm
+no d'immeuble / rue, route, chemin, rang, etc;sensible;ADRESSE;1;0;No d'immeuble / Rue, route, chemin, rang, etc.;accord
+niveau d'avancement du projet;non_sensible;;1;0;Niveau d'avancement du projet :;llm
+date de fin du projet;neutre;;1;0;DATE DE FIN DU PROJET :;revu
+region administrative;non_sensible;;1;0;RÉGION ADMINISTRATIVE;llm
+responsable;sensible;NOM;1;0;RESPONSABLE;revu
+titre et fonction;neutre;;1;0;TITRE ET FONCTION;accord
+titre de la visite;non_sensible;;1;0;TITRE DE LA VISITE;llm
+lieu de la visite (adresse complete);sensible;ADRESSE;1;0;LIEU DE LA VISITE (adresse complète);accord
+secteur d'activites;non_sensible;;1;0;SECTEUR D'ACTIVITÉS;llm
+donnees personnelles du candidat;non_sensible;;1;0;Données personnelles du candidat :;llm
+adresse (rue, no);sensible;ADRESSE;1;0;Adresse (rue, nº) :;accord
+no registre national;sensible;NIR;1;0;Nº registre national :;revu
+prix;non_sensible;;1;0;Prix:;llm
+nom du (ou des) realisateur(s);sensible;NOM;1;0;Nom du (ou des) réalisateur(s);llm
+premier film;non_sensible;;1;0;Premier film;llm
+scenario;non_sensible;;1;0;SCÉNARIO;llm
+type du projet;non_sensible;;1;0;TYPE DU PROJET;llm
+langue de la version originale;non_sensible;;1;0;Langue de la version originale :;llm
+pays 1;neutre;;1;0;Pays 1 :;llm
+support original;non_sensible;;1;0;Support original :;llm
+declaration no __;non_sensible;;1;0;Déclaration nº __;llm
+domicile res ., bat ., no, voie, lieu-dit;sensible;ADRESSE;1;0;Domicile : rés ., bât ., nº, voie, lieu-dit;revu
+commune / pays;sensible;VILLE;1;0;Commune / Pays;accord
+nom de la commune;sensible;VILLE;1;0;Nom de la commune;accord
+no d'enregistrement du dossier;neutre;;1;0;Nº d'enregistrement du dossier;llm
+recue le;neutre;;1;0;Reçue le;revu
+transmise le;neutre;;1;0;Transmise le;revu
+numero de securite sociale du demandeur;sensible;NIR;1;0;Numéro de Sécurité Sociale du demandeur :;accord
+numero de telephone personnel;sensible;TELEPHONE;1;0;Numéro de téléphone personnel :;accord
+beneficiaire;non_sensible;;1;0;Bénéficiaire :;llm
+nombre total d'associes (y compris le demandeur);non_sensible;;1;0;Nombre total d'associés (y compris le demandeur) :;llm
+date d'inscription a pole emploi;neutre;;1;0;Date d'inscription à Pôle Emploi :;revu
+nom / surname;sensible;NOM;1;0;Nom / Surname :;llm
+prenom / first name;sensible;PRENOM;1;0;Prénom / First name :;accord
+date de naissance / date of birth;sensible;DATE_NAISSANCE;1;0;Date de naissance / Date of birth :;accord
+statut (refugie, demandeur d'asile, autre) / status (refugee, asylum seeker,other);neutre;;1;0;Statut (réfugié, demandeur d'asile, autre) / Status (refugee, asylum seeker,other):;llm
+adresse mail / e-mail address;sensible;EMAIL;1;0;Adresse mail / E-mail address :;accord
+no de telephone / phone number;sensible;TELEPHONE;1;0;Nº de téléphone / Phone number :;accord
+adresse de residence actuelle / current postal address;sensible;ADRESSE;1;0;Adresse de résidence actuelle / Current postal address :;accord
+hebergement en residence crous souhaite ? (oui/non) / accommodation in crous public;non_sensible;;1;0;Hébergement en résidence CROUS souhaité ? (OUI/NON) / Accommodation in CROUS public;llm
+avez-vous effectue une demande de bourse aupres du crous (oui/non) ? - nb les etudiants beneficiant d'une bourse du crous ne sont pas eligibles au present programme de bourses du meae / did you apply to the crous scholarship (yes/no) ? nb students who hold a crous scholarship are not eligible to the present scholarship programme;non_sensible;;1;0;Avez-vous effectué une demande de bourse auprès du CROUS (OUI/NON) ? - NB : les étudiants bénéficiant d'une bourse du CROUS ne sont pas éligibles au présent programme de bourses du MEAE / Did you apply to the CROUS scholarship (YES/NO) ? NB : Students who hold a CROUS scholarship are not eligible to the present scholarship programme.:;llm
+denomination commerciale;non_sensible;;1;0;Dénomination commerciale : ..;revu
+siege;non_sensible;;1;0;Siège :;llm
+agissant au nom de;sensible;NOM;1;0;Agissant au nom de :;revu
+numero d'onss;non_sensible;;1;0;Numéro d'ONSS :;revu
+numero d'entreprise;non_sensible;;1;0;Numéro d'entreprise :;llm
+date limite de candidature;neutre;;1;0;Date limite de candidature:;revu
+prenom de la mere;sensible;PRENOM;1;0;Prénom de la Mère :;accord
+c.i.n no;sensible;NUM_PIECE_ID;1;0;C.I.N Nº;llm
+passeport no;sensible;NUM_PIECE_ID;1;0;Passeport Nº;accord
+baccalaureat option;non_sensible;;1;0;Baccalauréat : Option :;llm
+academie;non_sensible;;1;0;Académie :;llm
+ville d'etude;neutre;;1;0;Ville d'étude :;revu
+annee preparatoire faculte/institut;non_sensible;;1;0;Année préparatoire : Faculté/Institut :;llm
+faculte/institut;non_sensible;;1;0;Faculté/Institut :;llm
+duree des etudes;non_sensible;;1;0;Durée des études :;llm
+visa de sejour (ou enregistrement) no;sensible;NUM_PIECE_ID;1;0;Visa de séjour (ou enregistrement) Nº :;llm
+moscou, le;neutre;;1;0;Moscou, le :;revu
+date et lieu de naissance le;sensible;DATE_NAISSANCE;1;0;Date et lieu de naissance: le;revu
+adresse au maroc;sensible;ADRESSE;1;0;Adresse au Maroc :;accord
+adresse en russie;sensible;ADRESSE;1;0;Adresse en Russie :;accord
+date d'arrivee en russie;neutre;;1;0;Date d'arrivée en Russie :;revu
+organisme responsable de votre arrivee et inscription en russie;non_sensible;;1;0;Organisme responsable de votre arrivée et inscription en Russie :;llm
+annee d'etudes;non_sensible;;1;0;Année d'études :;llm
+npa + localite;sensible;CODE_POSTAL;1;0;NPA + Localité;revu
+l'enfant habite;neutre;;1;0;L'enfant habite :;llm
+famille monoparentale;neutre;;1;0;Famille monoparentale :;llm
+suivi par;non_sensible;;1;0;Suivi par :;llm
+mention;non_sensible;;1;0;Mention :;llm
+courrier electronique;sensible;EMAIL;1;0;Courrier électronique :;llm
+date de soutenance;neutre;;1;0;Date de soutenance :;revu
+universite;non_sensible;;1;0;Université : .;llm
+[signature];neutre;;1;0;[Signature];revu
+[nom du locataire];sensible;NOM;1;0;[nom du locataire];llm
+le [date];neutre;;1;0;Le [date];revu
+[nom du bailleur];sensible;NOM;1;0;[nom du bailleur];revu
+date de depot de cette demande;neutre;;1;0;Date de dépôt de cette demande :;revu
+duree de l'evenement ou de l'activite;non_sensible;;1;0;Durée de l'événement ou de l'activité;llm
+date de deroulement du projet;neutre;;1;0;Date de déroulement du projet;revu
+etudiants;non_sensible;;1;0;Étudiants;revu
+personnel;non_sensible;;1;0;Personnel;revu
+autres (precisez);sensible;NOM;1;0;Autres (précisez);llm
+commentaires/ inquietudes;non_sensible;;1;0;Commentaires/ Inquiétudes:;llm
+signature du medecin;neutre;;1;0;Signature du médecin;accord
+nom du medecin;sensible;NOM;1;0;Nom du médecin;llm
+addresse;sensible;ADRESSE;1;0;Addresse;llm
+date (jj/mm/aaaa);neutre;;1;0;Date (jj/mm/aaaa);revu
+experience professionnelle;non_sensible;;1;0;EXPÉRIENCE PROFESSIONNELLE :;llm
+formations et developpement professionnel;non_sensible;;1;0;FORMATIONS ET DÉVELOPPEMENT PROFESSIONNEL:;llm
+email 1;sensible;EMAIL;1;0;Email 1:;accord
+telephone habitation;sensible;TELEPHONE;1;0;Téléphone Habitation:;accord
+telephone bureau;sensible;TELEPHONE;1;0;Téléphone Bureau:;accord
+pays d'origine;neutre;;1;0;Pays d'Origine:;llm
+nationalite presente;neutre;;1;0;Nationalité Présente:;accord
+langues et niveau de fluidite;non_sensible;;1;0;Langues et niveau de fluidité:;llm
+nom du po;sensible;NOM;1;0;Nom du PO :;llm
+nom du service;non_sensible;;1;0;Nom du Service :;revu
+matricule du service;neutre;;1;0;Matricule du Service :;llm
+nom d'epoux(se);sensible;NOM;1;0;Nom d'époux(se) :;llm
+formation initiale reconnue;non_sensible;;1;0;Formation initiale reconnue :;llm
+adresse du lieu d'accueil (futur);sensible;ADRESSE;1;0;Adresse du lieu d'accueil (futur) :;accord
+numero neph (numero d'enregistrement prefectoral);sensible;NUM_PIECE_ID;1;0;Numéro NEPH (numéro d'enregistrement préfectoral) :;revu
+courriel / e-mail (obligatoire);sensible;EMAIL;1;0;Courriel / e-mail (obligatoire) :;accord
+association;non_sensible;;1;0;Association;llm
+http;non_sensible;;1;0;http:;llm
+responsable du projet;sensible;NOM;1;0;Responsable du projet;revu
+role au sein de l'association;neutre;;1;0;Rôle au sein de l'association;llm
+breve presentation du projet et de ses buts;non_sensible;;1;0;Brève présentation du projet et de ses buts;llm
+breve description de l'association;non_sensible;;1;0;Brève description de l'Association;llm
+cout total;non_sensible;;1;0;Coût total;llm
+vos nom et prenoms;sensible;NOM;1;0;Vos nom et prénoms ....;llm
+votre no d'allocataire (allocations familiales, si vous en avez un);neutre;;1;0;Votre nº d'allocataire (allocations familiales, si vous en avez un);llm
+votre lieu de naissance;sensible;LIEU_NAISSANCE;1;0;Votre lieu de naissance ..;accord
+votre no de securite sociale (si vous en avez, un);sensible;NIR;1;0;Votre nº de sécurité sociale (si vous en avez, un).;accord
+votre date de naissance;sensible;DATE_NAISSANCE;1;0;Votre date de naissance ..;accord
+caf de;non_sensible;;1;0;CAF de;llm
+votre adresse;sensible;ADRESSE;1;0;Votre adresse;accord
+votre no de telephone;sensible;TELEPHONE;1;0;Votre nº de téléphone;accord
+votre courriel;sensible;EMAIL;1;0;Votre courriel;accord
+quand?;non_sensible;;1;0;QUAND?;llm
+pour qui?;non_sensible;;1;0;POUR QUI?;llm
+telephone 0662839283;sensible;TELEPHONE;1;0;Téléphone 0662839283;accord
+nombre d'adultes;non_sensible;;1;0;Nombre d'adultes;llm
+nombre d'enfants (moins de 12 ans);non_sensible;;1;0;Nombre d'enfants (moins de 12 ans);llm
+prof de l'annee derniere;non_sensible;;1;0;Prof de l'année dernière;llm
+noms et prenoms;sensible;NOM;1;0;Noms et prénoms;llm
+cotisation;non_sensible;;1;0;Cotisation :;llm
+total;non_sensible;;1;0;Total :;llm
+bic;non_sensible;;1;0;BIC :;llm
+caisse d'epargne de l'etat;non_sensible;;1;0;Caisse d'Epargne de l'Etat :;llm
+signature parent;neutre;;1;0;Signature parent :;revu
+prenom du repondant;sensible;PRENOM;1;0;Prénom du répondant;accord
+titre du repondant;neutre;;1;0;Titre du répondant;llm
+section/division;non_sensible;;1;0;Section/Division;llm
+direction;non_sensible;;1;0;Direction;revu
+adresse de l'organisme;non_sensible;;1;0;Adresse de l'organisme;revu
+ville et code postal de l'organisme;non_sensible;;1;0;Ville et code postal de l'organisme;revu
+deuxieme prenom du repondant;sensible;PRENOM;1;0;Deuxième prénom du répondant;accord
+nom de famille du repondant;sensible;NOM;1;0;Nom de famille du répondant;accord
+nationalite du repondant;neutre;;1;0;Nationalité du répondant;accord
+numero de telephone de l'organisme;non_sensible;;1;0;Numéro de téléphone de l'organisme;revu
+numero de telecopie de l'organisme;non_sensible;;1;0;Numéro de télécopie de l'organisme;llm
+autre numero de telecopie;non_sensible;;1;0;Autre numéro de télécopie;llm
+adresse du courrier electronique de l'organisme;non_sensible;;1;0;Adresse du courrier électronique de l'organisme;revu
+adresse du site web de l'organisme;non_sensible;;1;0;Adresse du site Web de l'organisme;revu
+et titre du cours;non_sensible;;1;0;et titre du cours :;llm
+numero du cours;non_sensible;;1;0;Numéro du cours :;llm
+signature du repondant;neutre;;1;0;Signature du répondant :;accord
+ne ( e);sensible;DATE_NAISSANCE;1;0;Né ( e):;llm
+adresse du candidat;sensible;ADRESSE;1;0;Adresse du candidat :;accord
+n°;neutre;;1;0;N°;revu
+n° gsm;sensible;TELEPHONE;1;0;N° GSM;llm
+agissant pour;neutre;;1;0;Agissant pour :;llm
+nom du projet;non_sensible;;1;0;Nom du projet :;llm
+thematique concernee;non_sensible;;1;0;Thématique concernée :;llm
+objectifs;non_sensible;;1;0;Objectifs :;llm
+adresse, ville;sensible;ADRESSE;1;0;Adresse, ville :;revu
+nom et adresse de l'entreprise;non_sensible;;1;0;Nom et adresse de l'entreprise :;revu
+stage du;neutre;;1;0;Stage du;revu
+mme[ 7]mie |m. inom;sensible;NOM;1;0;Mme[ 7]Mie |M. INOM:;llm
+votre stage est-il pris en charge par une entreprise ?;non_sensible;;1;0;Votre stage est-il pris en charge par une entreprise ?;llm
+langue choisie;non_sensible;;1;0;LANGUE CHOISIE;llm
+citoyennete canadienne;non_sensible;;1;0;Citoyenneté canadienne;llm
+non, precisez;neutre;;1;0;Non, précisez;llm
+lien avec cette personne _;neutre;;1;0;Lien avec cette personne : _;llm
+nature des apports de chaque partenaire (financier, conseil, logistique etc ... );non_sensible;;1;0;Nature des apports de chaque partenaire (financier, conseil, logistique etc ... );llm
+date de creation de la structure;neutre;;1;0;Date de création de la structure :;revu
+nombre de personnes travaillant au sein de la structure;non_sensible;;1;0;Nombre de personnes travaillant au sein de la structure :;llm
+benevoles (nombre);non_sensible;;1;0;Bénévoles (nombre) :;llm
+volontaires (service civique/ nombre);non_sensible;;1;0;Volontaires (service civique/ nombre) :;llm
+nom des partenaires;sensible;NOM;1;0;Nom des partenaires;revu
+salaries (etp);non_sensible;;1;0;Salariés (ETP) :;llm
+votre enfant vient seul a l'uape;non_sensible;;1;0;Votre enfant vient seul à l'UAPE;llm
+votre enfant est autorise a rentrer seul a son domicile;non_sensible;;1;0;Votre enfant est autorisé à rentrer seul à son domicile;revu
+en cas de fievre des;non_sensible;;1;0;En cas de fièvre des;llm
+en cas de chute;non_sensible;;1;0;En cas de chute;llm
+votre enfant a des problemes alimentaires/intolerances/allergies;non_sensible;;1;0;Votre enfant a des problèmes alimentaires/intolérances/allergies :;llm
+signature du (des) representant(s) legal (-aux) de l'enfant;neutre;;1;0;Signature du (des) représentant(s) légal (-aux) de l'enfant :;revu
+medecin de l'enfant;sensible;NOM;1;0;Médecin de l'enfant :;revu
+votre enfant souffre d'un handicap;non_sensible;;1;0;Votre enfant souffre d'un handicap :;llm
+votre enfant prend des medicaments;non_sensible;;1;0;Votre enfant prend des médicaments :;llm
+lieu et tel;sensible;TELEPHONE;1;0;Lieu et tél. :;revu
+signature de la direction;neutre;;1;0;Signature de la direction:;revu
+adresse d'envoi des cours (au besoin, indiquez « chez m. ... »);sensible;ADRESSE;1;0;Adresse d'envoi des cours (au besoin, indiquez : « chez M. ... »);accord
+avez-vous deja interrompu votre scolarite plus d'une annee scolaire ?;non_sensible;;1;0;Avez-vous déjà interrompu votre scolarité plus d'une année scolaire ?;llm
+ecole actuelle;non_sensible;;1;0;ÉCOLE ACTUELLE;llm
+nom de famille de l'eleve;sensible;NOM;1;0;NOM DE FAMILLE DE L'ÉLÈVE;accord
+langue parlee a la maison;neutre;;1;0;LANGUE PARLÉE À LA MAISON;llm
+nom du contact d'urgence (autre que le parent);sensible;NOM;1;0;NOM DU CONTACT D'URGENCE (AUTRE QUE LE PARENT);revu
+telephone d'urgence;sensible;TELEPHONE;1;0;TÉLÉPHONE D'URGENCE;accord
+cell de l'eleve;sensible;TELEPHONE;1;0;CELL DE L'ÉLÈVE;llm
+nom du pere;sensible;NOM;1;0;NOM DU PÈRE;llm
+courriel du pere;sensible;EMAIL;1;0;COURRIEL DU PÈRE;accord
+cell. lu pere;sensible;TELEPHONE;1;0;CELL. LU PÈRE;llm
+telephone (avec indicatif du pays et indicatif de zone);sensible;TELEPHONE;1;0;Téléphone (avec indicatif du pays et indicatif de zone):;accord
+fax (avec indicatif du pays et indicatif de zone);sensible;TELEPHONE;1;0;Fax (avec indicatif du pays et indicatif de zone):;accord
+telephone (soir);sensible;TELEPHONE;1;0;Téléphone (soir);accord
+annee du vehicule;neutre;;1;0;Année du véhicule;revu
+marque;non_sensible;;1;0;Marque;llm
+moteur;non_sensible;;1;0;Moteur;llm
+couleur et type de peinture;non_sensible;;1;0;Couleur et type de peinture;llm
+description;non_sensible;;1;0;Description;revu
+modele de carrosserie;non_sensible;;1;0;Modèle de carrosserie;llm
+no de carte;neutre;;1;0;No de carte;revu
+nom sur la carte_;sensible;PRENOM;1;0;Nom sur la carte_;llm
+poste;sensible;TELEPHONE;1;0;Poste;revu
+expiration;neutre;;1;0;Expiration;revu
+· je n'ai pas d'equipe et vous laisse le soin de m'inclure dans une equipe. mon handicap est;neutre;;1;0;· Je n'ai pas d'équipe et vous laisse le soin de m'inclure dans une équipe. Mon handicap est :;revu
+· je ne pourrai pas etre present, mais je souhaite faire un don de;non_sensible;;1;0;· Je ne pourrai pas être présent, mais je souhaite faire un don de :;llm
+titre d'emploi;neutre;;1;0;TITRE D'EMPLOI :;llm
+no d'employe;neutre;;1;0;Nº d'employé :;revu
+procuration;non_sensible;;1;0;Procuration :;revu
+son syndicat;sensible;NOM;1;0;son syndicat :;llm
+poste telephonique;sensible;TELEPHONE;1;0;Poste téléphonique :;llm
+date du;neutre;;1;0;DATE DU :;revu
+derniere mise a jour;neutre;;1;0;Dernière mise à jour :;revu
+no.ecole;neutre;;1;0;NO.ÉCOLE;revu
+autre nom de l'eleve;sensible;NOM;1;0;AUTRE NOM DE L'ÉLÈVE;revu
+nom du parent a;sensible;NOM;1;0;NOM DU PARENT A;llm
+prenom de l'eleve au registre de l'etat civil;sensible;PRENOM;1;0;PRÉNOM DE L'ÉLÈVE AU REGISTRE DE L'ÉTAT CIVIL;accord
+aaaa-mm-jj;non_sensible;;1;0;AAAA-MM-JJ;llm
+ville / municipalite;sensible;VILLE;1;0;VILLE / MUNICIPALITÉ;revu
+no civique;sensible;ADRESSE;1;0;No CIVIQUE;revu
+telephone travail, parent a (1);sensible;TELEPHONE;1;0;TÉLÉPHONE TRAVAIL, parent A (1);accord
+indicateur du prive;non_sensible;;1;0;INDICATEUR DU PRIVÉ;revu
+document 1;non_sensible;;1;0;Document 1:;llm
+preuve de residence au quebec j'atteste avoir pris connaissance des documents originaux presentes pour confirmer la residence;non_sensible;;1;0;Preuve de résidence au Québec : J'atteste avoir pris connaissance des documents originaux présentés pour confirmer la résidence;llm
+annee scolaire;non_sensible;;1;0;Année scolaire;llm
+date de debut;neutre;;1;0;Date de début :;revu
+1- identification de l'eleve;non_sensible;;1;0;1- IDENTIFICATION DE L'ÉLÈVE;llm
+prenom du parent a;sensible;PRENOM;1;0;PRÉNOM DU PARENT A;accord
+le formulaire est a renvoyer a;non_sensible;;1;0;Le formulaire est à renvoyer à :;llm
+nom du mandataire ou de l'entreprise;sensible;NOM;1;0;Nom du mandataire ou de l'entreprise;revu
+nom de la personne assignee a l'inscription l;sensible;NOM;1;0;Nom de la personne assignée à l'inscription L;revu
+date (annee/mois/jour);neutre;;1;0;Date (année/mois/jour);revu
+nom de famille a la naissance;sensible;NOM;1;0;Nom de famille a la naissance;accord
+nom de famille apres le mariage (s'il y a lieu);sensible;NOM;1;0;Nom de famille après le mariage (s'il y a lieu);accord
+date de naissance (annee/mois/jour);sensible;DATE_NAISSANCE;1;0;Date de naissance (annee/mois/jour);accord
+telephone au domicile;sensible;TELEPHONE;1;0;Téléphone au domicile;accord
+appartement;non_sensible;;1;0;Appartement;llm
+statut de la demande;non_sensible;;1;0;Statut de la demande :;llm
+sigle de cours;non_sensible;;1;0;Sigle de cours;llm
+no de reference individuel;neutre;;1;0;Nº de référence individuel;llm
+ircc id du client;neutre;;1;0;IRCC : ID du client;llm
+signature du responsable;neutre;;1;0;Signature du responsable;accord
+nombre de pieces jointes;non_sensible;;1;0;Nombre de pièces jointes;llm
+date de depot des pieces au centre;neutre;;1;0;Date de dépôt des pièces au Centre;revu
+no de depot;neutre;;1;0;Nº de dépôt;llm
+no du registre du commerce;non_sensible;;1;0;Nº du Registre du commerce;llm
+nom et prenom du declarant;sensible;NOM;1;0;Nom et prénom du déclarant;accord
+numero de depot;neutre;;1;0;Numéro de dépôt;llm
+tel. (en cas d'urgence);sensible;TELEPHONE;1;0;Tél. (en cas d'urgence) :;accord
+tel. (en cas d'urgence) _;sensible;TELEPHONE;1;0;Tél. (en cas d'urgence) : _;accord
+personne(s) autorisee(s) a reprendre l'enfant;sensible;NOM;1;0;Personne(s) autorisée(s) à reprendre l'enfant :;llm
+intitule exact de l'enseignement a inscrire;non_sensible;;1;0;Intitulé exact de l'enseignement à inscrire :;llm
+nom et prenom de l'enseignant;sensible;NOM;1;0;Nom et prénom de l'enseignant :;accord
+no d'immatriculation de l'universite suisse (sauf si unil);non_sensible;;1;0;Nº d'immatriculation de l'Université Suisse (sauf si Unil) :;llm
+niveau d'etudes (ba ou ma);non_sensible;;1;0;Niveau d'études (BA ou MA) :;llm
+universite d'origine / faculte;non_sensible;;1;0;Université d'origine / Faculté;llm
+tel. mobile;sensible;TELEPHONE;1;0;Tél. mobile :;accord
+code postale / ville;sensible;CODE_POSTAL;1;0;Code postale / Ville :;revu
+annee academique;non_sensible;;1;0;Année académique :;llm
+lausanne, le;neutre;;1;0;Lausanne, le :;revu
+m;neutre;;1;0;M;revu
+signature de l'employeur;neutre;;1;0;Signature de l'employeur;accord
+a l'attention de (nom et prenom du salarie);sensible;NOM;1;0;À l'attention de : (Nom et prénom du salarié);accord
+nom prenom;sensible;NOM;1;0;Nom Prénom :;accord
+1 - numero de serie (17 caracteres frappes sur la carrosserie);neutre;;1;0;1 - Numéro de série (17 caractères frappés sur la carrosserie);revu
+signature du demandeur (ou du titulaire de l'autorite parentale si 13 ans et moins);neutre;;1;0;Signature du demandeur (ou du titulaire de l'autorité parentale si 13 ans et moins);accord
+nom de l'etablissement d'enseignement;non_sensible;;1;0;Nom de l'établissement d'enseignement :;llm
+signature du responsable de l'etablissement;neutre;;1;0;Signature du responsable de l'établissement;accord
+date (annee / mois / jour);neutre;;1;0;Date (année / mois / jour);revu
+numero du contrat collectif;non_sensible;;1;0;Numéro du contrat collectif;llm
+no postal/localite;sensible;CODE_POSTAL;1;0;No postal/localité;revu
+avez-vous des enfants a charge?;non_sensible;;1;0;Avez-vous des enfants à charge?;llm
+existe-t-il un sinistre en cours?;non_sensible;;1;0;Existe-t-il un sinistre en cours?;llm
+telephone pour toute question;sensible;TELEPHONE;1;0;Téléphone pour toute question;accord
+date d'entree dans l'entreprise;neutre;;1;0;Date d'entrée dans l'entreprise;revu
+date de sortie de l'entreprise;neutre;;1;0;Date de sortie de l'entreprise;revu
+prise de vues effectuee a;non_sensible;;1;0;Prise de vues effectuée à;llm
+lieu de deces;neutre;;1;0;Lieu de décès :;revu
+date du deces;neutre;;1;0;Date du décès :;revu
+numero national;sensible;NIR;1;0;Numéro national* :;revu
+telephone accessible durant les heures de bureau;sensible;TELEPHONE;1;0;Téléphone accessible durant les heures de bureau :;accord
+ou pays;neutre;;1;0;ou pays;llm
+no ine (identifiant national etudiant). pour tout etudiant inscrit dans l'enseignement superieur depuis 1994, il figure sur l'ancienne carte d'etudiant;neutre;;1;0;Nº INE : (Identifiant national étudiant). Pour tout étudiant inscrit dans l'enseignement supérieur depuis 1994, il figure sur l'ancienne carte d'étudiant.;llm
+nom de l'institut;non_sensible;;1;0;Nom de l'Institut :;llm
+poste demande;neutre;;1;0;Poste demandé :;llm
+signature, precedee de la mention « lu et approuve »;neutre;;1;0;Signature, précédée de la mention « Lu et approuvé »;revu
+nom de l'organisme selon la charte d'incorporation;non_sensible;;1;0;Nom de l'organisme selon la charte d'incorporation;llm
+nom de la personne responsable;sensible;NOM;1;0;Nom de la personne responsable;revu
+adresse civique;sensible;ADRESSE;1;0;Adresse civique;accord
+jours et heures d'ouverture;non_sensible;;1;0;Jours et heures d'ouverture :;llm
+annee de fondation de l'organisme;non_sensible;;1;0;Année de fondation de l'organisme :;llm
+nom du verificateur comptable;sensible;NOM;1;0;Nom du verificateur comptable;revu
+y a-t-il une fondation qui constitue pour vous une source de revenu permanente ?;non_sensible;;1;0;y a-t-il une fondation qui constitue pour vous une source de revenu permanente ?;llm
+nombre de personnes presentes;non_sensible;;1;0;Nombre de personnes présentes;llm
+numero d'enregistrement a titre d'organisme de charite (revenu canada);non_sensible;;1;0;Numéro d'enregistrement à titre d'organisme de charité (Revenu Canada) :;llm
+date de la derniere assemblee generale annuelle;neutre;;1;0;Date de la dernière assemblée générale annuelle;revu
+date de votre dernier exercice financier;neutre;;1;0;Date de votre dernier exercice financier;revu
+avez-vous votre propre fondation ? (si oui, fournir les etats financiers);non_sensible;;1;0;Avez-vous votre propre fondation ? (Si oui, fournir les états financiers);llm
+dans les 12 mois precedant votre demande vous avez recu;non_sensible;;1;0;Dans les 12 mois précédant votre demande vous avez reçu :;llm
+■nom;sensible;NOM;1;0;■Nom :;llm
+■prenom;sensible;PRENOM;1;0;■Prénom :;llm
+date de naissance (j/m/a);sensible;DATE_NAISSANCE;1;0;Date de naissance (j/m/a):;accord
+npa localite;sensible;CODE_POSTAL;1;0;NPA Localité:;revu
+nationalite(s);neutre;;1;0;Nationalité(s):;llm
+medecin traitant;sensible;NOM;1;0;MÉDECIN TRAITANT :.........;revu
+ou;non_sensible;;1;0;OU;llm
+nom de l'organisme de securite sociale;non_sensible;;1;0;Nom de l'organisme de sécurité sociale :;revu
+nom d'epouse ou nom d'usage;sensible;NOM;1;0;Nom d'épouse ou nom d'usage :;accord
+no de securite sociale;sensible;NIR;1;0;Nº de sécurité sociale :;accord
+le no;neutre;;1;0;Le nº :;revu
+dans quel departement ?;neutre;;1;0;Dans quel département ?;llm
+npa, localite;sensible;CODE_POSTAL;1;0;NPA, localité;revu
+nom de la personne contact;sensible;PRENOM;1;0;Nom de la personne contact:;llm
+votre nom;sensible;NOM;1;0;Votre nom :;llm
+courriel general de l'organisation;non_sensible;;1;0;Courriel général de l'organisation :;revu
+telephone de la personne contact;sensible;TELEPHONE;1;0;Téléphone de la personne contact :;accord
+telecopieur de la personne contact;sensible;TELEPHONE;1;0;Télécopieur de la personne contact :;llm
+courriel de la personne contact;sensible;EMAIL;1;0;Courriel de la personne contact :;accord
+jj;non_sensible;;1;0;JJ;llm
+voie et nom de la voie;sensible;ADRESSE;1;0;Voie et nom de la voie;llm
+aaaa;non_sensible;;1;0;AAAA;llm
+cite;sensible;VILLE;1;0;Cité;llm
+esc;sensible;ADRESSE;1;0;Esc;revu
+telephone (de l'eleve majeur ou du responsable legal de l'enfant mineur);sensible;TELEPHONE;1;0;Téléphone (de l'élève majeur ou du responsable légal de l'enfant mineur)*;accord
+bat;non_sensible;;1;0;Bât.;llm
+no appt;non_sensible;;1;0;Nº appt.;llm
+originaire de;sensible;VILLE;1;0;Originaire de;revu
+canton/pays;neutre;;1;0;Canton/Pays;llm
+no natel;sensible;TELEPHONE;1;0;Nº natel;llm
+nom/prenom du conjoint;sensible;PRENOM;1;0;Nom/prénom du conjoint;accord
+adresse de l'employeur;non_sensible;;1;0;Adresse de l'employeur;revu
+entree en fonction possible le;neutre;;1;0;Entrée en fonction possible le :;revu
+delai de resiliation aupres de l'employeur actuel _;non_sensible;;1;0;Délai de résiliation auprès de l'employeur actuel : _;llm
+npa/lieu;sensible;VILLE;1;0;NPA/lieu :;llm
+no de telephone prive;sensible;TELEPHONE;1;0;Nº de téléphone privé :;accord
+e-mail _;sensible;EMAIL;1;0;E-mail :_;accord
+no de telephone mobile;sensible;TELEPHONE;1;0;Nº de téléphone mobile :;accord
+lieu d'origine;sensible;VILLE;1;0;Lieu d'origine :;revu
+taille;non_sensible;;1;0;Taille :;llm
+poids;non_sensible;;1;0;Poids :;llm
+metier appris;neutre;;1;0;Métier appris :;llm
+cfc;non_sensible;;1;0;CFC:;llm
+langue etrangere;neutre;;1;0;Langue étrangère :;llm
+permis de sejour valable jusqu'au;neutre;;1;0;Permis de séjour valable jusqu'au :*;revu
+numero de dossier;neutre;;1;0;Numéro de dossier :;llm
+adultes;non_sensible;;1;0;Adultes : ..;llm
+enfants;non_sensible;;1;0;Enfants :;llm
+entite choisie;non_sensible;;1;0;Entité choisie :;llm
+no etudiant;neutre;;1;0;Nº ÉTUDIANT;llm
+adresse locale no et rue;sensible;ADRESSE;1;0;ADRESSE LOCALE Nº ET RUE;accord
+prov./pays;neutre;;1;0;PROV./PAYS;llm
+niveau d'etudes;non_sensible;;1;0;NIVEAU D'ÉTUDES;llm
+information sur l'etudiant ou l'etudiante;non_sensible;;1;0;INFORMATION SUR L'ÉTUDIANT OU L'ÉTUDIANTE;llm
+obtenir des renseignements sur mon dossier scolaire (notes finales, historique d'inscription);non_sensible;;1;0;OBTENIR DES RENSEIGNEMENTS SUR MON DOSSIER SCOLAIRE (NOTES FINALES, HISTORIQUE D'INSCRIPTION);llm
+faire, annuler ou modifier mes choix de cours;non_sensible;;1;0;FAIRE, ANNULER OU MODIFIER MES CHOIX DE COURS;llm
+faire une modification a mon programme d'etudes;non_sensible;;1;0;FAIRE UNE MODIFICATION À MON PROGRAMME D'ÉTUDES;llm
+demander des documents officiels (releves de notes, attestation d'etudes et autres documents ou formulaires officiels);non_sensible;;1;0;DEMANDER DES DOCUMENTS OFFICIELS (RELEVÉS DE NOTES, ATTESTATION D'ÉTUDES ET AUTRES DOCUMENTS OU FORMULAIRES OFFICIELS);llm
+modifier certains renseignements personnels (ex. changement d'adresse);non_sensible;;1;0;MODIFIER CERTAINS RENSEIGNEMENTS PERSONNELS (EX. CHANGEMENT D'ADRESSE);llm
+obtenir des renseignements sur mon inscription, programme d'etudes, releve de notes ou diplome obtenu;non_sensible;;1;0;OBTENIR DES RENSEIGNEMENTS SUR MON INSCRIPTION, PROGRAMME D'ÉTUDES, RELEVÉ DE NOTES OU DIPLÔME OBTENU;llm
+fournir ou obtenir des renseignements concernant mon dossier d'admission;non_sensible;;1;0;FOURNIR OU OBTENIR DES RENSEIGNEMENTS CONCERNANT MON DOSSIER D'ADMISSION;llm
+fournir ou obtenir des renseignements concernant mon compte financier;non_sensible;;1;0;FOURNIR OU OBTENIR DES RENSEIGNEMENTS CONCERNANT MON COMPTE FINANCIER;llm
+fournir ou obtenir de l'information sur mes bourses de l'universite d'ottawa;non_sensible;;1;0;FOURNIR OU OBTENIR DE L'INFORMATION SUR MES BOURSES DE L'UNIVERSITÉ D'OTTAWA;llm
+signature (etudiant/e);neutre;;1;0;SIGNATURE (ÉTUDIANT/E);accord
+code postal et localite;sensible;CODE_POSTAL;1;0;Code postal et localité;revu
+site internet (le cas echeant);non_sensible;;1;0;Site Internet (le cas échéant);llm
+detail de la disponibilite (cocher toutes les cases correspondants a votre disponibilite);non_sensible;;1;0;DÉTAIL DE LA DISPONIBILITÉ (COCHER TOUTES LES CASES CORRESPONDANTS À VOTRE DISPONIBILITÉ);llm
+telephone maison;sensible;TELEPHONE;1;0;Téléphone maison :;accord
+ecole doctorale;non_sensible;;1;0;École doctorale :;llm
+sujet de these;non_sensible;;1;0;Sujet de thèse :..;llm
+nom de l'equipe d'accueil;non_sensible;;1;0;Nom de l'équipe d'accueil :.;llm
+nom du directeur de these;sensible;NOM;1;0;Nom du directeur de thèse :.;llm
+nom du codirecteur;sensible;NOM;1;0;Nom du codirecteur;llm
+annee de premiere inscription en these;neutre;;1;0;Année de première inscription en thèse;revu
+nombre d'inscriptions deja effectuees;non_sensible;;1;0;Nombre d'inscriptions déjà effectuées;llm
+codirection ou cotutelle;non_sensible;;1;0;Codirection ou cotutelle :;llm
+no d'etudiant;neutre;;1;0;Nº d'étudiant :;llm
+nom de mariage;sensible;NOM;1;0;Nom de mariage :;llm
+staff only;non_sensible;;1;0;STAFF ONLY:;llm
+numero de telephone principal;sensible;TELEPHONE;1;0;Numéro de téléphone principal;accord
+langue principale parlee a la maison;neutre;;1;0;Langue principale parlée à la maison;llm
+initiale du 2e prenom;sensible;PRENOM;1;0;Initiale du 2e prénom;accord
+staff put response in demographics tab, voter reg. ucat 6;non_sensible;;1;0;STAFF: Put response in Demographics Tab, Voter Reg. UCAT 6;llm
+nom de l'enseigne;non_sensible;;1;0;Nom de l'enseigne.;revu
+nom et prenom du dirigeant;sensible;NOM;1;0;Nom et prénom du dirigeant .....;accord
+no de siret;non_sensible;;1;0;Nº de SIRET.;llm
+residence principale;non_sensible;;1;0;Résidence principale :;llm
+noms et prenoms des adultes;sensible;NOM;1;0;Noms et prénoms des adultes:;llm
+et prenoms des enfants;sensible;NOM;1;0;et prénoms des enfants :;llm
+soit (nbre de nuits);non_sensible;;1;0;Soit (nbre de nuits);llm
+chien;non_sensible;;1;0;CHIEN :;llm
+reglement;non_sensible;;1;0;Règlement :;llm
+nom du/de la salarie(e);sensible;NOM;1;0;Nom du/de la salarié(e);llm
+lieu et date de la demande;neutre;;1;0;Lieu et date de la demande :;revu
+societe;non_sensible;;1;0;Société;llm
+,le;neutre;;1;0;,le;revu
+monsieur;sensible;NOM;1;0;Monsieur;revu
+no de compte/depot;sensible;IBAN;1;0;Nº de compte/dépôt :;revu
+prenom(s)/nom(s)/raison sociale;sensible;NOM;1;0;Prénom(s)/nom(s)/raison sociale :;llm
+adresse effective du domicile/siege (preciser le pays);sensible;ADRESSE;1;0;Adresse effective du domicile/siège (préciser le pays) :;accord
+signature(s);neutre;;1;0;Signature(s):;llm
+> poste ouvert aux personnes handicapees;non_sensible;;1;0;> Poste ouvert aux personnes handicapées :;llm
+secteur d'activite;non_sensible;;1;0;Secteur d'activité :;llm
+intitule du poste;neutre;;1;0;Intitulé du poste :;llm
+reference;neutre;;1;0;Référence :;llm
+adresse email de reception des candidatures;non_sensible;;1;0;Adresse email de réception des candidatures :;revu
+ou adresse url directe de reponse (si option choisie);non_sensible;;1;0;ou adresse URL directe de réponse (si option choisie) :;revu
+adresse postale (facultatif);sensible;ADRESSE;1;0;Adresse postale (facultatif) :;accord
+marque du vehicule;non_sensible;;1;0;Marque du véhicule:;llm
+no de plaques;non_sensible;;1;0;Nº de plaques:;llm
+code postal/ville;sensible;CODE_POSTAL;1;0;Code Postal/Ville:;accord
+personne a contacter en cas d'urgence;sensible;NOM;1;0;Personne à contacter en cas d'urgence :;revu
+nom de l'ecole frequentee;non_sensible;;1;0;Nom de l'école fréquentée:;llm
+j'autorise mon enfant a regagner seul le domicile;non_sensible;;1;0;J'autorise mon enfant à regagner seul le domicile :;revu
+j'autorise mon enfant a participer a toutes activites & sorties (sans transport);non_sensible;;1;0;J'autorise mon enfant à participer à toutes activités & sorties (sans transport) :;llm
+j'autorise linguistic loustic a prendre toutes les mesures medicales necessaires en cas;non_sensible;;1;0;J'autorise Linguistic Loustic à prendre toutes les mesures médicales nécessaires en cas;llm
+j'autorise linguistic loustic a publier la photo de l'enfant (site web, publicite ... );non_sensible;;1;0;J'autorise Linguistic Loustic à publier la photo de l'enfant (site web, publicité ... ):;llm
+nom et prenom de l'enfant;sensible;NOM;1;0;Nom et prénom de l'enfant :;accord
+age et classe;neutre;;1;0;Age et classe :;llm
+nom du responsable legal;sensible;NOM;1;0;Nom du responsable legal :;llm
+telephone portable resp. legal 1;sensible;TELEPHONE;1;0;Téléphone portable resp. légal 1 :;accord
+telephone portable 2;sensible;TELEPHONE;1;0;Téléphone portable 2 :;accord
+cp/ville;sensible;VILLE;1;0;CP/Ville :;accord
+natel;sensible;TELEPHONE;1;0;Natel :;revu
+permis et validite;non_sensible;;1;0;Permis et validité :;llm
+lien familial;non_sensible;;1;0;Lien familial :;llm
+par courrier;non_sensible;;1;0;Par courrier :;llm
+par mail;sensible;EMAIL;1;0;Par mail :;revu
+poste occupe (emploi ou statut universitaire);neutre;;1;0;Poste occupé (emploi ou statut universitaire) :;llm
+telephone (professionnel/lieu d'etudes);sensible;TELEPHONE;1;0;Téléphone (professionnel/lieu d'études):;revu
+nom de l'institution ayant delivre le dernier diplome;non_sensible;;1;0;Nom de l'institution ayant délivré le dernier diplôme:;llm
+nom de l'universite ou de l'ecole;non_sensible;;1;0;Nom de l'université ou de l'école;llm
+titre ou diplome obtenu, ou statut actuel en tant qu'etudiant;non_sensible;;1;0;Titre ou diplôme obtenu, ou statut actuel en tant qu'étudiant;llm
+fonction et realisations;non_sensible;;1;0;Fonction et réalisations;revu
+courriel secondaire;sensible;EMAIL;1;0;Courriel secondaire:;revu
+telephone (domicile);sensible;TELEPHONE;1;0;Téléphone (domicile):;accord
+telephone (portable);sensible;TELEPHONE;1;0;Téléphone (portable):;accord
+adresse professionnelle ou du lieu d'etudes;sensible;ADRESSE;1;0;Adresse professionnelle ou du lieu d'études:;revu
+dernier diplome (doctorat, mastere, maitrise, licence, etc.) obtenu;non_sensible;;1;0;Dernier diplôme (doctorat, mastère, maîtrise, licence, etc.) obtenu:;llm
+date d'obtention du dernier diplome;neutre;;1;0;Date d'obtention du dernier diplôme:;revu
+adresse du site internet de l'institution ou le dernier diplome a ete obtenu;non_sensible;;1;0;Adresse du site Internet de l'institution où le dernier diplôme a été obtenu:;revu
+mentions, prix ou distinctions obtenus par le chercheur dans le cadre de son;non_sensible;;1;0;Mentions, prix ou distinctions obtenus par le chercheur dans le cadre de son;llm
+langues maitrisees et niveau;non_sensible;;1;0;Langues maîtrisees et niveau;llm
+actuellement;non_sensible;;1;0;actuellement;llm
+votre partenaire prefere (au besoin);non_sensible;;1;0;votre partenaire prefere (au besoin) :;llm
+4.1 nom 1;sensible;NOM;1;0;4.1 Nom 1 :;llm
+la region ou vous preferez enseigner;non_sensible;;1;0;la région où vous préférez enseigner :;llm
+4.2 nom 2;sensible;PRENOM;1;0;4.2 Nom 2 :;llm
+no de telephone _;sensible;TELEPHONE;1;0;Nº de téléphone : _;accord
+departement ou pays de naissance;neutre;;1;0;Département ou pays de naissance :;llm
+nom et qualite du prepose;sensible;NOM;1;0;Nom et qualité du préposé;revu
+adresse couriel;sensible;EMAIL;1;0;adresse couriel :;revu
+no isan;non_sensible;;1;0;Nº ISAN;llm
+plateforme de diffusion;non_sensible;;1;0;Plateforme de diffusion;llm
+type de projet;non_sensible;;1;0;Type de projet;llm
+oeuvre originale/adaptation;non_sensible;;1;0;Oeuvre originale/adaptation;llm
+auteur(s);sensible;NOM;1;0;Auteur(s);revu
+realisation;non_sensible;;1;0;Réalisation;llm
+producteur/-rice;sensible;NOM;1;0;Producteur/-rice;llm
+date de tournage prevue;neutre;;1;0;Date de tournage prévue;revu
+nom(s) et nationalite(s) co-producteur(s) prevus;sensible;NOM;1;0;Nom(s) et nationalité(s) co-producteur(s) prévus;revu
+2. statut du projet;non_sensible;;1;0;2. Statut du projet;llm
+version;non_sensible;;1;0;Version:;llm
+budget de developpement total;non_sensible;;1;0;Budget de développement total;llm
+budget de production total (developpement compris);non_sensible;;1;0;Budget de production total (développement compris);llm
+taux d'invalidite;non_sensible;;1;0;Taux d'invalidité :;llm
+date de delivrance;neutre;;1;0;Date de délivrance :;revu
+date d'expiration;neutre;;1;0;Date d'expiration :;revu
+pays ou departement;neutre;;1;0;Pays ou département;llm
+nombre d'enfant(s);neutre;;1;0;Nombre d'enfant(s);llm
+mesure de protection juridique;non_sensible;;1;0;MESURE DE PROTECTION JURIDIQUE;llm
+no d'immatriculation;neutre;;1;0;Nº d'immatriculation;revu
+adresse principale no;sensible;ADRESSE;1;0;Adresse principale : Nº :;revu
+tel. portable (2);sensible;TELEPHONE;1;0;Tél. portable (2) :;accord
+tel. personnel (2);sensible;TELEPHONE;1;0;Tél. personnel (2) :;accord
+e-mail personnel (2);sensible;EMAIL;1;0;E-mail personnel (2) :;accord
+voie;sensible;ADRESSE;1;0;Voie :;revu
+diplome obtenu (le cas echeant);non_sensible;;1;0;Diplôme obtenu (le cas échéant);llm
+no de reference wes;neutre;;1;0;Nº de Référence WES;llm
+au_;neutre;;1;0;au_;revu
+annee d'obtention (le cas echeant);neutre;;1;0;Année d'obtention (le cas échéant);revu
+carte d'identite de l'etudiant(e) ou numero d'inscription (le cas echeant);sensible;NUM_PIECE_ID;1;0;Carte d'identité de l'étudiant(e) ou numéro d'inscription (le cas échéant);revu
+signature du candidat;neutre;;1;0;Signature du candidat :;accord
+nom du responsable (veuillez ecrire en majuscules);sensible;NOM;1;0;Nom du responsable : (veuillez écrire en majuscules);revu
+cachet et signature du responsable;neutre;;1;0;Cachet et signature du responsable:;accord
+tel principal;sensible;TELEPHONE;1;0;Tel principal;accord
+statut juridique;non_sensible;;1;0;Statut juridique;llm
+type d'organisme;non_sensible;;1;0;Type d'organisme;llm
+territoire d'intervention de l'organisme;neutre;;1;0;Territoire d'intervention    de l'organisme;llm
+precisez le nom du territoire d'intervention;neutre;;1;0;Précisez le nom du territoire d'intervention;llm
+domaine d'action principal de l'organisme;non_sensible;;1;0;Domaine d'action principal de l'organisme;llm
+capacite annuelle d'arbres plantes;non_sensible;;1;0;Capacité annuelle d'arbres plantés;llm
+nom du responsable;sensible;NOM;1;0;Nom du responsable;llm
+nom du service intervenant a domicile;non_sensible;;1;0;Nom du service intervenant à domicile :;revu
+personne a prevenir en cas d'urgence;sensible;NOM;1;0;Personne à prévenir en cas d'urgence :;revu
+telephone (s);sensible;TELEPHONE;1;0;Téléphone (s) :;accord
+tel domicile;sensible;TELEPHONE;1;0;Tél domicile;accord
+tel professionnel;sensible;TELEPHONE;1;0;Tél professionnel;accord
+tel portable;sensible;TELEPHONE;1;0;Tél portable :;accord
+1. nom du candidat;sensible;NOM;1;0;1. Nom du candidat;llm
+3. adresse postale du siege de l'association/du candidat;sensible;ADRESSE;1;0;3. Adresse postale du siège de l'association/du candidat;accord
+4. date de creation de l'association (le cas echeant);neutre;;1;0;4. Date de création de l'association (le cas échéant);revu
+pour l'annee 2020;non_sensible;;1;0;Pour l'année 2020 :;llm
+pour l'annee 2019;non_sensible;;1;0;Pour l'année 2019 :;llm
+pour l'annee 2018;non_sensible;;1;0;Pour l'année 2018 :;llm
+6. nombre de salaries / benevoles;non_sensible;;1;0;6. Nombre de salariés / bénévoles;llm
+7. description de l'association (objectifs, missions, valeurs) ou de l'activite du candidat;non_sensible;;1;0;7. Description de l'association (objectifs, missions, valeurs) ou de l'activité du candidat;llm
+point de ramassage «nom du quartier ou de l'arret>;neutre;;1;0;Point de ramassage «Nom du quartier ou de l'arrêt>;revu
+e.mail1;sensible;EMAIL;1;0;E.mail1*;llm
+garde alternee ?;non_sensible;;1;0;Garde alternée ?;llm
+geme;non_sensible;;1;0;Geme;llm
+cpa/dima;non_sensible;;1;0;CPA/DIMA;llm
+5eme;non_sensible;;1;0;5ème;llm
+4e ens agri;non_sensible;;1;0;4e ENS AGRI;llm
+4eme;non_sensible;;1;0;4eme;llm
+3e ens agri;non_sensible;;1;0;3e ENS AGRI;llm
+3eme;non_sensible;;1;0;3ème;llm
+cap;non_sensible;;1;0;CAP;llm
+segpa;non_sensible;;1;0;SEGPA;llm
+3e prepa metier;non_sensible;;1;0;3e Prépa Métier;llm
+milds;non_sensible;;1;0;MILDS;llm
+contrat remunere d'apprentissage ?;non_sensible;;1;0;Contrat rémunéré d'apprentissage ?;llm
+telephone1;sensible;TELEPHONE;1;0;Téléphone1 *;llm
+telephone 2;sensible;TELEPHONE;1;0;Téléphone 2*;accord
+(prenom, nom),;sensible;NOM;1;0;(Prénom, nom),;revu
+(adresse),;sensible;ADRESSE;1;0;(Adresse),;accord
+contrat no;neutre;;1;0;Contrat nº :;llm
+(adresse);sensible;ADRESSE;1;0;(Adresse);accord
+(prenom et nom);sensible;NOM;1;0;(Prénom et nom);revu
+(signature);neutre;;1;0;(Signature).;accord
+(telephone),;sensible;TELEPHONE;1;0;(Téléphone),;accord
+a l'attention de (nom du preteur),;non_sensible;;1;0;À l'attention de (nom du prêteur),;llm
+scolarite et formation en cinema (incluant les stages, s'il y a lieu);non_sensible;;1;0;Scolarité et formation en cinéma (incluant les stages, s'il y a lieu) :;llm
+"experience en realisation documentaire (titres et durees des productions; annee de production; fonction exercee par le/la candidat/e dans la production; appartenance a un groupe de production independante)";non_sensible;;1;0;"Expérience en réalisation documentaire (titres et durées des productions; année de production; fonction exercée par le/la candidat/e dans la production; appartenance à un groupe de production indépendante) :";revu
+etes-vous membre d'un groupe ou association en cinema ou video? precisez lequel;non_sensible;;1;0;Êtes-vous membre d'un groupe ou association en cinéma ou vidéo? Précisez lequel :;llm
+autres langues parlees et ecrites;neutre;;1;0;Autres langues parlées et écrites :;llm
+citoyennete;neutre;;1;0;Citoyenneté :;llm
+nom du realisateur/trice;sensible;NOM;1;0;Nom du réalisateur/trice :;llm
+titre du projet documentaire;non_sensible;;1;0;TITRE DU PROJET DOCUMENTAIRE :;llm
+npa, ville;sensible;VILLE;1;0;NPA, ville :;accord
+date et signature du demandeur-euse;neutre;;1;0;Date et signature du demandeur-euse;revu
+date et signature du-de la directeur-trice du mas edd-bat;neutre;;1;0;Date et signature du-de la Directeur-trice du MAS EDD-BAT;revu
+date d'entree dans l'administration;neutre;;1;0;DATE D'ENTRÉE DANS L'ADMINISTRATION :;revu
+poste occupe;neutre;;1;0;POSTE OCCUPÉ :;llm
+nom et prenom des parents;sensible;NOM;1;0;Nom et prénom des parents;accord
+nom et prenom de l'enfant/des enfants;sensible;NOM;1;0;Nom et prénom de l'enfant/des enfants;accord
+contact (en cas de question);sensible;TELEPHONE;1;0;Contact (en cas de question);llm
+taille de la famille 1;non_sensible;;1;0;Taille de la famille 1;llm
+nom de famille et prenoms du pere;sensible;NOM;1;0;NOM de famille et PRENOMS du père :;accord
+nom de famille et prenoms de la mere;sensible;NOM;1;0;NOM de famille et PRENOMS de la mère :;accord
+autre nationalite;neutre;;1;0;Autre NATIONALITE :;accord
+ile-de-france;neutre;;1;0;Ile-de-France :;revu
+nom et prenom de l'accompagnateur majeur;sensible;NOM;1;0;Nom et prénom de l'accompagnateur majeur : .;accord
+date de naissance (les mineurs doivent etre accompagnes);sensible;DATE_NAISSANCE;1;0;Date de naissance (les mineurs doivent être accompagnés) :;accord
+heure exacte de naissance;non_sensible;;1;0;Heure exacte de naissance :;llm
+telephone de la personne a prevenir en cas d'accident;sensible;TELEPHONE;1;0;Téléphone de la personne à prévenir en cas d'accident;accord
+heure(s), jour(s) d'appel preferentiel(s);non_sensible;;1;0;Heure(s), jour(s) d'appel préférentiel(s) :;llm
+signature du demandeur,;neutre;;1;0;Signature du demandeur,;accord
+depose a la commune de;sensible;VILLE;1;0;Déposé à la commune de;revu
+domicilie(e) a;sensible;VILLE;1;0;Domicilié(e) à :;revu
+ne(e) a;sensible;LIEU_NAISSANCE;1;0;Né(e) à:;revu
+tel. (domicile);sensible;TELEPHONE;1;0;TEL. (DOMICILE);accord
+tel. (travail);sensible;TELEPHONE;1;0;TEL. (TRAVAIL);accord
+tel. cell;sensible;TELEPHONE;1;0;TEL. CELL.;accord
+autre courriel;sensible;EMAIL;1;0;AUTRE COURRIEL;revu
+langue de correction (maitrise exigee);non_sensible;;1;0;Langue de correction (maîtrise exigée):;llm
+printemps juillet 2020;non_sensible;;1;0;Printemps Juillet 2020;llm
+experience en formation ou en correction;non_sensible;;1;0;Expérience en formation ou en correction;llm
+nom d'exercice;sensible;NOM;1;0;Nom d'exercice ** :;llm
+profession du conjoint;neutre;;1;0;Profession du conjoint : ...;accord
+date de retraite liberale;neutre;;1;0;Date de retraite libérale :;revu
+4. langues parlees (en plus du francais);non_sensible;;1;0;4. LANGUES PARLEES (En plus du français);llm
+numero rpps;neutre;;1;0;Numéro RPPS :;revu
+numero departemental;neutre;;1;0;Numéro départemental :;llm
+date de 1ere inscription a l'ordre;neutre;;1;0;Date de 1ère inscription à l'Ordre :;revu
+conseil departemental;non_sensible;;1;0;Conseil départemental :;llm
+prenom d'exercice;sensible;PRENOM;1;0;Prénom d'exercice *** :;accord
+prenom de naissance;sensible;PRENOM;1;0;Prénom de naissance : .;accord
+nombre et date de naissance des enfants;sensible;DATE_NAISSANCE;1;0;Nombre et date de naissance des enfants : .;accord
+date de retraite salariee;neutre;;1;0;Date de retraite salariée :;revu
+date de retraite hospitaliere;neutre;;1;0;Date de retraite hospitalière :;revu
+position;non_sensible;;0;1;Position :;revu
+pour ou au nom de (veuillez apposer le sceau/ tampon de la societe qui presente la demande au nom d'une organisation);non_sensible;;0;1;Pour ou au nom de :(Veuillez apposer le sceau/ tampon de la société qui présente la demande au nom d'une organisation);llm
+date et lieu;neutre;;0;1;Date et lieu :;revu
+adresse/rue;sensible;ADRESSE;0;1;Adresse/Rue;accord
+domaine d'etudes;non_sensible;;0;1;DOMAINE D'ETUDES :;llm
+annee d'etudes (au moment du sejour);non_sensible;;0;1;ANNEE D'ETUDES (au moment du séjour) :;llm
+nom de la banque;non_sensible;;0;1;Nom de la Banque :;llm
+code iban;sensible;IBAN;0;1;Code IBAN :;accord
+code bic;non_sensible;;0;1;Code BIC :;llm
+no de client;neutre;;0;1;Nº de client :;llm
+adresse de correspondance;sensible;ADRESSE;0;1;Adresse de correspondance;accord
+siege social du cabinet / principal etablissement de la societe autonome;non_sensible;;0;1;Siège social du cabinet / Principal établissement de la société autonome;llm
+principal etablissement au quebec;non_sensible;;0;1;Principal établissement au Québec;llm
+no d'inscription;neutre;;0;1;Nº d'inscription :;revu
+no de reference;neutre;;0;1;Nº de référence :;revu
+sans frais;sensible;TELEPHONE;0;1;Sans frais :;llm
+quebec;sensible;TELEPHONE;0;1;Québec :;llm
+montreal;sensible;TELEPHONE;0;1;Montréal :;llm
+adresse en france;sensible;ADRESSE;0;1;Adresse en France :;accord
+no d'immatriculation (1);neutre;;0;1;Nº d'immatriculation (1) :;revu
+lien avec la personne assuree;neutre;;0;1;Lien avec la personne assurée;llm
+religion;neutre;;0;1;Religion :;revu
+adresse (domicile legal);sensible;ADRESSE;0;1;Adresse (domicile légal) :;accord
+langues parlees;non_sensible;;0;1;Langues parlées :;llm
+filiation de;sensible;NOM;0;1;Filiation de :;llm
+commune d'origine;sensible;VILLE;0;1;Commune d'origine :;revu
+domicilie(e) dans le canton depuis (annee);neutre;;0;1;Domicilié(e) dans le canton depuis (année) :;revu
+assurance-maladie;non_sensible;;0;1;Assurance-maladie :;llm
+derniere profession;neutre;;0;1;Dernière profession :;accord
+nom du fichier;non_sensible;;0;1;Nom du fichier:;llm
+loisirs;non_sensible;;0;1;Loisirs :;llm
+no d'assure;neutre;;0;1;Nº d'assuré :;revu
+code;non_sensible;;0;1;Code :;llm
+revision;non_sensible;;0;1;Révision :;llm
+auteur;non_sensible;;0;1;Auteur :;llm
+liberation;non_sensible;;0;1;Libération :;revu
+page;non_sensible;;0;1;Page :;llm
+no de telephone de l'institution financiere __;non_sensible;;0;1;No de téléphone de l'institution financière : __;revu
+no de transit;non_sensible;;0;1;No de transit :;revu
+no de folio;sensible;IBAN;0;1;No de folio :;revu
+date du prelevement (a chaque mois);neutre;;0;1;Date du prélèvement (à chaque mois) :;revu
+nom du fonds a souscrire;non_sensible;;0;1;Nom du fonds à souscrire :;llm
+donateur;sensible;NOM;0;1;Donateur;llm
+representant de la fcgq;sensible;NOM;0;1;Représentant de la FCGQ;llm
+nom du/de la donateur (trice);sensible;NOM;0;1;Nom du/de la donateur (trice) :;revu
+ville/prov;sensible;VILLE;0;1;Ville/Prov. :;revu
+(travail);sensible;TELEPHONE;0;1;(travail) :;llm
+telephone (residence);sensible;TELEPHONE;0;1;Téléphone (résidence) :;accord
+date de debut des prelevements (jour/mois/annee);neutre;;0;1;Date de début des prélèvements (jour/mois/année) :;revu
+montant a prelever mensuellement;non_sensible;;0;1;Montant à prélever mensuellement :;llm
+nom complet de l'institution financiere;non_sensible;;0;1;Nom complet de l'institution financière :;llm
+vos coordonnees;sensible;ADRESSE;0;1;Vos coordonnées;revu
+votre adresses;sensible;ADRESSE;0;1;Votre adresses;llm
+ville,;sensible;VILLE;0;1;Ville,;revu
+prenom et nom;sensible;NOM;0;1;Prénom et Nom;revu
+nom de votre employeur;non_sensible;;0;1;Nom de votre employeur;revu
+nom de l'association;non_sensible;;0;1;NOM DE L'ASSOCIATION;llm
+adresse (siege social);non_sensible;;0;1;Adresse (siège social);revu
+nom du president ou du responsable;sensible;NOM;0;1;Nom du Président ou du Responsable;llm
+no siren ou siret;non_sensible;;0;1;Nº SIREN ou SIRET;llm
+ou no enregistrement a la prefecture ou sous prefecture;non_sensible;;0;1;ou Nº enregistrement à la préfecture ou sous préfecture;llm
+note et/ou mention;non_sensible;;0;1;Note et/ou mention;llm
+date de la soutenance;neutre;;0;1;Date de la soutenance;revu
+adresse personnelle;sensible;ADRESSE;0;1;Adresse personnelle;accord
+courriel _;sensible;EMAIL;0;1;Courriel : _;accord
+votre folio a la caisse de maskinonge;neutre;;0;1;Votre folio à la Caisse de Maskinongé :;llm
+votre age;neutre;;0;1;Votre âge :;llm
+date du debut des cours (jour, mois, an);neutre;;0;1;Date du début des cours :(jour, mois, an);revu
+placement (niveau scolaire);non_sensible;;0;1;Placement : (niveau scolaire);llm
+niveau scolaire en cours ou termine;non_sensible;;0;1;Niveau scolaire en cours ou terminé :;llm
+derniere ecole frequentee;non_sensible;;0;1;Dernière école fréquentée;revu
+langue maternelle (1re langue parlee);neutre;;0;1;Langue maternelle : (1re langue parlée);llm
+adresse de l'ecole;non_sensible;;0;1;Adresse de l'école :;revu
+est-ce que l'eleve recoit des services specialises?;non_sensible;;0;1;Est-ce que l'élève reçoit des services spécialisés?;llm
+an;non_sensible;;0;1;an;llm
+langue parlee au foyer;neutre;;0;1;Langue parlée au foyer :;llm
+afin d'aider la cslf dans sa strategie de promotion et de recrutement, voulez-vous repondre aux questions suivantes;non_sensible;;0;1;Afin d'aider la CSLF dans sa stratégie de promotion et de recrutement, voulez-vous répondre aux questions suivantes :;llm
+nom d'epouse;sensible;NOM;0;1;NOM D'EPOUSE :;llm
+chez;sensible;NOM;0;1;CHEZ : ..;revu
+batiment;non_sensible;;0;1;BATIMENT :;llm
+valable du;neutre;;0;1;VALABLE DU :;revu
+date d'entree en france;neutre;;0;1;DATE D'ENTREE EN France :;revu
+{adresse};sensible;ADRESSE;0;1;{Adresse};llm
+ma cotisation annuelle (de 5€);non_sensible;;0;1;Ma cotisation annuelle (de 5€) :;llm
+la pouponniere pour un montant de;non_sensible;;0;1;La pouponnière pour un montant de :;llm
+parrainage individuel pour un montant de;non_sensible;;0;1;Parrainage Individuel pour un montant de :;llm
+autres (soins medicaux, ... ) pour un montant de;non_sensible;;0;1;Autres (soins médicaux, ... ) pour un montant de :;llm
+j'envoie mon versement total de;non_sensible;;0;1;J'envoie mon versement total de :;llm
+{nom de l'organisation };non_sensible;;0;1;{Nom de l'organisation };llm
+cellule familiale;neutre;;0;1;Cellule familiale :;llm
+· sexe;neutre;;0;1;· SEXE;accord
+· batiment/appartement;non_sensible;;0;1;· BÂTIMENT/APPARTEMENT;llm
+· commune;sensible;VILLE;0;1;· COMMUNE;revu
+□ecole maternelle/primaire;non_sensible;;0;1;□École maternelle/primaire;llm
+section particuliere;non_sensible;;0;1;Section particulière :;revu
+2nde - enseignement(s) optionnel(s);non_sensible;;0;1;2nde - enseignement(s) optionnel(s);llm
+1e /tle - specialite (s);non_sensible;;0;1;1e /Tle - Spécialité (s);llm
+tle - specificite;non_sensible;;0;1;Tle - Spécificité;llm
+lycee professionnel;non_sensible;;0;1;Lycée professionnel;llm
+point de montee;neutre;;0;1;Point de montée;revu
+point de descente;neutre;;0;1;Point de descente;revu
+ligne;non_sensible;;0;1;Ligne;llm
+je soussigne(e),;sensible;PRENOM;0;1;Je soussigné(e),;llm
+· code postal;sensible;CODE_POSTAL;0;1;· CODE POSTAL;accord
+· date de naissance;sensible;DATE_NAISSANCE;0;1;· DATE DE NAISSANCE;accord
+lycee general ou technologique;non_sensible;;0;1;Lycée général ou technologique;llm
+"prenom """;sensible;PRENOM;0;1;"Prénom """;accord
+no de mobile;sensible;TELEPHONE;0;1;Nº de mobile;accord
+fonction actuelle;neutre;;0;1;Fonction actuelle;accord
+type de poste recherche;non_sensible;;0;1;Type de poste recherché *;llm
+lieu(x) du poste recherche;non_sensible;;0;1;Lieu(x) du poste recherché *;llm
+conformement a la loi « informatique et libertes » du 6 janvier 1978 vous disposez d'un droit d'acces de modification, de rectification et de suppression des donnees vous concemant. pour toute demande, adressez-vous a;non_sensible;;0;1;Conformément à la Loi « Informatique et Libertés » du 6 janvier 1978 vous disposez d'un droit d'accès de modification, de rectification et de suppression des données vous concemant. Pour toute demande, adressez-vous à :;llm
+mel;sensible;EMAIL;0;1;Mel *;llm
+preciser ici le nombre d'enfants de la famille inscrits aux transports scolaires de la region nouvelle-aquitaine ........... puis completer la partie informations pour les familles au verso;non_sensible;;0;1;Préciser ici le nombre d'enfants de la famille inscrits aux transports scolaires de la Région Nouvelle-Aquitaine : ........... puis compléter la partie Informations pour les familles au verso.;llm
+garde alternee;non_sensible;;0;1;Garde alternée :;llm
+representant legal no1;neutre;;0;1;REPRÉSENTANT LÉGAL Nº1;llm
+courriel';sensible;EMAIL;0;1;Courriel' :;llm
+etablissement scolaire;non_sensible;;0;1;Établissement scolaire;llm
+maternelle;non_sensible;;0;1;Maternelle :;llm
+elementaire;non_sensible;;0;1;Élémentaire :;llm
+autre;non_sensible;;0;1;Autre :;llm
+lv2;non_sensible;;0;1;LV2:;llm
+lv1;non_sensible;;0;1;LV1:;llm
+intitule;non_sensible;;0;1;Intitulé :;llm
+prix (ht);non_sensible;;0;1;Prix (HT) :;llm
+adresse de convocation si differente;sensible;ADRESSE;0;1;Adresse de convocation si différente :;accord
+adresse si differente de l'etablissement;sensible;ADRESSE;0;1;Adresse si différente de l'établissement :;accord
+code formation isit;non_sensible;;0;1;Code formation ISIT:;llm
+no siret;non_sensible;;0;1;Nº Siret;llm
+code ape/naf;non_sensible;;0;1;Code APE/NAF :;llm
+personnes a charge;neutre;;0;1;Personnes à charge;llm
+langue;non_sensible;;0;1;Langue :;llm
+telefax;sensible;TELEPHONE;0;1;Téléfax :;llm
+prenom du demandeur;sensible;PRENOM;0;1;Prénom du demandeur* :;accord
+mode d'inscription;non_sensible;;0;1;Mode d'inscription :;llm
+nom et fonction du contact referent;sensible;NOM;0;1;Nom et fonction du contact référent :;revu
+club;non_sensible;;0;1;Club :;llm
+adresse (# et rue, ville, province);sensible;ADRESSE;0;1;Adresse :(# et rue, ville, province);revu
+numero pnce si c'est votre premier cours un numero pnce vous sera remis suite a votre certification;neutre;;0;1;Numéro PNCE :* Si c'est votre premier cours un numéro PNCE vous sera remis suite à votre certification;revu
+monitrice;sensible;NOM;0;1;Monitrice;revu
+introduction a;non_sensible;;0;1;Introduction A;llm
+introduction b;non_sensible;;0;1;Introduction B;llm
+developpement;non_sensible;;0;1;Développement;llm
+lieu de la formation;non_sensible;;0;1;Lieu de la formation :;llm
+numero etudiant sorbonne universite;neutre;;0;1;Numéro Etudiant Sorbonne Université :;llm
+prenom 1;sensible;PRENOM;0;1;Prénom 1 : ... ..;accord
+no identifiant national etudiant (ine ou bea);neutre;;0;1;Nº Identifiant National Étudiant (INE ou BEA) :;llm
+si vous etes en situation de handicap, indiquez lequel;neutre;;0;1;Si vous êtes en situation de handicap, indiquez lequel :;revu
+prenom 2;sensible;PRENOM;0;1;Prénom 2 : .;accord
+4-□ couple avec enfants nombre d'enfants;neutre;;0;1;4-□ Couple avec enfants Nombre d'enfants :;llm
+arrondissement de naissance (paris, lyon et marseille);sensible;LIEU_NAISSANCE;0;1;Arrondissement de naissance (Paris, Lyon et Marseille) :;revu
+pour le ou la candidat-e;neutre;;0;1;Pour le ou la candidat-e;llm
+informations sur le ou la representant-e legal-e;neutre;;0;1;Informations sur le ou la représentant-e légal-e :;llm
+permis;neutre;;0;1;Permis :;llm
+no du permis de sejour;sensible;NUM_PIECE_ID;0;1;No du permis de séjour :;llm
+je suis ouvert-e a faire mon apprentissage dans la langue partenaire;non_sensible;;0;1;Je suis ouvert-e à faire mon apprentissage dans la langue partenaire :;llm
+titre (mr, mme);neutre;;0;1;Titre* (Mr, Mme);llm
+organisation;non_sensible;;0;1;Organisation*;llm
+- nombre de vehicule(s);non_sensible;;0;1;- Nombre de véhicule(s) :;llm
+nombre d'habitant(s) dans le foyer;non_sensible;;0;1;Nombre d'habitant(s) dans le foyer :;llm
+fait le;neutre;;0;1;Fait le:;revu
+domicile rue;sensible;ADRESSE;0;1;DOMICILE : RUE;accord
+no gsm;sensible;TELEPHONE;0;1;Nº GSM;llm
+par courriel;sensible;EMAIL;0;1;Par courriel :;accord
+tel. / gsm;sensible;TELEPHONE;0;1;TÉL. / GSM :;accord
+@ mail;sensible;EMAIL;0;1;@ MAIL :.;accord
+si oui, beneficiez-vous;non_sensible;;0;1;SI OUI, BÉNÉFICIEZ-VOUS :;llm
+permis de conduire de type;non_sensible;;0;1;PERMIS DE CONDUIRE DE TYPE;llm
+etes-vous actuellement inscrit comme demandeur d'emploi ?;non_sensible;;0;1;ÊTES-VOUS ACTUELLEMENT INSCRIT COMME DEMANDEUR D'EMPLOI ?;llm
+possedez-vous un numero awiph ?;non_sensible;;0;1;POSSÉDEZ-VOUS UN NUMÉRO AWIPH ?;llm
+travaillez-vous actuellement ?;non_sensible;;0;1;TRAVAILLEZ-VOUS ACTUELLEMENT ?;llm
+denomination sociale;non_sensible;;0;1;Dénomination sociale :;llm
+part (%);non_sensible;;0;1;Part (%);llm
+student no. no matricule;neutre;;0;1;STUDENT NO. Nº MATRICULE;llm
+family name / given names / mr. mrs. ms;sensible;NOM;0;1;FAMILY NAME / GIVEN NAMES / MR. MRS. MS;llm
+date of birth date de naissance;sensible;DATE_NAISSANCE;0;1;DATE OF BIRTH DATE DE NAISSANCE;accord
+canadian social insurance no. no d'assurance sociale canadien;sensible;NIR;0;1;CANADIAN SOCIAL INSURANCE NO. Nº D'ASSURANCE SOCIALE CANADIEN;llm
+street number, street name / no rue, rue;sensible;ADRESSE;0;1;STREET NUMBER, STREET NAME / Nº RUE, RUE;accord
+city / ville;sensible;VILLE;0;1;CITY / VILLE;accord
+province / etat / pays;neutre;;0;1;PROVINCE / ÉTAT / PAYS;llm
+postal code / code postal;sensible;CODE_POSTAL;0;1;POSTAL CODE / CODE POSTAL;accord
+country of citizenship citoyennete;neutre;;0;1;COUNTRY OF CITIZENSHIP CITOYENNETÉ;llm
+e-mail address courriel;sensible;EMAIL;0;1;E-MAIL ADDRESS COURRIEL;accord
+employer employeur;non_sensible;;0;1;EMPLOYER EMPLOYEUR;llm
+crn;neutre;;0;1;CRN*;revu
+section;non_sensible;;0;1;Section;llm
+nom et prenom ou raison sociale;sensible;NOM;0;1;Nom et prénom ou raison sociale: .;accord
+lieu d'activite;non_sensible;;0;1;Lieu d'activité :;llm
+domicile fiscal ou siege social;sensible;ADRESSE;0;1;Domicile fiscal ou siège social :;revu
+- preciser l'objet;non_sensible;;0;1;- préciser l'objet :;llm
+date de debut d'activite;neutre;;0;1;Date de début d'activité :;revu
+no du registre de commerce (rc);non_sensible;;0;1;Nº du Registre de commerce (RC) :;llm
+ville du rc;non_sensible;;0;1;ville du RC:;revu
+c n i ou carte de sejour no;sensible;NUM_PIECE_ID;0;1;C N I ou carte de séjour nº :;llm
+no d'identification a la tp;sensible;NUM_FISCAL;0;1;Nº d'identification à la TP :;llm
+telephone fixe -;sensible;TELEPHONE;0;1;Téléphone fixe :-;accord
+intitule du baccalaureat (ou equivalent) obtenu;non_sensible;;0;1;Intitulé du baccalauréat (ou équivalent) obtenu :;llm
+academie de;non_sensible;;0;1;Académie de :;revu
+diplome prepare ou obtenu;non_sensible;;0;1;Diplôme préparé ou obtenu;llm
+date de la commission;neutre;;0;1;DATE DE LA COMMISSION :;revu
+departement ou pays;neutre;;0;1;Département ou pays :;revu
+serie;non_sensible;;0;1;Série :;llm
+code postal + commune;sensible;CODE_POSTAL;0;1;Code postal + Commune:;revu
+prenom __;sensible;PRENOM;0;1;Prénom : __;accord
+numero du registre national;sensible;NIR;0;1;Numéro du Registre national :;revu
+annee scolaire (ex. 2017-2018);non_sensible;;0;1;Année scolaire (ex. 2017-2018);llm
+annee de formation;non_sensible;;0;1;Année de formation;llm
+a1 ou a2 ?;non_sensible;;0;1;A1 ou A2 ?;llm
+nom et adresse de l'institution;non_sensible;;0;1;Nom et adresse de l'institution;revu
+type de contrat (determine ou indetermine, de remplacement ,... );non_sensible;;0;1;Type de contrat (déterminé ou indéterminé, de remplacement ,... );llm
+date de debut du contrat;neutre;;0;1;Date de début du contrat;revu
+date de fin du contrat;neutre;;0;1;Date de fin du contrat;revu
+nr;neutre;;0;1;Nr .:;revu
+avez-vous deja pris part aux tests de selection que vous avez reussis mais vous n'avez pas ete retenu pour le projet ?;non_sensible;;0;1;Avez-vous déjà pris part aux tests de sélection que vous avez réussis mais vous n'avez pas été retenu pour le projet ?;llm
+si oui, voulez-vous repasser le test 2 (test de motivation et de personnalite) ? (dernier score obtenu est maintenu)?;non_sensible;;0;1;Si oui, voulez-vous repasser le test 2 (test de motivation et de personnalité) ? (dernier score obtenu est maintenu)?;llm
+annee de participation aux tests de selection;non_sensible;;0;1;Année de participation aux tests de sélection :;llm
+date ultime d'inscription;neutre;;0;1;DATE ULTIME D'INSCRIPTION :;revu
+nom et prenom de l'eleve;sensible;NOM;0;1;Nom et prénom de l'élève;accord
+nom et prenom du maitre de classe;sensible;NOM;0;1;Nom et prénom du maître de classe;accord
+motifs;non_sensible;;0;1;Motifs :;revu
+nom du cours;non_sensible;;0;1;Nom du cours;llm
+nom de l'enseignant;sensible;NOM;0;1;Nom de l'enseignant;llm
+signature de l'eleve ou de son repondant;neutre;;0;1;Signature de l'élève ou de son répondant.;accord
+signature du maitre de classe;neutre;;0;1;Signature du maître de classe;accord
+section et annee;non_sensible;;0;1;Section et année;llm
+heure;non_sensible;;0;1;Heure;llm
+personne qui demande les prestations familiales et qui est responsable du dossier;neutre;;0;1;Personne qui demande les prestations familiales et qui est responsable du dossier;llm
+le pays;neutre;;0;1;le pays :;llm
+>conjoint(e), concubin(e) ou pacse(e);neutre;;0;1;>Conjoint(e), concubin(e) ou pacsé(e);llm
+date d'entree en france s'il residait a l'etranger;neutre;;0;1;Date d'entrée en France s'il résidait à l'étranger :;revu
+date d'entree en france si vous residiez a l'etranger;neutre;;0;1;Date d'entrée en France si vous résidiez à l'étranger :;revu
+votre adresse complete;sensible;ADRESSE;0;1;Votre adresse complète :;accord
+numeros de telephone - domicile;sensible;TELEPHONE;0;1;Numéros de téléphone - Domicile :;accord
+autre (travail ou portable);sensible;TELEPHONE;0;1;Autre (travail ou portable) :;accord
+depuis quelle date residez-vous a cette adresse ?;neutre;;0;1;Depuis quelle date résidez-vous à cette adresse ? :;revu
+depuis quelle date;neutre;;0;1;depuis quelle date :;revu
+, effectifs;non_sensible;;0;1;, Effectifs :;llm
+nom du responsable (signataire);sensible;NOM;0;1;Nom du Responsable (signataire) :;revu
+duree de l'experience dans la fonction;non_sensible;;0;1;Durée de l'expérience dans la fonction :;revu
+dispositif de formation;non_sensible;;0;1;Dispositif de Formation :;llm
+signature du participant;neutre;;0;1;Signature du Participant;revu
+acceptez-vous les horaires variables et les week-ends ?;non_sensible;;0;1;Acceptez-vous les horaires variables et les week-ends ?;llm
+avez-vous un permis de conduire ?;non_sensible;;0;1;Avez-vous un permis de conduire ?;llm
+disposez-vous d'une voiture ?;non_sensible;;0;1;Disposez-vous d'une voiture ?;llm
+•ma candidature est spontanee;non_sensible;;0;1;•Ma candidature est spontanée :;llm
+travail - chomage - etude - autre;non_sensible;;0;1;Travail - Chômage - Etude - Autre :;llm
+quel regime horaire recherchez-vous ?;non_sensible;;0;1;Quel régime horaire recherchez-vous ?;llm
+faculte;non_sensible;;0;1;Faculté :;llm
+departement/service;non_sensible;;0;1;Département/service :;llm
+nom et prenom du promoteur dans l'universite d'origine;sensible;NOM;0;1;Nom et prénom du promoteur dans l'université d'origine :;accord
+nom de famille (en lettres capitales) (nom de jeune fille pour les femmes mariees);sensible;NOM;0;1;Nom de famille (en lettres capitales) :(Nom de jeune fille pour les femmes mariées);accord
+nom et prenom du promoteur de these a l'ulb;sensible;NOM;0;1;Nom et prénom du promoteur de thèse à l'ULB :;accord
+institution universitaire d'origine;non_sensible;;0;1;Institution universitaire d'origine:;llm
+mere nom, prenom;sensible;NOM;0;1;Mère : Nom, Prénom :;accord
+email -;sensible;EMAIL;0;1;Email :-;accord
+fixe ---;sensible;TELEPHONE;0;1;Fixe :---;llm
+portable -;sensible;TELEPHONE;0;1;Portable : -;accord
+no de telephone du travail -;sensible;TELEPHONE;0;1;Nº de téléphone du travail : -;accord
+pere nom, prenom;sensible;NOM;0;1;Père : Nom, Prénom :;accord
+profession du pere;neutre;;0;1;Profession du père :;accord
+no de telephone du travail;sensible;TELEPHONE;0;1;Nº de téléphone du travail :;accord
+profession de la mere;neutre;;0;1;Profession de la mère :;accord
+nom (nom de jeune fille pour les femmes mariees);sensible;NOM;0;1;NOM (nom de jeune fille pour les femmes mariées) :;llm
+adresse rue;sensible;ADRESSE;0;1;ADRESSE : rue :;accord
+n;non_sensible;;0;1;n :;llm
+numero de g.s.m;sensible;TELEPHONE;0;1;NUMERO DE G.S.M. :;llm
+etat-civil;neutre;;0;1;ETAT-CIVIL :;llm
+nom - prenoms du conjoint (le cas echeant);sensible;NOM;0;1;NOM - PRENOMS DU CONJOINT (le cas échéant) :;llm
+nombre de personnes a charge enfants;non_sensible;;0;1;NOMBRE DE PERSONNES A CHARGE : ENFANTS :;llm
+autres;non_sensible;;0;1;AUTRES :;llm
+remarques importantes la candidature redigee sur le formulaire adequat, devra parvenir a monsieur le depute-bourgmestre - administration communale, grand-place 5060 sambreville, pour le 9 octobre 2020 au plus tard, soit sous pli recommande depose a la poste le cachet postal faisant foi, soit depose au service du personnel de l'administration communale de sambreville contre accuse de reception avant 12 heures, soit expedie via courrier electronique a l'adresse suivante;non_sensible;;0;1;REMARQUES IMPORTANTES : La candidature rédigée sur le formulaire adéquat, devra parvenir à Monsieur le Député-Bourgmestre - Administration communale, Grand-Place 5060 SAMBREVILLE, pour le 9 octobre 2020 au plus tard, soit sous pli recommandé déposé à la poste le cachet postal faisant foi, soit déposé au Service du Personnel de l'Administration communale de SAMBREVILLE contre accusé de réception avant 12 heures, soit expédié via courrier électronique à l'adresse suivante :;llm
+signature du (de la) candidat(e);neutre;;0;1;Signature du (de la) candidat(e).;accord
+no postal;sensible;CODE_POSTAL;0;1;Nº postal :;revu
+h/f;neutre;;0;1;.H/F ...........;llm
+responsable legal de;sensible;NOM;0;1;responsable légal de;revu
+adresse mail _;sensible;EMAIL;0;1;Adresse mail :_;accord
+signature du responsable legal;neutre;;0;1;Signature du responsable légal :;revu
+signature du jeune;neutre;;0;1;Signature du jeune :;revu
+je soussigne (e) madame/monsieur;sensible;NOM;0;1;Je soussigné (e) Madame/Monsieur :;revu
+portable _;sensible;TELEPHONE;0;1;Portable : _;accord
+numero de la carte;neutre;;0;1;Numéro de la carte :;revu
+date de l'inscription;neutre;;0;1;Date de l'inscription :;revu
+numero et rue;sensible;ADRESSE;0;1;NUMÉRO ET RUE;accord
+lien;neutre;;0;1;LIEN;revu
+5;non_sensible;;0;1;5;llm
+6;non_sensible;;0;1;6;llm
+7;non_sensible;;0;1;7;llm
+numero etudiant;non_sensible;;0;1;NUMÉRO ÉTUDIANT;llm
+numero de telephone au travail;sensible;TELEPHONE;0;1;NUMÉRO DE TÉLÉPHONE AU TRAVAIL;revu
+4;non_sensible;;0;1;4;llm
+3;non_sensible;;0;1;3;llm
+2;non_sensible;;0;1;2;llm
+1;non_sensible;;0;1;1;llm
+district;neutre;;0;1;District :;revu
+groupe;non_sensible;;0;1;Groupe :;llm
+nom de totem;non_sensible;;0;1;Nom de totem :;llm
+ville _;sensible;VILLE;0;1;Ville :_;revu
+lien avec le membre;neutre;;0;1;Lien avec le membre :;revu
+date de naissance (aaaa-mm-jj);sensible;DATE_NAISSANCE;0;1;Date de naissance (AAAA-MM-JJ) :;accord
+avez-vous deja fait du benevolat aupres de l'association des scouts du canada?;non_sensible;;0;1;Avez-vous déjà fait du bénévolat auprès de l'Association des scouts du Canada?;llm
+avez-vous deja travaille ou fait du benevolat au sein d'un organisme sans but lucratif ?;non_sensible;;0;1;Avez-vous déjà travaillé ou fait du bénévolat au sein d'un organisme sans but lucratif ?;llm
+pouvez-vous fournir un curriculum vitae ?;non_sensible;;0;1;Pouvez-vous fournir un curriculum vitae ?;llm
+noms, prenoms/raison sociale;sensible;NOM;0;1;Noms, Prénoms/Raison sociale :;revu
+profession/but social;neutre;;0;1;Profession/but social :..;accord
+nationalites/ etat du siege;neutre;;0;1;Nationalités/ Etat du siège.;llm
+numero du document d'identite;sensible;NUM_PIECE_ID;0;1;Numéro du document d'identité :..;llm
+rempli par;sensible;NOM;0;1;Rempli par :;revu
+reference du dossier;neutre;;0;1;Référence du dossier :;llm
+adresse de residence permanente;sensible;ADRESSE;0;1;Adresse de résidence permanente :;accord
+date de naissance/date de fondation;sensible;DATE_NAISSANCE;0;1;Date de naissance/date de fondation :;accord
+service gestionnaire;non_sensible;;0;1;Service gestionnaire :;llm
+personne en charge du dossier;sensible;NOM;0;1;Personne en charge du dossier : . .;revu
+dossier no;neutre;;0;1;Dossier nº;llm
+date de reception du dossier;neutre;;0;1;Date de réception du dossier :;revu
+date d'envoi de la reponse au candidat;neutre;;0;1;Date d'envoi de la réponse au candidat :;revu
+prenom(s) (selon l'ordre a l'etat civil);sensible;PRENOM;0;1;Prénom(s) (selon l'ordre à l'état civil) :;llm
+lieu de naissance, ville;sensible;LIEU_NAISSANCE;0;1;Lieu de naissance, ville :;accord
+code postal (si france);sensible;CODE_POSTAL;0;1;Code postal (si France):;revu
+adresse (domicile);sensible;ADRESSE;0;1;Adresse (domicile) :;accord
+ne(e) le (jour/mois/annee);sensible;DATE_NAISSANCE;0;1;Né(e) le (jour/mois/année) :;accord
+formulaire a transmettre;non_sensible;;0;1;Formulaire à transmettre :;revu
+denomination de l'administration;non_sensible;;0;1;Dénomination de l'administration* :;llm
+email professionnel;sensible;EMAIL;0;1;Email professionnel* :;accord
+email prive;sensible;EMAIL;0;1;Email privé :;accord
+telephone professionnel;sensible;TELEPHONE;0;1;Téléphone professionnel :;accord
+groupe de traitement / indemnite;non_sensible;;0;1;Groupe de traitement / indemnité* :;llm
+date d'embauche au sein du service public (veuillez indiquer cette information lors de votre 1ere inscription);neutre;;0;1;Date d'embauche au sein du service public (veuillez indiquer cette information lors de votre 1ère inscription) :;revu
+numero d'identification (matricule);neutre;;0;1;Numéro d'identification (matricule) *:;revu

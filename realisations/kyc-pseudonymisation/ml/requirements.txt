@@ -1,0 +1,23 @@
+# Service ML KYC pseudonymisation (K4c) — CPU, sans paddle / doctr / gliner v1 (backlog 7)
+# torch CPU est installé AVANT ce fichier (Dockerfile) : pip install torch==2.11.0 --index-url .../whl/cpu
+# Versions alignées sur l'image d'évaluation kyc-explore (pip freeze du 2026-12-04), sauf l'API (absente de kyc-explore)
+
+# API
+fastapi==0.115.12
+uvicorn==0.34.0
+python-multipart==0.0.20
+
+# NER zero-shot (GLiNER2-PII) ; modèle lu hors ligne dans HF_HOME
+gliner2==2.2.0
+transformers==5.22.2
+huggingface_hub==2.5.0
+
+# OCR (RapidOCR, ONNX Runtime CPU)
+rapidocr==3.10.0
+onnxruntime==1.32.0
+
+# Images, configuration, table chiffrée
+pillow==13.0.0
+numpy==2.2.6
+PyYAML==6.0.2
+cryptography==50.0.2

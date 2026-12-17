@@ -1,0 +1,105 @@
+{
+  "exemple": "fr_val_0",
+  "dossier": null,
+  "largeur": 2480,
+  "hauteur": 3508,
+  "entites": [
+    {
+      "pseudonyme": "PRENOM_1",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.0673,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          256.0,
+          1289.0,
+          384.0,
+          1393.3
+        ],
+        [
+          390.0,
+          1312.0,
+          499.0,
+          1373.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_2",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.9593,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1601.0,
+          2284.4,
+          1805.0,
+          2369.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_1",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.9275,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          769.0,
+          2482.5,
+          1021.0,
+          2560.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "CODE_POSTAL_1",
+      "code": "CODE_POSTAL",
+      "famille": "adresse",
+      "score": 0.9812,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          772.0,
+          3027.1,
+          1094.0,
+          3111.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9756,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1225.0,
+          3027.1,
+          1412.0,
+          3113.7
+        ]
+      ]
+    }
+  ],
+  "controle": {
+    "alertes": 0,
+    "zones": []
+  },
+  "temps": {
+    "ocr_s": 3.516,
+    "detection_s": 1.549,
+    "rendu_s": 0.015,
+    "controle_s": 3.661,
+    "total_s": 8.741
+  },
+  "versions": {
+    "gliner": "gliner2_pii",
+    "seuil": 0.05,
+    "taxonomie": "1"
+  }
+}

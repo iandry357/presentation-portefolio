@@ -1,0 +1,234 @@
+{
+  "exemple": "fr_val_3",
+  "dossier": null,
+  "largeur": 2480,
+  "hauteur": 3508,
+  "entites": [
+    {
+      "pseudonyme": "NUM_PIECE_ID_1",
+      "code": "NUM_PIECE_ID",
+      "famille": "identifiant",
+      "score": 0.6895,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          339.4,
+          2047.5,
+          828.9,
+          2134.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_PIECE_ID_2",
+      "code": "NUM_PIECE_ID",
+      "famille": "identifiant",
+      "score": 0.7644,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          215.0,
+          2105.9,
+          861.0,
+          2176.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NUM_PIECE_ID_3",
+      "code": "NUM_PIECE_ID",
+      "famille": "identifiant",
+      "score": 0.7332,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          217.0,
+          2153.6,
+          911.0,
+          2240.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_1",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.7,
+      "source": "regle:cle_valeur_cle",
+      "boites": [
+        [
+          384.0,
+          2272.1,
+          785.0,
+          2334.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_2",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.8416,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          402.0,
+          2356.9,
+          861.0,
+          2452.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9413,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          828.0,
+          2356.9,
+          1038.0,
+          2452.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9445,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          492.0,
+          2576.2,
+          712.0,
+          2673.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_2",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9864,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          718.0,
+          2747.7,
+          901.0,
+          2800.7
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_1",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9968,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          362.0,
+          3021.8,
+          651.0,
+          3073.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_2",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9943,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          180.0,
+          3066.0,
+          346.0,
+          3111.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_2",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9974,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          324.0,
+          3066.0,
+          590.0,
+          3111.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_3",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.2355,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1942.0,
+          3071.3,
+          2189.0,
+          3119.0
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_3",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.8372,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          179.0,
+          3106.6,
+          365.0,
+          3152.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_3",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9996,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          338.0,
+          3106.6,
+          595.0,
+          3152.6
+        ]
+      ]
+    }
+  ],
+  "controle": {
+    "alertes": 0,
+    "zones": []
+  },
+  "temps": {
+    "ocr_s": 2.173,
+    "detection_s": 1.014,
+    "rendu_s": 0.009,
+    "controle_s": 3.311,
+    "total_s": 6.507
+  },
+  "versions": {
+    "gliner": "gliner2_pii",
+    "seuil": 0.05,
+    "taxonomie": "1"
+  }
+}

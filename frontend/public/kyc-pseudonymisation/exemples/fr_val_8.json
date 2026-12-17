@@ -1,0 +1,332 @@
+{
+  "exemple": "fr_val_8",
+  "dossier": null,
+  "largeur": 2480,
+  "hauteur": 3508,
+  "entites": [
+    {
+      "pseudonyme": "NOM_1",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          403.0,
+          1004.3,
+          1050.0,
+          1076.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "ADRESSE_1",
+      "code": "ADRESSE",
+      "famille": "adresse",
+      "score": 0.9994,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle",
+      "boites": [
+        [
+          547.0,
+          1069.7,
+          886.0,
+          1133.4
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "VILLE_1",
+      "code": "VILLE",
+      "famille": "adresse",
+      "score": 0.9995,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_contient",
+      "boites": [
+        [
+          1598.0,
+          1075.0,
+          1763.0,
+          1135.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "CODE_POSTAL_1",
+      "code": "CODE_POSTAL",
+      "famille": "adresse",
+      "score": 0.9994,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:code_postal",
+      "boites": [
+        [
+          570.0,
+          1128.1,
+          726.0,
+          1195.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "EMAIL_1",
+      "code": "EMAIL",
+      "famille": "contact",
+      "score": 0.997,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_cle+regle:email_espace",
+      "boites": [
+        [
+          1051.0,
+          1128.1,
+          1526.0,
+          1198.8
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_1",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9999,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_contient+regle:telephone",
+      "boites": [
+        [
+          733.0,
+          1190.0,
+          1053.0,
+          1257.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_1",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9977,
+      "source": "gliner:gliner2_pii+regle:telephone",
+      "boites": [
+        [
+          1287.0,
+          1193.5,
+          1782.0,
+          1264.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_2",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7,
+      "source": "regle:cle_valeur_cle",
+      "boites": [
+        [
+          400.0,
+          1513.5,
+          1032.0,
+          1568.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "IBAN_1",
+      "code": "IBAN",
+      "famille": "identifiant",
+      "score": 0.8734,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1111.0,
+          1508.2,
+          1549.0,
+          1571.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_2",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9963,
+      "source": "gliner:gliner2_pii+regle:cle_valeur_contient+regle:telephone",
+      "boites": [
+        [
+          1143.8,
+          1568.3,
+          1545.8,
+          1635.5
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_3",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.95,
+      "source": "gliner:gliner2_pii+regle:telephone",
+      "boites": [
+        [
+          907.0,
+          1630.2,
+          1299.0,
+          1690.3
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "TELEPHONE_4",
+      "code": "TELEPHONE",
+      "famille": "contact",
+      "score": 0.9656,
+      "source": "gliner:gliner2_pii+regle:telephone",
+      "boites": [
+        [
+          914.0,
+          1688.6,
+          1286.0,
+          1752.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_3",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.7,
+      "source": "regle:cle_valeur_cle",
+      "boites": [
+        [
+          395.0,
+          1937.9,
+          805.0,
+          1996.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_1",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.3314,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1029.3,
+          1937.9,
+          1271.0,
+          1996.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "IBAN_2",
+      "code": "IBAN",
+      "famille": "identifiant",
+      "score": 0.7661,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1138.0,
+          2346.3,
+          1823.0,
+          2402.9
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "PRENOM_2",
+      "code": "PRENOM",
+      "famille": "nom",
+      "score": 0.8318,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          314.0,
+          2961.6,
+          486.0,
+          3041.2
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "DATE_NAISSANCE_1",
+      "code": "DATE_NAISSANCE",
+      "famille": "date",
+      "score": 0.9758,
+      "source": "gliner:gliner2_pii+regle:date_ocr",
+      "boites": [
+        [
+          855.0,
+          2968.7,
+          1108.0,
+          3034.1
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "NOM_4",
+      "code": "NOM",
+      "famille": "nom",
+      "score": 0.8835,
+      "source": "gliner:gliner2_pii",
+      "boites": [
+        [
+          1353.0,
+          2968.7,
+          1574.0,
+          3030.6
+        ]
+      ]
+    },
+    {
+      "pseudonyme": "DATE_NAISSANCE_1",
+      "code": "DATE_NAISSANCE",
+      "famille": "date",
+      "score": 0.9887,
+      "source": "gliner:gliner2_pii+regle:date_ocr",
+      "boites": [
+        [
+          1843.0,
+          2959.9,
+          2118.0,
+          3051.8
+        ]
+      ]
+    }
+  ],
+  "controle": {
+    "alertes": 2,
+    "zones": [
+      {
+        "code": "DATE_NAISSANCE",
+        "famille": "date",
+        "score": 0.9,
+        "boite": [
+          1259.4,
+          1877.8,
+          1491.9,
+          1936.1
+        ]
+      },
+      {
+        "code": "IBAN",
+        "famille": "identifiant",
+        "score": 0.1359,
+        "boite": [
+          1546.0,
+          2427.7,
+          2118.0,
+          2482.5
+        ]
+      }
+    ]
+  },
+  "temps": {
+    "ocr_s": 2.348,
+    "detection_s": 1.323,
+    "rendu_s": 0.01,
+    "controle_s": 3.18,
+    "total_s": 6.862
+  },
+  "versions": {
+    "gliner": "gliner2_pii",
+    "seuil": 0.05,
+    "taxonomie": "1"
+  }
+}
