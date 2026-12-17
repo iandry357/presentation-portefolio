@@ -20,6 +20,7 @@ SERVICE_PORTS = {
     "embedding-service": "8004",
     "banque-ml": "8007",
     "gestion-patrimoine-ml": "8008",
+    "kyc-ml": "8010",
 }
 
 
