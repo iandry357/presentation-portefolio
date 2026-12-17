@@ -10,9 +10,9 @@ def _get_crewai():
 
 def _llm_parser():
     _, LLM = _get_crewai()
-    """GPT-5-nano en dev, GPT-5-mini en prod."""
+    """GPT-5-nano en dev, GPT-6-luna en prod."""
     model = (
-        "openai/gpt-5-mini"    # prod
+        "openai/gpt-6-luna"    # prod
         if settings.ENVIRONMENT == "production"
         else "openai/gpt-5-nano"  # dev - à remplacer par le nom exact
     )
