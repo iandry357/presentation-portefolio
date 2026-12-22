@@ -45,7 +45,12 @@ export default function TopOffreCard({ offre, busy, onDecision, onTypeChange }: 
   };
 
   return (
-    <div className="border rounded-lg bg-white p-4 space-y-3 min-w-0">
+    <div
+      className="border rounded-lg bg-white p-4 space-y-3 min-w-0"
+      data-id-unique={offre.id_unique}
+      data-titre={offre.titre}
+      data-entreprise={offre.entreprise_nom ?? ''}
+    >
 
       {/* En-tête : titre, entreprise, score */}
       <div className="flex items-start justify-between gap-3">
