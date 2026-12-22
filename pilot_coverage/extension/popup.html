@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Capturer l'offre</title>
+  <style>
+    body { font: 13px system-ui, sans-serif; width: 340px; margin: 12px; color: #111; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    .bloc { margin-bottom: 10px; }
+    .discret { color: #666; font-size: 12px; }
+    select, button { width: 100%; font: inherit; padding: 6px; box-sizing: border-box; margin-top: 4px; }
+    button { background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    #resultat.ok { color: #15803d; }
+    #resultat.erreur { color: #b91c1c; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>Capturer l'offre</h1>
+  <div class="bloc" id="rattachement"></div>
+  <div class="bloc" id="repli" hidden>
+    <label class="discret" for="choix">Choisir l'offre dans les cartes vues récemment</label>
+    <select id="choix"></select>
+  </div>
+  <button id="capturer" disabled>Capturer</button>
+  <p id="resultat"></p>
+  <p class="discret"><a href="#" id="options">Options (jeton)</a></p>
+  <script src="popup.js"></script>
+</body>
+</html>

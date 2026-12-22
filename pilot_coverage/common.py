@@ -33,7 +33,7 @@ _charger_env(Path(__file__).resolve().parent / ".env")
 NB_OFFRES = 2000
 JOURS_MAX = 1  # défaut de --jours (00_inspect_schema.py, exporter.py) : offres publiées depuis N jours, 0 = pas de filtre
 UNE_PAR_ENTREPRISE = False  # True : une seule offre par entreprise (ancien échantillonnage)
-MAX_REQUETES_TOTAL = 1500
+MAX_REQUETES_TOTAL = 5000
 MAX_REQUETES_SERPER = 20
 ORDRE_FOURNISSEURS = ["brave", "duckduckgo", "serper"]
 PAUSE_DDG_S = (2.0, 3.0)
@@ -49,6 +49,12 @@ TABLE_REPLI = "emploi_marche.stg_offres"
 TABLE_ENTREPRISES = "top_offres.entreprises_ref"
 MAX_OCTETS_REQUETE = 1024 ** 3  # 1 Go
 
+# --- Capture manuelle (service_capture.py, extension Edge) ---
+PORT_SERVICE_CAPTURE = 8765
+JETON_CAPTURE = os.environ.get("JETON_CAPTURE")  # partagé avec l'extension (page d'options) ; service refusé au démarrage si absent
+PREFIXES_ORIGINE_CAPTURE = ("chrome-extension://", "extension://")  # origines acceptées (à confirmer sous Edge au premier essai)
+TAILLE_MAX_CAPTURE_MO = 15
+
 # --- Chemins ---
 RACINE = Path(__file__).resolve().parent
 DOSSIER_INPUT = RACINE / "input"
@@ -61,6 +67,7 @@ FICHIER_COMPTEURS = RACINE / "cache" / "counters.json"
 FICHIER_RESULTATS = DOSSIER_OUTPUT / "results.csv"
 FICHIER_RESUME = DOSSIER_OUTPUT / "summary.md"
 FICHIER_JOURNAL = DOSSIER_OUTPUT / "executions.log"
+DOSSIER_CAPTURES = RACINE / "captures"  # captures/<AAAA-MM-JJ>/<nom>.html + .json
 
 # --- Listes de domaines (correspondance par sous-chaîne sur le nom d'hôte) ---
 BLOCKLIST_AGREGATEURS = [

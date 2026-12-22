@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Options : capture</title>
+  <style>
+    body { font: 13px system-ui, sans-serif; max-width: 420px; margin: 24px; }
+    h1 { font-size: 15px; }
+    input, button { font: inherit; padding: 6px; width: 100%; box-sizing: border-box; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Pilote de couverture : options</h1>
+  <label for="jeton">Jeton du service local (JETON_CAPTURE du .env)</label>
+  <input id="jeton" type="password" autocomplete="off">
+  <button id="enregistrer">Enregistrer</button>
+  <p id="etat"></p>
+  <script src="options.js"></script>
+</body>
+</html>

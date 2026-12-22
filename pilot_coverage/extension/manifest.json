@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Pilote de couverture : capture",
+  "version": "0.1.0",
+  "description": "Capture manuelle des offres ouvertes depuis le Top du jour (usage personnel).",
+  "permissions": ["webNavigation", "storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "http://127.0.0.1:8765/*",
+    "http://localhost:3005/*",
+    "https://portfoliocvcy2iktuv-portfolio-cv-frontend.functions.fnc.fr-par.scw.cloud/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost:3005/*",
+        "https://portfoliocvcy2iktuv-portfolio-cv-frontend.functions.fnc.fr-par.scw.cloud/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Capturer l'offre" },
+  "options_page": "options.html"
+}
