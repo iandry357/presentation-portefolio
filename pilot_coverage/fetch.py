@@ -288,17 +288,17 @@ def score_titre(titre_offre, titre_page):
     return common.similarite_titres(titre_offre, titre_page)
 
 
-def analyser_page(url, titre_offre):
-    page = telecharger(url)
-    res = {
-        "url": url, "url_finale": page.get("url_finale", url), "statut_page": page["statut"], "http": page.get("http"),
-        "jobposting_jsonld": False, "source_description": "", "titre_page": "", "description": "",
-        "longueur_description": 0, "score_titre": 0.0, "titre_coherent": False, "date_page": "", "lieu_page": "",
-    }
-    if page["statut"] != "ok":
-        return res
+ANALYSE_VIDE = {
+    "jobposting_jsonld": False, "source_description": "", "titre_page": "", "description": "",
+    "longueur_description": 0, "score_titre": 0.0, "titre_coherent": False, "date_page": "", "lieu_page": "",
+}
 
-    soup = BeautifulSoup(_reparer(page["html"]), "html.parser")
+
+def analyser_html(html, titre_offre):
+    """Analyse d'une page déjà obtenue (téléchargée ou capturée) : description (JSON-LD, sinon bloc principal),
+    titre de la page, cohérence avec le titre de l'offre. Description complète, sans troncature."""
+    res = dict(ANALYSE_VIDE)
+    soup = BeautifulSoup(_alleger(html), "html.parser")
     jp = extraire_jobposting(soup)
     h1 = soup.find("h1")
     titre_h1 = _espaces(h1.get_text(" ", strip=True)) if h1 else ""
@@ -316,10 +316,18 @@ def analyser_page(url, titre_offre):
 
     res["titre_page"] = titre_page
     res["longueur_description"] = len(description)
-    res["description"] = description[:TAILLE_DESCRIPTION_STOCKEE]
+    res["description"] = description
     res["score_titre"] = round(max(score_titre(titre_offre, titre_page), score_titre(titre_offre, titre_html)), 3)
     res["titre_coherent"] = res["score_titre"] >= common.SEUIL_TITRE
     return res
+
+
+def analyser_page(url, titre_offre):
+    page = telecharger(url)
+    res = {"url": url, "url_finale": page.get("url_finale", url), "statut_page": page["statut"], "http": page.get("http")}
+    analyse = analyser_html(_reparer(page["html"]), titre_offre) if page["statut"] == "ok" else dict(ANALYSE_VIDE)
+    analyse["description"] = analyse["description"][:TAILLE_DESCRIPTION_STOCKEE]
+    return res | analyse
 
 
 if __name__ == "__main__":
