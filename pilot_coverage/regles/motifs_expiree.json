@@ -28,6 +28,20 @@
       "origine": "manuel",
       "ajoute_le": "2026-12-24",
       "actif": false
+    },
+    {
+      "site": "linkedin.com",
+      "motif": "Les candidatures ne sont plus acceptées",
+      "origine": "manuel",
+      "ajoute_le": "2026-12-24",
+      "actif": true
+    },
+    {
+      "site": "jobijoba.com",
+      "motif": "cette offre d'emploi n'est plus disponible",
+      "origine": "manuel",
+      "ajoute_le": "2026-12-24",
+      "actif": true
     }
   ]
 }

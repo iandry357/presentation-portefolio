@@ -48,8 +48,8 @@ def main():
 
     debut = time.perf_counter()
     sources, suspectes, expirees, n = Counter(), 0, 0, 0
-    print(f"{'capture':<30} {'site':<{LARGEUR_SITE}} {'rattach.':<12} {'source':<11} {'long.':>6} {'titre':>5} "
-          f"{'s':>5} {'exp.':>4}")
+    print(f"{'capture':<30} {'site':<{LARGEUR_SITE}} {'rattach.':<12} {'source':<11} {'long.':>6} {'page':>6} "
+          f"{'titre':>5} {'s':>5} {'exp.':>4}")
     for meta, chemin in captures(args.jour):
         t0 = time.perf_counter()
         titre = meta.get("titre_carte") or meta.get("titre_onglet") or ""
@@ -62,8 +62,9 @@ def main():
         sources[a["source_description"] or "vide"] += 1
         n += 1
         print(f"{chemin.name.split('.')[0]:<30} {site:<{LARGEUR_SITE}} {meta.get('rattachement', ''):<12} "
-              f"{a['source_description'] or '-':<11} {a['longueur_description']:>6} {a['score_titre']:>5.2f} "
-              f"{duree:>5.1f} {'oui' if a['offre_expiree'] else '':>4}{MARQUE_SUSPECT if suspect else ''}")
+              f"{a['source_description'] or '-':<11} {a['longueur_description']:>6} {len(a['texte_page']):>6} "
+              f"{a['score_titre']:>5.2f} {duree:>5.1f} {'oui' if a['offre_expiree'] else '':>4}"
+              f"{MARQUE_SUSPECT if suspect else ''}")
         if args.apercu:
             if a["offre_expiree"]:
                 print(f"    expirée : « {a['offre_expiree']} »")

@@ -12,6 +12,31 @@ function afficher(texte, classe = '') {
   el('resultat').className = classe;
 }
 
+function ligne(texte, classe) {
+  const div = document.createElement('div');
+  div.textContent = texte;
+  div.className = classe;
+  return div;
+}
+
+// Retour du service : enregistrement, puis résumé de l'extraction (erreur > expirée > à vérifier > ok).
+function afficherCapture(corps, rattachement) {
+  const x = corps.extraction || {};
+  const longueur = (x.longueur_description ?? 0).toLocaleString('fr-FR');
+  let detail;
+  if (x.statut === 'erreur') {
+    detail = ligne(`✗ Extraction en erreur : ${x.erreur}`, 'erreur');
+  } else if (x.offre_expiree) {
+    detail = ligne(`⚠ Offre expirée : « ${x.offre_expiree} »`, 'alerte');
+  } else if (x.statut === 'vide' || x.a_verifier) {
+    detail = ligne(`⚠ À vérifier : ${longueur} caractères (${x.source_description || 'aucune source'})`, 'alerte');
+  } else {
+    detail = ligne(`Description : ${longueur} caractères (${x.source_description})`, 'ok');
+  }
+  el('resultat').className = '';
+  el('resultat').replaceChildren(ligne(`✓ Enregistrée (${rattachement})`, 'ok'), detail);
+}
+
 async function initialiser() {
   [onglet] = await chrome.tabs.query({ active: true, currentWindow: true });
   const { onglets = {} } = await chrome.storage.session.get('onglets');
@@ -97,7 +122,7 @@ async function capturer() {
     if (!reponse.ok) {
       throw new Error(`Refusée (${reponse.status}) : ${corps.motif || JSON.stringify(corps.detail) || 'cause inconnue'}`);
     }
-    afficher(`Enregistrée : ${corps.fichier} (${corps.taille_html} caractères, ${rattachement})`, 'ok');
+    afficherCapture(corps, rattachement);
     await marquerCapturee(offre, rattachement);
   } catch (e) {
     afficher(e.message, 'erreur');

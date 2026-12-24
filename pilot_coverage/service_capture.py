@@ -1,6 +1,8 @@
 """Service local de capture (X1) : reçoit de l'extension Edge le HTML d'une page d'offre ouverte depuis Top Offres
-et l'enregistre dans captures/<jour>/ avec ses métadonnées. Écoute sur 127.0.0.1 seulement ; origine d'extension
-et jeton partagé exigés. Lancement : service_capture.bat."""
+et l'enregistre dans captures/<jour>/ avec ses métadonnées (HTML compressé en .html.gz). Extraction au clic (X2) :
+description dans <nom>.txt, résumé dans le bloc « extraction » du .json et dans la réponse au popup. Écoute sur
+127.0.0.1 seulement ; origine d'extension et jeton partagé exigés. Lancement : service_capture.bat."""
+import gzip
 import secrets
 import time
 from datetime import datetime
@@ -12,6 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 import common
+import fetch
 
 # --- Paramètres configurables ---
 HOTE = "127.0.0.1"
@@ -61,6 +64,38 @@ def sante():
     return {"statut": "ok", "port": PORT}
 
 
+def _extraire(capture):
+    """(bloc extraction, description, texte de page). Une erreur d'extraction n'empêche pas l'enregistrement."""
+    debut = time.perf_counter()
+    titre = capture.titre_carte or capture.titre_onglet or ""
+    try:
+        a = fetch.analyser_html(capture.html, titre, capture.url_finale)
+    except Exception as e:
+        return {"statut": "erreur", "erreur": f"{type(e).__name__} : {e}",
+                "duree_s": round(time.perf_counter() - debut, 2)}, "", ""
+    extraction = {
+        "statut": "ok" if a["description"] else "vide",
+        "source_description": a["source_description"],
+        "longueur_description": a["longueur_description"],
+        "longueur_page": len(a["texte_page"]),
+        "titre_page": a["titre_page"],
+        "score_titre": a["score_titre"],
+        "titre_coherent": a["titre_coherent"],
+        "offre_expiree": a["offre_expiree"],
+        "a_verifier": a["longueur_description"] < common.MIN_DESCRIPTION or not a["titre_coherent"],
+        "duree_s": round(time.perf_counter() - debut, 2),
+    }
+    return extraction, a["description"], a["texte_page"]
+
+
+def _ecrire_texte(dossier, nom_fichier, texte):
+    """Écrit le fichier texte s'il y a du texte ; renvoie son nom, ou None."""
+    if not texte:
+        return None
+    (dossier / nom_fichier).write_text(texte, encoding="utf-8")
+    return nom_fichier
+
+
 @app.post("/captures")
 def enregistrer(capture: Capture):
     debut = time.perf_counter()
@@ -70,16 +105,28 @@ def enregistrer(capture: Capture):
     cle = common.cle_cache(capture.id_unique) if capture.id_unique else "sans_offre"  # id_unique peut être une URL
     nom = f"{maintenant:%H%M%S}-{maintenant.microsecond // 1000:03d}_{cle}"
 
-    (dossier / f"{nom}.html").write_text(capture.html, encoding="utf-8")
+    (dossier / f"{nom}.html.gz").write_bytes(gzip.compress(capture.html.encode("utf-8")))
+    extraction, description, texte_page = _extraire(capture)
+    fichier_texte = _ecrire_texte(dossier, f"{nom}.txt", description)
+    fichier_page = _ecrire_texte(dossier, f"{nom}.page.txt", texte_page)
+
     meta = capture.model_dump(exclude={"html"})
-    meta.update(date_capture=f"{maintenant:%Y-%m-%d %H:%M:%S}", taille_html=len(capture.html), fichier_html=f"{nom}.html")
+    meta.update(date_capture=f"{maintenant:%Y-%m-%d %H:%M:%S}", taille_html=len(capture.html),
+                fichier_html=f"{nom}.html.gz", fichier_texte=fichier_texte, fichier_page=fichier_page,
+                extraction=extraction)
     common.ecrire_json(dossier / f"{nom}.json", meta)
 
+    if extraction["statut"] == "erreur":
+        resume = f"extraction en erreur : {extraction['erreur']}"
+    else:
+        resume = (f"{extraction['source_description'] or 'vide'} {extraction['longueur_description']} car."
+                  f"{' | expirée' if extraction['offre_expiree'] else ''}"
+                  f"{' | à vérifier' if extraction['a_verifier'] else ''}")
     print(f"[capture] {nom} | {capture.rattachement} | {capture.entreprise_carte or '?'} | "
-          f"{capture.titre_carte or capture.titre_onglet or '?'} | {len(capture.html)} car. | "
+          f"{capture.titre_carte or capture.titre_onglet or '?'} | {len(capture.html)} car. | {resume} | "
           f"{time.perf_counter() - debut:.2f} s")
     return {"statut": "enregistree", "fichier": nom, "id_unique": capture.id_unique,
-            "rattachement": capture.rattachement, "taille_html": len(capture.html)}
+            "rattachement": capture.rattachement, "taille_html": len(capture.html), "extraction": extraction}
 
 
 def main():

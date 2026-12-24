@@ -25,6 +25,8 @@ TAILLE_DESCRIPTION_STOCKEE = 5000
 MARQUEURS_BLOCAGE = ["captcha", "just a moment", "attention required", "access denied", "cf-challenge",
                      "verify you are human", "are you a robot"]
 BALISES_BRUIT = ["script", "style", "noscript", "nav", "header", "footer", "aside", "form", "svg", "iframe"]
+# Texte de page pour le LLM (X4) : header, aside et form gardés (en-tête d'offre, bannière « expirée », encart entreprise)
+BALISES_HORS_TEXTE_PAGE = ["script", "style", "noscript", "svg", "iframe", "template", "nav", "footer"]
 MOTS_BLOC_OFFRE = ["job", "offre", "description", "poste", "mission", "vacancy", "career"]
 TAILLE_MAX_BLOC = 30000
 
@@ -292,14 +294,23 @@ def score_titre(titre_offre, titre_page):
 ANALYSE_VIDE = {
     "jobposting_jsonld": False, "source_description": "", "titre_page": "", "description": "",
     "longueur_description": 0, "score_titre": 0.0, "titre_coherent": False, "date_page": "", "lieu_page": "",
-    "offre_expiree": "",
+    "offre_expiree": "", "texte_page": "",
 }
+
+
+def extraire_texte_page(soup):
+    """Texte visible de la page entière, sans BALISES_HORS_TEXTE_PAGE, complet (le plafond s'applique à l'envoi au
+    LLM). Modifie le soup : à appeler après la lecture du JSON-LD et des titres."""
+    for nom in BALISES_HORS_TEXTE_PAGE:
+        for b in soup.find_all(nom):
+            b.decompose()
+    return _espaces((soup.body or soup).get_text(" ", strip=True))
 
 
 def analyser_html(html, titre_offre, url=""):
     """Analyse d'une page déjà obtenue (téléchargée ou capturée) : description (règle du site, sinon JSON-LD,
-    sinon bloc principal), titre de la page, cohérence avec le titre de l'offre, motif « offre expirée » (règle
-    du site). Description complète, sans troncature."""
+    sinon bloc principal), titre de la page, cohérence avec le titre de l'offre, motif « offre expirée »
+    (motifs du site), texte de page nettoyé (pour le LLM). Description complète, sans troncature."""
     res = dict(ANALYSE_VIDE)
     soup = BeautifulSoup(_alleger(html), "html.parser")
     jp = extraire_jobposting(soup)
@@ -307,7 +318,8 @@ def analyser_html(html, titre_offre, url=""):
     titre_h1 = _espaces(h1.get_text(" ", strip=True)) if h1 else ""
     titre_html = _espaces(soup.title.get_text(" ", strip=True)) if soup.title else ""
 
-    texte_page = _espaces((soup.body or soup).get_text(" ", strip=True))
+    texte_page = extraire_texte_page(soup)
+    res["texte_page"] = texte_page
     res["offre_expiree"] = extraction_sites.motif_expiree(texte_page, url)
     regle = extraction_sites.regle_pour(url)
     description_regle, methode = "", ""
@@ -340,6 +352,7 @@ def analyser_page(url, titre_offre):
     res = {"url": url, "url_finale": page.get("url_finale", url), "statut_page": page["statut"], "http": page.get("http")}
     analyse = (analyser_html(_reparer(page["html"]), titre_offre, res["url_finale"])
                if page["statut"] == "ok" else dict(ANALYSE_VIDE))
+    analyse.pop("texte_page", None)  # phase 1 : sorties inchangées
     analyse["description"] = analyse["description"][:TAILLE_DESCRIPTION_STOCKEE]
     return res | analyse
 
