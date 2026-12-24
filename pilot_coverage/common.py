@@ -59,10 +59,12 @@ TAILLE_MAX_CAPTURE_MO = 15
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")  # pilote lancé sous Windows, hors Docker
 MODELE_EXTRACTEUR = os.environ.get("MODELE_EXTRACTEUR", "gemma4:e4b")
 MODELE_PARSER = os.environ.get("MODELE_PARSER", "gemma4:e4b")
+MODELE_ANALYSTE = os.environ.get("MODELE_ANALYSTE", "gemma4:e4b")
 PLAFOND_TEXTE_LLM = 16000  # caractères envoyés à l'Extracteur après coupure ; provisoire, à fixer après banc_extracteur.py --mesure
 NUM_CTX = 8192  # contexte Ollama ; provisoire, à ajuster avec le plafond
 DUREE_PERIODE_COUPURES_JOURS = 30  # un fichier regles/coupures/<AAAA-MM-JJ>.json par période
 PREFIXES_ID_SANS_LLM = ("france_travail_api_",)  # offres dont la description vient déjà de l'API : jamais envoyées au LLM
+TABLE_CIBLES = "top_offres.cibles"  # cibles de postes validées, lues par exporter_profil.py
 
 
 def offre_sans_llm(id_unique):
@@ -77,6 +79,7 @@ DOSSIER_CACHE_SEARCH = RACINE / "cache" / "search"
 DOSSIER_CACHE_PAGES = RACINE / "cache" / "pages"
 DOSSIER_CACHE_OFFRES = RACINE / "cache" / "offers"
 FICHIER_ECHANTILLON = DOSSIER_INPUT / "offers_sample.csv"
+FICHIER_PROFIL = DOSSIER_INPUT / "profil.json"  # profil figé de l'Analyste (exporter_profil.py), hors Git
 FICHIER_COMPTEURS = RACINE / "cache" / "counters.json"
 FICHIER_RESULTATS = DOSSIER_OUTPUT / "results.csv"
 FICHIER_RESUME = DOSSIER_OUTPUT / "summary.md"

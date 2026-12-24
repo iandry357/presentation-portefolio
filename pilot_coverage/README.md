@@ -21,7 +21,21 @@ call .venv\Scripts\activate.bat
 pip install -r requirements.txt
 ```
 
-`.env` (hors Git) : `GCP_PROJECT_ID` ; `BRAVE_API_KEY` et `SERPER_API_KEY` facultatifs (moteurs payants).
+`.env` (hors Git) : `GCP_PROJECT_ID` ; `BRAVE_API_KEY` et `SERPER_API_KEY` facultatifs (moteurs payants) ;
+`OLLAMA_URL` facultatif (défaut `http://localhost:11434`) ; `PG_HOST`, `PG_PORT`, `PG_DB`, `PG_USER`, `PG_PASSWORD`
+(utilisateur PostgreSQL en lecture seule de Top Offres, pour `exporter_profil.py`).
+
+## Agents locaux (X4, Ollama)
+
+| Script | Rôle | Sortie |
+|---|---|---|
+| `banc_extracteur.py [--jour AAAA-MM-JJ]` | Extracteur (ancres de la description, entreprise, lieu, offre expirée) puis Parser (`parsed_data` de `job_crew`) sur les captures | `output/banc_extracteur_<date>.csv` et un JSON par capture |
+| `exporter_profil.py` | Profil figé : expériences (PostgreSQL, table `experiences`) et cibles validées (`top_offres.cibles`), avec une empreinte `version_profil` ; à relancer quand le profil change | `input/profil.json` |
+| `banc_analyste.py [--source <banc>]` | Analyste (`analysis` de `job_crew` : score, points forts, écarts, différenciants, recommandation) sur le dernier banc de l'Extracteur ; une analyse par offre (capture la plus récente) | `output/banc_analyste_<date>.csv` et un JSON par offre |
+
+Modèles : `MODELE_EXTRACTEUR`, `MODELE_PARSER`, `MODELE_ANALYSTE` (défaut `gemma4:e4b`, surchargeables dans le
+`.env`). Offres expirées analysées aussi : une offre expirée et pertinente est marquée `a_surveiller` (republication
+possible). Colonne `mon_avis` du CSV de l'Analyste à remplir à la main.
 
 ## Lancement
 
