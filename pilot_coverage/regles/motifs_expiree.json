@@ -1,0 +1,33 @@
+{
+  "_aide": [
+    "Un motif par entrée, dans la liste 'motifs'.",
+    "site : hôte sans www (ex. linkedin.com, qui couvre aussi fr.linkedin.com). Pas de '*' : un motif vaut pour un seul site.",
+    "motif : texte cherché dans la page, comparé sans accents ni casse.",
+    "origine : manuel ou llm.",
+    "ajoute_le : AAAA-MM-JJ.",
+    "actif : false tant que le motif n'est pas confirmé sur une capture (motifs proposés par le LLM compris)."
+  ],
+  "motifs": [
+    {
+      "site": "talent.com",
+      "motif": "Les candidatures ne sont plus acceptées",
+      "origine": "manuel",
+      "ajoute_le": "2026-12-22",
+      "actif": true
+    },
+    {
+      "site": "linkedin.com",
+      "motif": "N’accepte plus de candidatures",
+      "origine": "manuel",
+      "ajoute_le": "2026-12-24",
+      "actif": false
+    },
+    {
+      "site": "linkedin.com",
+      "motif": "No longer accepting applications",
+      "origine": "manuel",
+      "ajoute_le": "2026-12-24",
+      "actif": false
+    }
+  ]
+}

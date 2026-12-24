@@ -17,6 +17,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import common
+import extraction_sites
 
 TAILLE_MAX = 2 * 1024 * 1024
 DELAI_MAX_S = 30  # plafond appliqué au Crawl-delay des robots.txt
@@ -291,12 +292,14 @@ def score_titre(titre_offre, titre_page):
 ANALYSE_VIDE = {
     "jobposting_jsonld": False, "source_description": "", "titre_page": "", "description": "",
     "longueur_description": 0, "score_titre": 0.0, "titre_coherent": False, "date_page": "", "lieu_page": "",
+    "offre_expiree": "",
 }
 
 
-def analyser_html(html, titre_offre):
-    """Analyse d'une page déjà obtenue (téléchargée ou capturée) : description (JSON-LD, sinon bloc principal),
-    titre de la page, cohérence avec le titre de l'offre. Description complète, sans troncature."""
+def analyser_html(html, titre_offre, url=""):
+    """Analyse d'une page déjà obtenue (téléchargée ou capturée) : description (règle du site, sinon JSON-LD,
+    sinon bloc principal), titre de la page, cohérence avec le titre de l'offre, motif « offre expirée » (règle
+    du site). Description complète, sans troncature."""
     res = dict(ANALYSE_VIDE)
     soup = BeautifulSoup(_alleger(html), "html.parser")
     jp = extraire_jobposting(soup)
@@ -304,10 +307,20 @@ def analyser_html(html, titre_offre):
     titre_h1 = _espaces(h1.get_text(" ", strip=True)) if h1 else ""
     titre_html = _espaces(soup.title.get_text(" ", strip=True)) if soup.title else ""
 
+    texte_page = _espaces((soup.body or soup).get_text(" ", strip=True))
+    res["offre_expiree"] = extraction_sites.motif_expiree(texte_page, url)
+    regle = extraction_sites.regle_pour(url)
+    description_regle, methode = "", ""
+    if regle:
+        description_regle, methode = extraction_sites.description_site(soup, texte_page, regle)
+
     if jp:
         res["jobposting_jsonld"] = True
         res["date_page"], res["lieu_page"] = jp["date"], jp["lieu"]
-    if jp and jp["description"]:
+    if description_regle:
+        description, res["source_description"] = description_regle, f"site_{methode}"
+        titre_page = (jp["titre"] if jp else "") or titre_h1 or titre_html
+    elif jp and jp["description"]:
         description, res["source_description"] = jp["description"], "jsonld"
         titre_page = jp["titre"] or titre_h1 or titre_html
     else:
@@ -325,7 +338,8 @@ def analyser_html(html, titre_offre):
 def analyser_page(url, titre_offre):
     page = telecharger(url)
     res = {"url": url, "url_finale": page.get("url_finale", url), "statut_page": page["statut"], "http": page.get("http")}
-    analyse = analyser_html(_reparer(page["html"]), titre_offre) if page["statut"] == "ok" else dict(ANALYSE_VIDE)
+    analyse = (analyser_html(_reparer(page["html"]), titre_offre, res["url_finale"])
+               if page["statut"] == "ok" else dict(ANALYSE_VIDE))
     analyse["description"] = analyse["description"][:TAILLE_DESCRIPTION_STOCKEE]
     return res | analyse
 
