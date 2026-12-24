@@ -55,6 +55,20 @@ JETON_CAPTURE = os.environ.get("JETON_CAPTURE")  # partagé avec l'extension (pa
 PREFIXES_ORIGINE_CAPTURE = ("chrome-extension://", "extension://")  # origines acceptées (à confirmer sous Edge au premier essai)
 TAILLE_MAX_CAPTURE_MO = 15
 
+# --- Agents locaux (X4 : Extracteur, Parser ; Ollama) ---
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")  # pilote lancé sous Windows, hors Docker
+MODELE_EXTRACTEUR = os.environ.get("MODELE_EXTRACTEUR", "gemma4:e4b")
+MODELE_PARSER = os.environ.get("MODELE_PARSER", "gemma4:e4b")
+PLAFOND_TEXTE_LLM = 16000  # caractères envoyés à l'Extracteur après coupure ; provisoire, à fixer après banc_extracteur.py --mesure
+NUM_CTX = 8192  # contexte Ollama ; provisoire, à ajuster avec le plafond
+DUREE_PERIODE_COUPURES_JOURS = 30  # un fichier regles/coupures/<AAAA-MM-JJ>.json par période
+PREFIXES_ID_SANS_LLM = ("france_travail_api_",)  # offres dont la description vient déjà de l'API : jamais envoyées au LLM
+
+
+def offre_sans_llm(id_unique):
+    """True si l'offre est écartée des agents (description déjà obtenue par l'API France Travail)."""
+    return str(id_unique or "").startswith(PREFIXES_ID_SANS_LLM)
+
 # --- Chemins ---
 RACINE = Path(__file__).resolve().parent
 DOSSIER_INPUT = RACINE / "input"

@@ -1,0 +1,28 @@
+{
+  "_aide": [
+    "Segments du texte de page retirés avant l'envoi au LLM (le fichier .page.txt reste complet sur disque).",
+    "Un fichier par période de 30 jours, nommé par la date de début de la période (AAAA-MM-JJ.json) ; tous les fichiers du dossier sont lus.",
+    "Ajouter une règle dans le fichier de la période en cours ; en créer un nouveau, à la main, quand la période est passée.",
+    "site : hôte sans www (ex. linkedin.com, qui couvre aussi fr.linkedin.com). Pas de '*' : une règle vaut pour un seul site.",
+    "debut : texte où commence le segment retiré (compris dans le segment), comparé sans casse, apostrophes unifiées.",
+    "fins : textes où s'arrête le segment (exclus : ils restent dans le texte), le premier trouvé après debut l'emporte ; liste vide = jusqu'à la fin de la page.",
+    "ajoute_le : AAAA-MM-JJ.",
+    "actif : false tant que la règle n'est pas confirmée sur une capture."
+  ],
+  "coupures": [
+    {
+      "site": "linkedin.com",
+      "debut": "Plus d’offres d’emploi",
+      "fins": ["À propos de l’entreprise", "About the company"],
+      "ajoute_le": "2026-12-24",
+      "actif": true
+    },
+    {
+      "site": "talent.com",
+      "debut": "Créer une alerte pour des emplois similaires",
+      "fins": [],
+      "ajoute_le": "2026-12-24",
+      "actif": true
+    }
+  ]
+}

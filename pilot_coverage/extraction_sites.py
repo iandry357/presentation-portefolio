@@ -5,18 +5,25 @@ fil des captures. Les motifs « offre expirée » sont dans regles/motifs_expire
   description_site(soup, texte_page, r)   (description, méthode) ou ("", "")
   charger_motifs()                        motifs du fichier, contrôlés (ValueError si le fichier est mal formé)
   motif_expiree(texte_page, url)          premier motif actif du site trouvé dans la page, ou ""
+  charger_coupures()                      (règles de coupure de regles/coupures/*.json, avertissements)
+  couper_page(texte_page, url)            (texte sans les segments retirés, segments retirés) avant l'envoi au LLM
 """
 import json
 import re
 import unicodedata
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
+
+import common
 
 # --- Paramètres configurables ---
 LONGUEUR_MIN_REGLE = 200  # en dessous, la règle est jugée en échec et l'extraction générique prend le relais
 BALISES_TITRE = ["h1", "h2", "h3"]
 CHEMIN_MOTIFS = Path(__file__).resolve().parent / "regles" / "motifs_expiree.json"
 CHAMPS_MOTIF = ("site", "motif", "origine", "ajoute_le", "actif")
+DOSSIER_COUPURES = Path(__file__).resolve().parent / "regles" / "coupures"
+CHAMPS_COUPURE = ("site", "debut", "fins", "ajoute_le", "actif")
 
 REGLES_SITES = {
     "linkedin.com": {
@@ -133,3 +140,86 @@ def motif_expiree(texte_page, url):
         if _norm(motif) in bas:
             return motif
     return ""
+
+
+def _bas(texte):
+    """Sans casse, apostrophes unifiées, caractère pour caractère : les positions restent celles de l'original."""
+    return texte.replace("’", "'").lower()
+
+
+def _lire_fichier_coupures(chemin):
+    try:
+        donnees = json.loads(chemin.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{chemin} mal formé, ligne {e.lineno}, colonne {e.colno} : {e.msg}") from None
+    coupures = donnees.get("coupures") if isinstance(donnees, dict) else None
+    if not isinstance(coupures, list):
+        raise ValueError(f"{chemin} : liste 'coupures' absente")
+    for i, c in enumerate(coupures, 1):
+        if not isinstance(c, dict):
+            raise ValueError(f"{chemin} : règle n° {i} n'est pas un objet {{...}}")
+        manquants = [k for k in CHAMPS_COUPURE if k not in c]
+        if manquants:
+            raise ValueError(f"{chemin} : règle n° {i}, champ(s) manquant(s) : {', '.join(manquants)}")
+        site = str(c["site"]).strip().lower()
+        if not site or "*" in site:
+            raise ValueError(f"{chemin} : règle n° {i}, site vide ou générique ('*' refusé)")
+        if not str(c["debut"]).strip():
+            raise ValueError(f"{chemin} : règle n° {i}, debut vide")
+        if not isinstance(c["fins"], list) or not all(isinstance(f, str) and f.strip() for f in c["fins"]):
+            raise ValueError(f"{chemin} : règle n° {i}, fins doit être une liste de textes non vides (ou [])")
+        if not isinstance(c["actif"], bool):
+            raise ValueError(f"{chemin} : règle n° {i}, actif doit valoir true ou false (sans guillemets)")
+        try:
+            date.fromisoformat(str(c["ajoute_le"]))
+        except ValueError:
+            raise ValueError(f"{chemin} : règle n° {i}, ajoute_le doit être au format AAAA-MM-JJ") from None
+    return coupures
+
+
+def charger_coupures(dossier=DOSSIER_COUPURES):
+    """Règles de tous les fichiers <AAAA-MM-JJ>.json du dossier, lues à chaque appel, et avertissements.
+    Fichiers lus par date croissante : pour un même site et un même debut, la règle la plus récente l'emporte.
+    ValueError si un fichier est mal nommé ou mal formé. Dossier absent ou vide : aucune règle."""
+    regles, avertissements = {}, []
+    if not dossier.is_dir():
+        return [], []
+    for chemin in sorted(dossier.glob("*.json")):
+        try:
+            debut_periode = date.fromisoformat(chemin.stem)
+        except ValueError:
+            raise ValueError(f"{chemin} : nom attendu AAAA-MM-JJ.json (date de début de la période)") from None
+        fin_periode = debut_periode + timedelta(days=common.DUREE_PERIODE_COUPURES_JOURS)
+        for c in _lire_fichier_coupures(chemin):
+            ajoute = date.fromisoformat(str(c["ajoute_le"]))
+            if not debut_periode <= ajoute < fin_periode:
+                avertissements.append(f"{chemin.name} : règle {c['site']} « {c['debut']} » ajoutée le {ajoute}, "
+                                      f"hors période ({debut_periode} → {fin_periode - timedelta(days=1)})")
+            cle = (str(c["site"]).strip().lower(), _bas(str(c["debut"]).strip()))
+            if cle in regles:
+                avertissements.append(f"{chemin.name} : règle {cle[0]} « {c['debut']} » déjà présente dans "
+                                      f"{regles[cle]['_fichier']}, remplacée")
+            regles[cle] = {**c, "_fichier": chemin.name}
+    return list(regles.values()), avertissements
+
+
+def couper_page(texte_page, url, coupures=None):
+    """Retire du texte de page les segments des règles actives du site (debut compris, fin exclue ; sans fin trouvée :
+    jusqu'au bout). Première occurrence de debut seulement. Retourne (texte, [(debut, nb_caracteres_retires), ...])."""
+    if coupures is None:
+        coupures, _ = charger_coupures()
+    hote = _hote(url)
+    retires = []
+    for c in coupures:
+        if not c["actif"] or not _du_site(hote, str(c["site"]).strip().lower()):
+            continue
+        bas = _bas(texte_page)
+        debut = bas.find(_bas(c["debut"]))
+        if debut < 0:
+            continue
+        apres = debut + len(c["debut"])
+        fins = [i for i in (bas.find(_bas(f), apres) for f in c["fins"]) if i >= 0]
+        fin = min(fins) if fins else len(texte_page)
+        retires.append((c["debut"], fin - debut))
+        texte_page = texte_page[:debut].rstrip() + "\n" + texte_page[fin:].lstrip()
+    return texte_page, retires

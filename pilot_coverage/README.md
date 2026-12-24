@@ -7,7 +7,8 @@ et BigQuery est en lecture seule. Cahier : `_docs-local/specs/pilot-coverage.md`
   domaine, sitemaps). Conservée, désactivée par défaut à partir de X3.
 - **Phase 2 (à partir du 2026-12-21)** : capture manuelle depuis Edge (extension et service local), traitée en
   priorité par `run_all.bat`. Étapes X1 à X5 du cahier.
-  LinkedIn : déplier les « … plus » avant de capturer, sinon le texte replié manque.
+  LinkedIn : inutile de déplier les « … plus » pour la description, le texte replié est déjà dans la page (vérifié sur
+  Elevate et IDEMIA) ; le bloc « Priorités de l'entreprise » est peut-être tronqué sans dépliage (à vérifier).
 
 Les sites d'offres (APEC, HelloWork, etc.) ne sont jamais collectés automatiquement (CGU, droit des bases de données).
 
