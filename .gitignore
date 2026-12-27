@@ -192,3 +192,7 @@ realisations/kyc-pseudonymisation/venv-kyc/
 realisations/kyc-pseudonymisation/data/
 realisations/kyc-pseudonymisation/ml/results/
 realisations/kyc-pseudonymisation/ml/models/
+
+# --- Agence 402 ---
+realisations/agence402/.env
+realisations/agence402/data/
