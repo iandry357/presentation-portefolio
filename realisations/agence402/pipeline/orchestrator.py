@@ -1,12 +1,13 @@
 """
 Orchestrateur du pipeline Agence 402.
 Étapes : collecte (site -> data/pages/<jour>/), postes (règles -> data/extraction/<jour>/postes.json),
-entreprise (LLM local + ancrage -> data/extraction/<jour>/entreprise.json), chargement (BigQuery, 4 tables),
-tout (collecte -> postes -> entreprise -> chargement, sur le jour courant).
-Les étapes collecte, postes et entreprise laissent une trace (durée, statut, volumes) dans
+entreprise (LLM local + ancrage -> data/extraction/<jour>/entreprise.json),
+rapprochement (postes × profil, LLM local -> data/extraction/<jour>/rapprochement.json), chargement (BigQuery, 5 tables),
+tout (collecte -> postes -> entreprise -> rapprochement -> chargement, sur le jour courant).
+Les étapes collecte, postes, entreprise et rapprochement laissent une trace (durée, statut, volumes) dans
 data/extraction/<jour>/executions.json, chargée dans la table executions par l'étape chargement.
-  python pipeline/orchestrator.py --etape collecte|tout                                  (toujours le jour courant, UTC)
-  python pipeline/orchestrator.py --etape postes|entreprise|chargement [--jour AAAA-MM-JJ]   (défaut : aujourd'hui, UTC)
+  python pipeline/orchestrator.py --etape collecte|tout                                                (jour courant, UTC)
+  python pipeline/orchestrator.py --etape postes|entreprise|rapprochement|chargement [--jour AAAA-MM-JJ]   (défaut : aujourd'hui)
 """
 import argparse
 import json
@@ -15,6 +16,7 @@ import sys
 from datetime import datetime, timezone
 from typing import Dict
 
+from matching import rapprochement
 from pipeline import config
 from pipeline.collectors import site
 from pipeline.loaders import bigquery_loader
@@ -27,13 +29,25 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-ETAPES = ["collecte", "postes", "entreprise", "chargement", "tout"]
-SEQUENCE_TOUT = ["collecte", "postes", "entreprise", "chargement"]
-ETAPES_TRACEES = ("collecte", "postes", "entreprise")   # chargement : visible dans les logs seulement
+ETAPES = ["collecte", "postes", "entreprise", "rapprochement", "chargement", "tout"]
+SEQUENCE_TOUT = ["collecte", "postes", "entreprise", "rapprochement", "chargement"]
+ETAPES_TRACEES = ("collecte", "postes", "entreprise", "rapprochement")   # chargement : visible dans les logs seulement
 
 
 def _aujourdhui() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
+def _trace_llm(doc: Dict, nb_elements: int) -> Dict:
+    """Champs de trace d'une étape LLM, tirés du document qu'elle a écrit."""
+    durees = doc.get("durees", {})
+    return {
+        "nb_elements": nb_elements,
+        "modele": doc.get("modele"),
+        "nb_appels": durees.get("nb_appels"),
+        "llm_s": durees.get("llm_s"),
+        "chargement_modele_s": durees.get("chargement_modele_s"),
+    }
 
 
 def _executer(etape: str, jour: str) -> Dict:
@@ -45,14 +59,10 @@ def _executer(etape: str, jour: str) -> Dict:
     if etape == "entreprise":
         extraction.extraire(jour)
         fiche = json.loads((config.EXTRACTION_DIR / jour / "entreprise.json").read_text(encoding="utf-8"))
-        durees = fiche.get("durees", {})
-        return {
-            "nb_elements": sum(bloc.get("ancrees", 0) for bloc in fiche.get("controle", {}).values()),
-            "modele": fiche.get("modele"),
-            "nb_appels": durees.get("nb_appels"),
-            "llm_s": durees.get("llm_s"),
-            "chargement_modele_s": durees.get("chargement_modele_s"),
-        }
+        return _trace_llm(fiche, sum(bloc.get("ancrees", 0) for bloc in fiche.get("controle", {}).values()))
+    if etape == "rapprochement":
+        doc = rapprochement.rapprocher(jour)
+        return _trace_llm(doc, len(doc["postes"]))
     if etape == "chargement":
         bigquery_loader.charger(jour)
         return {}

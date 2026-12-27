@@ -48,3 +48,53 @@ DATA_DIR = BASE_DIR / "data"
 PAGES_DIR = DATA_DIR / "pages"
 EXTRACTION_DIR = DATA_DIR / "extraction"
 FICHIER_PROFIL = DATA_DIR / "profil.json"
+
+# Rapprochement postes × profil (matching/rapprochement.py)
+# Score par règle : couvert = 1, partiel = 0,5, absent ou non évalué = 0 ; « couvert » sans preuve ancrée compte « partiel »
+VALEURS_STATUT = {"couvert": 1.0, "partiel": 0.5, "absent": 0.0, "non_evalue": 0.0}
+POIDS_PROFIL = 3        # critères « Votre profil »
+POIDS_ATOUTS = 1        # critères « Les plus »
+SEUILS_NIVEAU = [(70, "fort"), (50, "moyen"), (0, "faible")]   # score sur 100, premier seuil atteint
+# Critère d'années d'expérience : écarté de l'évaluation et du score (années calculées à part, pour information)
+MOTIF_CRITERE_EXPERIENCE = r"ans d.exp[ée]rience"
+MOTIF_STAGE = r"stagiaire|\bstage\b"     # expériences exclues du calcul des années
+# Expériences de recherche (bloc d'expérience du profil, accents perdus compris : « thse ») ; années calculées à part
+MOTIF_RECHERCHE = r"laboratoire|recherche(?! d.emploi)|\bANR\b|IRISA|LIFAT|INRAE|IRSTEA|MNHN|th[eè]?se"
+PREFIXE_FAIT_RECHERCHE = "Recherche :"   # faits de CONTEXTE_CANDIDAT comparés au parcours des fondateurs (années communes)
+# Étapes de recherche dans le parcours des fondateurs (entreprise.json), pour les années communes calculées par règle
+MOTIF_RECHERCHE_FONDATEURS = r"recherche|data science|machine learning"
+# Contrôle de pertinence d'une preuve « couvert » : au moins un terme significatif commun avec le critère
+# (comparaison sur les LONGUEUR_RACINE premiers caractères, termes d'au moins LONGUEUR_MIN_TERME caractères)
+LONGUEUR_MIN_TERME = 4
+LONGUEUR_RACINE = 5
+# Faits fournis au LLM en plus du profil (les preuves peuvent en être tirées) : un fait court par ligne, à tenir à jour
+CONTEXTE_CANDIDAT = [
+    "Formation : Master en systèmes d'information pour l'aide à la décision (informatique, orientation data science)",
+    "Langues : français courant ; anglais : compétence professionnelle complète",
+    "Recherche : stage de recherche au LIFAT sur les systèmes de recommandation pour SAP WebIntelligence, "
+    "en appui à une thèse (2017)",
+    "Recherche : stage de recherche LIFAT et CESR, comparaison d'exemplaires de livres anciens de la Renaissance "
+    "par réseau siamois en deep learning (2018)",
+    "Recherche : Data Engineer avec IRSTEA (INRAE) et le MNHN sur le projet ANR VGI4BIO, biodiversité et pratiques "
+    "agricoles (2018-2019)",
+    "Recherche : Data Scientist avec le laboratoire IRISA et le MNHN sur le projet HEADWORK, machine learning pour "
+    "la validation des photos d'insectes pollinisateurs du programme SPIPOLL (2020-2021)",
+    "PyTorch : mission ML Engineer SIBELIANTHE (2026) et entraînement local des modèles de la plateforme portfolio "
+    "(QLoRA, YOLO, CamemBERT, ViT)",
+    "Pseudonymisation de formulaires KYC scannés (POC) : OCR local RapidOCR, détection des données personnelles "
+    "par NER zero-shot GLiNER et par règles, pseudonymes cohérents dans l'image",
+    "Mesure de la fuite de données personnelles après pseudonymisation (POC KYC) : contrôle par re-OCR, fuite relue 3,4 %",
+    "Service FastAPI CPU de pseudonymisation déployé sur un serveur OVH, réveillé à la demande",
+    "Détection de zones de documents d'assurance par YOLO (mAP50 0,51)",
+    "NER CamemBERT sur des documents d'assurance (F1 0,84)",
+    "Affinage QLoRA de Qwen2.5-1.5B, évalué par win-rate (29 %)",
+    "Graph RAG sur Neo4j pour une veille R&D pharmaceutique",
+    "Mistral 7B affiné par QLoRA (win-rate 46,7 %), servi par llama-server sur un serveur dédié",
+    "Agent ReAct et RAG juridique sur le Code général des impôts, avec citation obligatoire des sources",
+    "Qwen2.5-3B servi en local par llama-server",
+    "Classement quotidien d'offres d'emploi par LLM local gemma4 (Ollama, GPU local), rappel 91,4 % au seuil 60",
+    "Pipelines de données vers BigQuery et transformations dbt",
+    "Plateforme portfolio : FastAPI, Next.js, PostgreSQL pgvector, Docker, CI/CD GitHub Actions",
+    "Infrastructure as code Terraform sur GCP et Scaleway",
+    "Contrôle d'accès par jeton httpOnly et protection anti brute-force sur la plateforme portfolio",
+]

@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Code source
 COPY pipeline/ ./pipeline/
+COPY matching/ ./matching/
 
 # Le .env et gcp_sa_sg.json sont montés via volumes, jamais copiés dans l'image ; data/ est monté (résultats sur l'hôte)
 CMD ["python", "pipeline/orchestrator.py", "--etape", "collecte"]

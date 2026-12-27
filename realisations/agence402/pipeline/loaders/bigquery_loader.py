@@ -1,10 +1,13 @@
 """
 Chargement BigQuery — Agence 402 (dataset agence402), pour un jour de collecte.
-  pages_brutes : une ligne par page collectée, table remplacée.
-  postes       : une ligne par poste, MERGE sur id_poste (premiere_vue, derniere_vue, statut ouvert / retiré).
-  entreprise   : une ligne, fiche complète en JSON sérialisé (fiche_json), table remplacée.
-  executions   : une ligne par étape exécutée (traces locales executions.json), ajout sans doublon (etape, debut).
-Entrée : data/pages/<jour>/ (index.json + .txt) et data/extraction/<jour>/ (postes.json, entreprise.json, executions.json).
+  pages_brutes  : une ligne par page collectée, table remplacée.
+  postes        : une ligne par poste, MERGE sur id_poste (premiere_vue, derniere_vue, statut ouvert / retiré).
+  entreprise    : une ligne, fiche complète en JSON sérialisé (fiche_json), table remplacée.
+  rapprochement : une ligne par poste, résultat complet en JSON sérialisé (resultat_json), table remplacée ;
+                  donnée privée (servie derrière l'accès privé du backend).
+  executions    : une ligne par étape exécutée (traces locales executions.json), ajout sans doublon (etape, debut).
+Entrée : data/pages/<jour>/ (index.json + .txt) et data/extraction/<jour>/ (postes.json, entreprise.json,
+rapprochement.json, executions.json).
 Un jour plus ancien que les pages déjà en base est refusé (il retirerait des postes encore ouverts).
 Chaque table est rechargeable sans effet de bord : relancer l'étape après un échec partiel suffit.
 """
@@ -25,8 +28,10 @@ TABLE_PAGES = "pages_brutes"
 TABLE_POSTES = "postes"
 TABLE_POSTES_JOUR = "_postes_jour"      # table de passage du MERGE, supprimée après usage
 TABLE_ENTREPRISE = "entreprise"
+TABLE_RAPPROCHEMENT = "rapprochement"
 TABLE_EXECUTIONS = "executions"
 FICHIER_EXECUTIONS = "executions.json"  # traces écrites par l'orchestrateur dans data/extraction/<jour>/
+FICHIER_RAPPROCHEMENT = "rapprochement.json"
 STATUT_OUVERT = "ouvert"
 STATUT_RETIRE = "retiré"
 
@@ -68,6 +73,25 @@ SCHEMA_ENTREPRISE = [
     bigquery.SchemaField("valeurs_controlees", "INT64"),
     bigquery.SchemaField("valeurs_ancrees", "INT64"),
     bigquery.SchemaField("fiche_json", "STRING"),      # entreprise.json complet, lu tel quel par le backend
+    bigquery.SchemaField("charge_le", "TIMESTAMP", mode="REQUIRED"),
+]
+
+SCHEMA_RAPPROCHEMENT = [
+    bigquery.SchemaField("jour", "DATE", mode="REQUIRED"),
+    bigquery.SchemaField("id_poste", "STRING", mode="REQUIRED"),
+    bigquery.SchemaField("titre", "STRING"),
+    bigquery.SchemaField("empreinte", "STRING"),
+    bigquery.SchemaField("version_profil", "STRING"),
+    bigquery.SchemaField("version_consignes", "STRING"),
+    bigquery.SchemaField("modele", "STRING"),
+    bigquery.SchemaField("score", "INT64"),
+    bigquery.SchemaField("niveau", "STRING"),
+    bigquery.SchemaField("score_profil", "FLOAT64"),
+    bigquery.SchemaField("score_atouts", "FLOAT64"),
+    bigquery.SchemaField("annees_experience", "FLOAT64"),
+    bigquery.SchemaField("depuis_cache", "BOOL"),
+    bigquery.SchemaField("resultat_json", "STRING"),   # entrée complète du poste dans rapprochement.json
+    bigquery.SchemaField("genere_le", "TIMESTAMP"),
     bigquery.SchemaField("charge_le", "TIMESTAMP", mode="REQUIRED"),
 ]
 
@@ -208,6 +232,41 @@ def _charger_entreprise(client: bigquery.Client, jour: str, maintenant: datetime
     return 1
 
 
+def _charger_rapprochement(client: bigquery.Client, jour: str, maintenant: datetime) -> int:
+    chemin = config.EXTRACTION_DIR / jour / FICHIER_RAPPROCHEMENT
+    if not chemin.exists():
+        logger.warning(f"⚠️  Pas de rapprochement ({chemin}) : table rapprochement inchangée")
+        return 0
+    doc = _lire_json(chemin)
+    if not doc.get("postes"):
+        logger.warning("⚠️  Rapprochement sans poste : table rapprochement inchangée")
+        return 0
+    lignes = [
+        {
+            "jour": doc["jour"],
+            "id_poste": p["id_poste"],
+            "titre": p.get("titre"),
+            "empreinte": p.get("empreinte"),
+            "version_profil": doc.get("version_profil"),
+            "version_consignes": doc.get("version_consignes"),
+            "modele": doc.get("modele"),
+            "score": p.get("score"),
+            "niveau": p.get("niveau"),
+            "score_profil": p.get("score_profil"),
+            "score_atouts": p.get("score_atouts"),
+            "annees_experience": (p.get("experience") or {}).get("annees_hors_stages"),
+            "depuis_cache": p.get("depuis_cache"),
+            "resultat_json": json.dumps(p, ensure_ascii=False),
+            "genere_le": doc.get("genere_le"),
+            "charge_le": maintenant.isoformat(),
+        }
+        for p in doc["postes"]
+    ]
+    nb = _ecrire(client, TABLE_RAPPROCHEMENT, SCHEMA_RAPPROCHEMENT, lignes, bigquery.WriteDisposition.WRITE_TRUNCATE)
+    logger.info(f"✅ {nb} rapprochements -> {_ref(TABLE_RAPPROCHEMENT)} (table remplacée)")
+    return nb
+
+
 def _charger_executions(client: bigquery.Client, jour: str, maintenant: datetime) -> int:
     chemin = config.EXTRACTION_DIR / jour / FICHIER_EXECUTIONS
     if not chemin.exists():
@@ -234,7 +293,7 @@ def _charger_executions(client: bigquery.Client, jour: str, maintenant: datetime
 
 
 def charger(jour: str) -> Dict[str, int]:
-    """Charge les données locales du <jour> dans les 4 tables ; renvoie le nombre de lignes par table."""
+    """Charge les données locales du <jour> dans les 5 tables ; renvoie le nombre de lignes par table."""
     client = _client()
     _controler_jour(client, jour)
     maintenant = datetime.now(timezone.utc)
@@ -242,6 +301,7 @@ def charger(jour: str) -> Dict[str, int]:
         TABLE_PAGES: _charger_pages(client, jour, maintenant),
         TABLE_POSTES: _charger_postes(client, jour, maintenant),
         TABLE_ENTREPRISE: _charger_entreprise(client, jour, maintenant),
+        TABLE_RAPPROCHEMENT: _charger_rapprochement(client, jour, maintenant),
         TABLE_EXECUTIONS: _charger_executions(client, jour, maintenant),
     }
     logger.info(f"📦 BigQuery {config.BQ_DATASET} {json.dumps(bilan)}")
