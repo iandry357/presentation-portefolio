@@ -144,3 +144,13 @@ resource "google_bigquery_dataset" "wavestone_veille" {
     prevent_destroy = true
   }
 }
+
+resource "google_bigquery_dataset" "agence402" {
+  dataset_id  = "agence402"
+  location    = var.bq_location
+  description = "Agence 402 — activité, offres et postes ouverts (site agence402.com) et rapprochement avec le profil (LLM local)"
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
