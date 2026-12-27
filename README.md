@@ -40,7 +40,8 @@ Plateforme full-stack d'intelligence de recherche d'emploi, construite en solo, 
 | **Observatoire Marché** | Analytics BigQuery temps réel sur le marché de l'emploi data/ML (Q01–Q11), désormais servi par une **couche de transformation dbt** (Q01–Q10 lisent des tables agrégées, Q11 reste en lecture directe) |
 | **Feedback** | Système de retour visiteur intégré sur toutes les pages |
 | **Accès public / privé** | Version publique des offres pour tout visiteur ; statut, notes, fiches, Explorer, Companies et actions d'écriture réservés derrière un code unique (session de 15 min glissantes, cookie httpOnly) |
-| **Réalisations** | 7 MVPs — Sanofi (Graph RAG + LLM fine-tuné), Savencia (NLP + Computer Vision), SG Assurances (YOLO + NER + QLoRA), Banque de France (Classification + RAG + Scoring EBA), Gestion Patrimoine (RAG juridique + function calling ReAct), Top Offres (classement quotidien des offres par LLM local, dbt, BigQuery), Immobilier (DPE + DVF + BDNB, Paris 75, BigQuery) |
+| **Réalisations** | 7 MVPs et 1 POC listés — Sanofi (Graph RAG + LLM fine-tuné), Savencia (NLP + Computer Vision), SG Assurances (YOLO + NER + QLoRA), Banque de France (Classification + RAG + Scoring EBA), Gestion Patrimoine (RAG juridique + function calling ReAct), Top Offres (classement quotidien des offres par LLM local, dbt, BigQuery), Immobilier (DVF + DPE + BDNB, loyers, carte IGN, assistant juridique, Paris 75), KYC pseudonymisation (POC : OCR + NER zero-shot sur formulaires scannés, mesure des fuites) |
+| **POC de veille entreprise** | Pages non listées (noindex) : SQLI, Beelix, Wavestone — veille + Ask AI (RAG) + topic modeling, construits en quelques jours pour un échange avec l'entreprise |
 
 ---
 
@@ -62,15 +63,21 @@ Backend (FastAPI — Scaleway Serverless Container)
           │     ├── Scoring hybride (BM25 + VoyageAI + rerank-2)
           │     └── Enrichissement CrewAI (Parser → Analyste → Rédacteur)
           │
-          ├── Routers Réalisations (sanofi / savencia / sg / banque_de_france / gestion_patrimoine)
+          ├── Routers Réalisations (sanofi / savencia / sg / banque_de_france / gestion_patrimoine / kyc_pseudonymisation)
           │     ├── orchestrator_client.py ──► Orchestrateur OVH :8080
           │     │                                 │
           │     │                                 ▼
-          │     │                        Wake-on-demand des services ML
+          │     │                        Wake-on-demand des services ML et des llama-server
           │     │                        (démarrage/arrêt containers Docker,
-          │     │                         timer d'inactivité 5 min)
+          │     │                         timer d'inactivité 5 min, groupe llama limité à 2 actifs)
           │     │
           │     └── profil_agent.py (gestion_patrimoine) ──► Mistral / Gemini (LiteLLM, appel direct, pas de service dédié)
+          │
+          ├── Routers Top Offres / Immobilier ──► BigQuery (comptes de service dédiés) ;
+          │     Immobilier : + ChromaDB `referentiel_immobilier` (assistant, embeddings Mistral),
+          │     API IGN (Géoplateforme, API Carto) et Géorisques
+          │
+          ├── Routers POC de veille (sqli / beelix / wavestone) ──► BigQuery + ChromaDB (RAG)
           │
           ├── Contrôle d'accès public / privé (/access) — gardes sur Explorer, Companies, routes d'écriture jobs
           │
@@ -87,14 +94,15 @@ Backend (FastAPI — Scaleway Serverless Container)
 
 OVH VPS (51.68.130.23) — Compute ML / VectorDB
     ├── ChromaDB (port 8000, always-on)
-    ├── Sanofi   : ml-service (8001), Neo4j (7474/7687), llama-server Mistral 7B (8006)
+    ├── Sanofi   : ml-service (8001), Neo4j (7474/7687), llama-server Mistral 7B (8006, conteneur à la demande)
     ├── Savencia : ml-service (8002)
-    ├── SG Assurances   : ml-service (8003), llama-server Qwen fine-tuné (8005)
-    ├── Embedding Service (8004) — partagé SG Assurances + Banque de France + Gestion Patrimoine
+    ├── SG Assurances   : ml-service (8003), llama-server Qwen fine-tuné (8005, conteneur à la demande)
+    ├── Embedding Service (8004) — partagé SG Assurances, Banque de France, Gestion Patrimoine, Top Offres, POC de veille
     ├── Banque de France : ml-service (8007) — classification, topic modeling, scoring EBA
-    └── Gestion Patrimoine : ml-service (8008, function calling ReAct), llama-server Qwen2.5-3B base (8009)
+    ├── Gestion Patrimoine : ml-service (8008, function calling ReAct), llama-server Qwen2.5-3B base (8009, conteneur à la demande)
+    └── KYC pseudonymisation : ml-service (8010, CPU) — OCR, NER zero-shot, pseudonymisation, contrôle par re-OCR
     (Top Offres : aucun service dédié ; réutilise l'Embedding Service 8004 via l'orchestrateur — le worker tourne en local)
-    (Immobilier : aucun service OVH ; pipeline local → BigQuery `immobilier`, lu par le backend avec un compte de service dédié)
+    (Immobilier : aucun service OVH hors ChromaDB ; pipeline local → BigQuery `immobilier`, lu par le backend avec un compte de service dédié)
 ```
 
 ---
@@ -117,7 +125,7 @@ Chaque MVP suit le même pattern structurel : **pipeline ETL → ML Service OVH 
 - Profils de clusters (Mature / Émergent / Exploratoire / Actif) basés sur `bio_score_avg` × `approved_drug_rate`
 - Fine-tuning Mistral 7B (QLoRA) sur corpus drug discovery — win-rate **46,7 %** vs modèle de base
 - Endpoint Graph RAG dédié (Neo4j + LLM fine-tuné), intégré dans la vue clusters (~125–140s de réponse)
-- Serving : llama.cpp, OVH port 8006 (`-c 2048`)
+- Serving : llama.cpp, OVH port 8006 (`-c 2048`), conteneur `llama-sanofi` déclaré dans l'orchestrateur mais laissé arrêté (génération > 146 s en CPU)
 - Modèle enregistré dans Vertex AI Model Registry (adaptateurs LoRA sur GCS, bucket `sanofi-models`)
 
 ### Savencia — ✅ En production
@@ -136,7 +144,7 @@ Chaque MVP suit le même pattern structurel : **pipeline ETL → ML Service OVH 
   - YOLO document detection — mAP50 = 0.51 (4 classes : contract, identity, amount, signature)
   - CamemBERT NER — F1 = 0.84 (5 entités : NUMERO_POLICE, NOM_ASSURE, MONTANT, DATE, ADRESSE)
   - QLoRA Qwen2.5-1.5B — win-rate = 29 % (r=32, lora_alpha=64, NEFTune noise_alpha=5)
-- Serving : llama.cpp sur OVH port 8005 (Q4_K_M ~934 Mo, ~20 tok/sec CPU)
+- Serving : llama.cpp sur OVH port 8005 (Q4_K_M ~934 Mo, ~20 tok/sec CPU), conteneur `llama-sg` réveillé à la demande par l'orchestrateur
 - ML Service OVH port 8003, Embedding Service port 8004 (partagé avec Banque de France et Gestion Patrimoine)
 
 ### Banque de France — ✅ En production
@@ -156,7 +164,7 @@ Chaque MVP suit le même pattern structurel : **pipeline ETL → ML Service OVH 
 - Pipeline ETL Légifrance (API PISTE) → 213 articles du Code Général des Impôts, 761 chunks (chunking par marqueurs juridiques), BigQuery `referentiel_patrimoine` + ChromaDB
 - `assistant_agent` : function calling **simulé par prompt (pattern ReAct)** — pas de function calling natif OpenAI-style, choix délibéré pour la robustesse sur un petit modèle local quantifié et la cohérence avec le pattern d'appel `llama-server` existant (SG/Sanofi)
 - Anti-hallucination stricte : refus explicite si aucun article pertinent trouvé, citation obligatoire (numéro d'article + URL Légifrance) sur toute réponse
-- Serving : llama.cpp, OVH port 8009, Qwen2.5-3B-Instruct **base** (non fine-tuné), `-c 4096`
+- Serving : llama.cpp, OVH port 8009, Qwen2.5-3B-Instruct **base** (non fine-tuné), `-c 4096`, conteneur `llama-gp` réveillé à la demande par l'orchestrateur (heartbeat envoyé par le service ML pendant les requêtes longues)
 - ML Service OVH port 8008 (boucle ReAct + `search_referentiel`)
 - Frontend dédié : flux séquentiel profil → chat, format de conversation propre (carte profil persistante + fil de discussion, articles cités en pastilles cliquables)
 - **Statut** : en production — testé de bout en bout (génération profil → RAG → réponse citée, latence mesurée ~94s sur ce VPS), mergé dans `infra-scaleway-v1.1`
@@ -168,8 +176,8 @@ Chaque MVP suit le même pattern structurel : **pipeline ETL → ML Service OVH 
 - Pipeline local (Windows, Docker, GPU) : sélection et dédoublonnage dbt, filtres durs marqués (stage, alternance, hors Île-de-France), enrichissement des entreprises (API Recherche d'entreprises, secteur par recherche web + LLM local), similarité par embeddings (service OVH partagé, port 8004), scoring par LLM local `gemma4:e4b` sur Ollama, **une offre par appel** (écart nul entre copies identiques contre 11,5 à 16 points en lots de 5 à 20)
 - Porte de contrôle dbt avant fusion (tests sur le staging : un échec ne fusionne rien) ; marts `mart_top_du_jour` et `mart_stats` dans BigQuery `top_offres`
 - Évaluation : rappel de 91,4 % à un seuil de 60 sur les offres déjà postulées ou enregistrées (lots de 1), benchmark de 5 modèles, run réel de 170 offres en 531 s
-- Backend `/top-offres` : statistiques publiques ; Top du jour, Entreprises, décisions « intéressé / pas intéressé » (brouillon dans `job_offers`, contrôle de doublon) et correction du type d'entreprise réservés au code d'accès
-- Frontend : `/realisations/top-offres` — vue d'ensemble (graphiques), Top du jour, Entreprises (tableau triable, offres dépliables), Brouillons ; `/jobs` adapté au statut `brouillon`
+- Backend `/top-offres` : statistiques publiques ; Top du jour (filtre « Métier cible », pagination, offres expirées), Entreprises, décisions « intéressé / pas intéressé » (brouillon dans `job_offers` pré-rempli depuis l'API France Travail, contrôle de doublon, offres déjà dans `/jobs` masquées du top) et correction du type d'entreprise réservés au code d'accès
+- Frontend : `/realisations/top-offres` — vue d'ensemble (graphiques), Top du jour, Entreprises (tableau triable, offres dépliables), Brouillons ; `/jobs` adapté au statut `brouillon` (brouillon vide complété à l'ouverture)
 - Serving : aucun service dédié ; seul l'Embedding Service OVH (8004) est utilisé, via l'orchestrateur
 - Backlog assumé : clôture de l'évaluation (objectif de rappel, garde-fou GPU, revue du prompt), Planificateur de tâches Windows, groupes par mot-clé, bonus de mots-clés, signal de récurrence
 
@@ -177,11 +185,38 @@ Chaque MVP suit le même pattern structurel : **pipeline ETL → ML Service OVH 
 *Veille immobilière Paris (75) sur données ouvertes : repérer qu'un bien s'est amélioré (DPE refait) et situer son prix — support d'échange avec un agent immobilier indépendant*
 
 - V1 (en production le 2026-10-20) : DPE ADEME (échantillon de 97 937 DPE chargé, 854 971 au total) et DVF Etalab 2021-2025 (145 128 ventes validées), pipeline Docker → BigQuery `immobilier`, agrégats, page avec carte des arrondissements et repères pédagogiques
-- BDNB CSTB (en production le 2026-10-22) : 6 tables `bdnb_*` (1,12 Go), agrégats, onglet « Bâtiments (BDNB) » à 3 vues (Prix et DPE, Profil du parc, Sources et qualité), textes pédagogiques calculés
-- Accès : agrégats publics (cellules de moins de 5 ventes masquées si verrouillé), liste des DPE refaits en privé
-- Serving : aucun service OVH, pas de ML ; le backend lit BigQuery avec un compte de service dédié
-- Backlog assumé : pipeline DPE complet, relecture des CGU DGFiP, phase 4 (fiche bien)
+- BDNB CSTB (en production le 2026-10-22) : 6 tables `bdnb_*` (1,12 Go), agrégats, onglet « Bâtiments (BDNB) », textes pédagogiques calculés ; DVF Etalab à jour (livraison 2026-10), ventes rattachées à un bâtiment à 97,8 %, vue « Analyse »
+- Référentiel bailleur (2026-10-25 et 26) : vue « Loyers » (encadrement des loyers de Paris, ODbL, 148 034 ventes rattachées à un quartier sur 151 897, soit 97,5 %, cube `agg_loyers_ventes`) et « Assistant immobilier » : corpus de 385 chunks (Légifrance via PISTE : loi 89-462, décret 2002-120, CCH, CGI, lois de finances 2022-2026 ; BOFiP), recherche BM25 + `mistral-embed` + fusion RRF (20/20 au top 8 sur le jeu de 20 questions), réponse Gemini puis Mistral avec citation obligatoire, public avec limite de débit
+- Géoplateforme et BDNB complémentaire (2026-10-27) : vue « Carte » (Plan IGN, cadastre, adresse, parcelle qui contient le point et zone d'urbanisme au clic, API Carto), rapport Géorisques au clic, 6 tables BDNB complémentaires (fichiers fonciers, BD Topo, copropriétés, risques, urbanisme, Sitadel) et cube « Ventes et bâti » (époque, taille de copropriété, inondation, patrimoine)
+- Organisation de la page (2026-10-28, version en ligne) : sept entrées (Ventes, Diagnostics, Immeubles, Croisement, Exploration, Sources, Qualité) avec une période commune paramétrable depuis le 2025-05-01 ; tables `org_*` construites à côté de l'existant (cubes au mois, `org_dpe_ademe` : 218 309 DPE collectés depuis l'API ADEME, `org_sources` datées, 24 indicateurs `org_qualite`) ; tableaux bruts téléchargeables en CSV (50 000 lignes au plus, 23 colonnes BDNB complémentaires) ; anciens onglets masqués par une constante, code conservé
+- Accès : agrégats publics (cellules de moins de 5 ventes masquées si verrouillé) ; tableaux bruts réservés au code d'accès, ouverts temporairement pour la démonstration
+- Serving : aucun service OVH hors ChromaDB, pas de ML entraîné ; le backend lit BigQuery avec un compte de service dédié
+- Constat honnête : les prix varient peu avec la classe DPE (F+G contre D : +1,1 % sur la période commune)
+- Backlog assumé : pipeline DPE V1 complet, caractéristiques de la parcelle derrière le code d'accès, loyers v2 (époque d'après les fichiers fonciers), affichage mobile, 404 intermittents de Géorisques, phase 4 (fiche bien)
 - Détail et lancement : `realisations/immobilier/README.md`
+
+### KYC pseudonymisation — ✅ En production (POC)
+*Pseudonymiser des formulaires KYC scannés sans données d'entraînement, avec une mesure honnête des fuites résiduelles*
+
+- Chaîne CPU, sans entraînement : OCR RapidOCR (ONNX, détection v5 mobile + reconnaissance v6 small, 2,1 s par page) → détection GLiNER2-PII zero-shot (seuil 0,05) + règles avec validateurs (email, IBAN mod 97, NIR avec clé, téléphone, dates, code postal, NIF et pièce d'identité avec contexte) + règles de mise en page (clé de formulaire → valeur) → alignement sur les mots → aplat avec pseudonyme (`[NOM_1]`) → contrôle par re-OCR de l'image rendue
+- Pseudonymes cohérents dans un dossier ; table de correspondance chiffrée AES-256-GCM liée au dossier, stockée à part ; purge des tables et des données dérivées ; aucune valeur en clair dans les réponses ni les journaux
+- Jeux d'évaluation au format unique : ai4privacy-fr (1 500 phrases, 2 885 entités) et XFUND-fr (149 formulaires train, 50 val ; clés annotées par règles + LLM local + revue manuelle) ; taxonomie de 13 codes en 5 familles
+- Niveau A (texte, ai4privacy-fr) : masquage **0,952** ; nom 0,931, date 0,982, adresse 0,949 (cible 0,90)
+- Niveau B (image, XFUND-fr val, passage unique, 502 valeurs sensibles) : **fuite relue 3,4 % [2,1 – 5,4]** (cible < 5 % atteinte), fuite par couverture 6,2 %, **sur-masquage 18,4 %** (cible 15 % ratée) ; seconde passe guidée par le contrôle mesurée et écartée (aucune variante sans hausse du sur-masquage)
+- Service FastAPI CPU, OVH port 8010, réveillé par l'orchestrateur : chargement 16,5 s, 2,5 Go de RAM, 5,8 s par page avec contrôle en local (≈ 8 à 25 s sur le VPS) ; jeton partagé avec le backend
+- Backend `/kyc` : statut sans réveil, traitement d'un exemple, téléversement avec consentement explicite ; 5 traitements par 15 min et par IP ; rien n'est conservé (ni image ni table)
+- Frontend : `/realisations/kyc-pseudonymisation` (noindex) — 8 exemples XFUND pré-calculés servis en statique, test en direct, méthode et limites
+- Limites assumées : URL contenant un nom non masquée, termes techniques parfois pris pour des noms (sur-masquage), contrôle par re-OCR très bruité (plus de 90 % de fausses alertes)
+- Détail et lancement : `realisations/kyc-pseudonymisation/README.md`
+
+### POC de veille entreprise — ✅ En ligne (pages non listées, noindex)
+*POC rapides, sans cahier des charges, sur le pattern SG Assurances : veille, Ask AI (RAG), topic modeling*
+
+- **SQLI** (2026-11-09) : Google News (4 flux, FR et EN) + pages de sqli.com (actualités, cas clients, expertise Data & AI) → BigQuery `sqli_veille` + ChromaDB ; Ask AI avec dates « publié le » / « collecté le » ; LDA par langue (FR 4 topics, EN 3) libellé et résumé par LLM
+- **Beelix** (2026-11-20) : signaux de prospection — offres data/IA du mart Top Offres rattachées au secteur de l'entreprise qui recrute par son code NAF (12 334 offres, 806 dans les 6 secteurs suivis, 170 comptes) ; vues Comptes / Concurrence / Besoins, Ask AI (5 491 morceaux indexés), actualités ; BigQuery `beelix_veille`
+- **Wavestone** (2026-11-20, cas clients le 2026-11-26) : wavestone.com FR et EN (sitemaps, Trafilatura, mode incrémental) + presse ; Ask AI réservé au code d'accès ; LDA par langue avec nombre de thèmes choisi automatiquement (6 FR, 3 EN) ; 124 cas clients classés par LLM (secteur, type de mission, catégories tirées des données) ; onglet Recrutement (offres Wavestone du mart Top Offres, score réservé au code d'accès) ; BigQuery `wavestone_veille`
+- Commun : embeddings du service OVH 8004, compte de service SG, datasets dans le Terraform SG ; topic modeling relancé à la main, JSON embarqué dans l'image backend
+- Backlog assumé : limite de débit sur `/sqli/rag` et `/beelix/rag`
 
 ### Mirakl — 🔜 Prochain MVP
 *E-commerce NLP/GenAI — analyse sentiment, détection d'anomalie prix, agent IA vendeur (BERT, PyTorch, LangChain + Mistral via LiteLLM)*
@@ -253,9 +288,9 @@ Timer 5 min armé, reset à chaque heartbeat
         ▼
 Inactivité 5 min → container stoppé automatiquement
 ```
-Services concernés : ChromaDB (always-on), Sanofi ML, Savencia ML, SG ML, Embedding Service (partagé SG + Banque de France + Gestion Patrimoine), Banque de France ML, Gestion Patrimoine ML.
+Services concernés : ChromaDB (always-on), Sanofi ML, Neo4j, Savencia ML, SG ML, Embedding Service (partagé), Banque de France ML, Gestion Patrimoine ML, KYC ML, et les trois `llama-server` (`llama-sg`, `llama-sanofi`, `llama-gp`).
 
-> ⚠️ Les `llama-server` (SG, Sanofi, Gestion Patrimoine) sont **hors du périmètre de l'orchestrateur** — services systemd tournant en continu, pas des conteneurs Docker wake-on-demand. Avec 3 modèles désormais potentiellement actifs en permanence, la pression RAM/CPU du VPS est un point de vigilance actif (voir Roadmap).
+> Les `llama-server` tournent en **conteneurs à la demande** (`ovh/llama/`) dans le groupe `llama` de l'orchestrateur : 2 actifs au plus, jamais arrêtés pour libérer de la RAM, réveil refusé si le groupe est plein ou si la RAM manque (message affiché sur la page du MVP). VPS de 7,7 Go sans swap : ≈ 6,1 Go disponibles au repos depuis la bascule.
 
 ### CI/CD (déploiement application)
 ```
@@ -277,7 +312,7 @@ Infrastructure Scaleway et GCP gérées exclusivement via Terraform — aucune m
 | Serverless Container | Frontend Next.js |
 | PostgreSQL managé + pgvector | Données candidat, offres trackées, embeddings, sessions/messages MVPs sectoriels |
 | Container Registry | Images Docker backend + frontend |
-| Secret Manager | Secrets applicatifs, dont `ACCESS_CODE` |
+| Secret Manager | Secrets applicatifs, dont `ACCESS_CODE` et `KYC_JETON_SERVICE` |
 | Terraform state | Bucket S3 `portfolio-tfstate` |
 
 ### GCP 
@@ -297,24 +332,26 @@ Infrastructure Scaleway et GCP gérées exclusivement via Terraform — aucune m
 | Cloud Storage `banque-de-france-models` | Corps d'embeddings + têtes k-NN classification griefs ACPR |
 | BigQuery `banque_de_france_veille` | Veille + décisions ACPR (colonne `source` distingue les deux) |
 | BigQuery `top_offres` | Cibles, cache des entreprises, scores et marts dbt du MVP Top Offres (compte de service `pipeline-top-offres`) |
-| BigQuery `immobilier` | Tables brutes (`dpe_logements`, `dvf_mutations`), `bdnb_*`, agrégats `agg_*` et métadonnées du MVP Immobilier (compte de service dédié) |
+| BigQuery `immobilier` | Tables brutes (`dpe_logements`, `dvf_mutations`), `bdnb_*`, loyers (`loyers_*`, `agg_loyers_ventes`), corpus de l'assistant (`referentiel_corpus`), tables `org_*` de la page actuelle, agrégats `agg_*` et métadonnées du MVP Immobilier (compte de service dédié) |
+| BigQuery `sqli_veille`, `beelix_veille`, `wavestone_veille` | POC de veille entreprise (Terraform SG, compte de service SG) |
 | Artifact Registry `europe-west9` | Images Docker Cloud Run Jobs |
 
 ### OVH VPS
 | Service | Port | Rôle |
 |---|---|---|
-| Orchestrateur (FastAPI) | 8080 | Wake-on-demand, heartbeat, statut, health |
+| Orchestrateur (FastAPI) | 8080 | Wake-on-demand, heartbeat, statut, health, groupe `llama` (2 actifs au plus) |
 | ChromaDB | 8000 | Base vectorielle globale — always-on |
 | Sanofi ML Service | 8001 | Clustering, forecasting, topic modeling, Graph RAG |
 | Neo4j | 7474 / 7687 | Graphe Therapeutic Insight (Sanofi Release 2) |
 | Savencia ML Service | 8002 | Topic modeling, inférence ViT |
 | SG ML Service | 8003 | YOLO, NER, topic modeling |
-| Embedding Service | 8004 | Embeddings pour RAG — partagé SG Assurances, Banque de France, Gestion Patrimoine |
-| llama-server Qwen fine-tuné (SG) | 8005 | Serving Qwen2.5 fine-tuné QLoRA (`-c 1024`) |
-| llama-server Mistral (Sanofi) | 8006 | Serving Mistral 7B fine-tuné (`-c 2048`) |
+| Embedding Service | 8004 | Embeddings pour RAG — partagé SG Assurances, Banque de France, Gestion Patrimoine, Top Offres, POC de veille |
+| llama-server Qwen fine-tuné (SG) | 8005 | Serving Qwen2.5 fine-tuné QLoRA (`-c 1024`), conteneur `llama-sg` à la demande |
+| llama-server Mistral (Sanofi) | 8006 | Serving Mistral 7B fine-tuné (`-c 2048`), conteneur `llama-sanofi` à la demande (laissé arrêté) |
 | Banque de France ML Service | 8007 | Classification griefs, topic modeling, scoring EBA |
 | Gestion Patrimoine ML Service | 8008 | Boucle ReAct, function calling simulé, `search_referentiel` |
-| llama-server Qwen2.5-3B base (Gestion Patrimoine) | 8009 | Serving Qwen2.5-3B-Instruct **non fine-tuné** (`-c 4096`) |
+| llama-server Qwen2.5-3B base (Gestion Patrimoine) | 8009 | Serving Qwen2.5-3B-Instruct **non fine-tuné** (`-c 4096`), conteneur `llama-gp` à la demande |
+| KYC ML Service | 8010 | OCR RapidOCR, détection GLiNER2-PII + règles, pseudonymisation, contrôle par re-OCR (CPU, jeton `X-Kyc-Jeton`) |
 
 Toute l'infra est versionnée en **Terraform IaC**, déployée via **GitHub Actions** sur la branche `infra-scaleway-v1.1`.
 
@@ -324,14 +361,16 @@ Toute l'infra est versionnée en **Terraform IaC**, déployée via **GitHub Acti
 
 | Couche | Technologies |
 |---|---|
-| Frontend | Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, TipTap, ReactMarkdown |
+| Frontend | Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, Recharts, TipTap, ReactMarkdown, Leaflet (`react-leaflet`) |
 | Backend | FastAPI, Python, SQLAlchemy (async), asyncpg, Pydantic |
 | Pipeline IA | CrewAI, LangChain LCEL, LiteLLM |
-| LLMs | GPT-4o-mini (OpenAI), Mistral (magistral-small + Mistral 7B fine-tuné), Gemini (GCP), Qwen2.5 fine-tuné (SG), Qwen2.5-3B base (Gestion Patrimoine) |
-| Embeddings / Rerank | VoyageAI `voyage-3`, `rerank-2` ; `paraphrase-multilingual-mpnet-base-v2` (RAG sectoriels) |
+| LLMs | OpenAI (agents `job_crew`, Parser sur `gpt-6-luna`), Mistral (small, medium, magistral-small + Mistral 7B fine-tuné), Gemini 2.5 Flash (GCP), Groq (`gpt-oss-20b`), Qwen2.5 fine-tuné (SG), Qwen2.5-3B base (Gestion Patrimoine), Gemma (Ollama local : `gemma4:e4b`, `gemma3:12b`) |
+| Embeddings / Rerank | VoyageAI `voyage-3`, `rerank-2` ; `paraphrase-multilingual-mpnet-base-v2` (RAG sectoriels) ; `mistral-embed` (assistant immobilier) |
 | ML sectoriel | KMeans, Bayesian GLM (MAP + Laplace), LDA, ViT, YOLO, CamemBERT NER, QLoRA, CamemBERT + k-NN (classification multi-label) |
+| Documents et données personnelles | RapidOCR (ONNX, CPU), GLiNER2-PII (NER zero-shot), règles avec validateurs, AES-256-GCM (table de correspondance) |
 | Bases de données | PostgreSQL + pgvector (Scaleway), BigQuery (GCP), Neo4j (OVH), ChromaDB (OVH) |
 | Transformation data | dbt-core + dbt-bigquery |
+| Données géographiques | Géoplateforme IGN (WMTS, géocodage), API Carto (cadastre, urbanisme), Géorisques |
 | Recherche web | DuckDuckGo (`backend="html"`), Brave Search API |
 | Matching ROME | ROMEO v2 API |
 | Monitoring | LangSmith (projet `portfolio-rag` — traces CrewAI + company_crew) |
@@ -361,7 +400,11 @@ Toute l'infra est versionnée en **Terraform IaC**, déployée via **GitHub Acti
 | `/realisations/banque-de-france` | MVP Banque de France — Actualités, Ask AI, ML Insights (Topic Modeling, Scoring EBA, Classification) |
 | `/realisations/gestion-patrimoine` | MVP Gestion Patrimoine — génération de profil, assistant RAG juridique avec citation |
 | `/realisations/top-offres` | MVP Top Offres — vue d'ensemble (public : tuiles et graphiques) ; 🔒 Top du jour (décisions, brouillons), Entreprises (tableau triable), Brouillons |
-| `/realisations/immobilier` | MVP Immobilier (Paris 75) — onglet V1 : parc DPE, prix DVF, carte, 🔒 DPE refaits ; onglet Bâtiments (BDNB) : prix et DPE, profil du parc, sources et qualité |
+| `/realisations/immobilier` | MVP Immobilier (Paris 75, noindex) — Ventes, Diagnostics, Immeubles (analyses + 🔒 tableaux bruts), Croisement, Exploration (carte IGN et Géorisques, loyers, assistant immobilier), Sources, Qualité ; période commune paramétrable |
+| `/realisations/kyc-pseudonymisation` | POC KYC pseudonymisation (noindex) — exemples pré-calculés, test en direct avec consentement, méthode et limites |
+| `/realisations/sqli` | POC SQLI (non listé, noindex) — Actualités, Ask AI, Topic Modeling |
+| `/realisations/beelix` | POC Beelix (non listé, noindex) — Comptes qui recrutent, Concurrence, Besoins, Ask AI, Actualités |
+| `/realisations/wavestone` | POC Wavestone (non listé, noindex) — 🔒 Ask AI, Actualités, Thèmes, Cas clients, Recrutement (🔒 score) |
 
 ---
 
@@ -393,7 +436,7 @@ Toute l'infra est versionnée en **Terraform IaC**, déployée via **GitHub Acti
 - Docker et Docker Compose (`docker-compose` v1 syntax requis côté OVH — bug connu `KeyError: 'ContainerConfig'` sur recréation, voir Roadmap)
 - Node.js v18+
 - Python 3.11+
-- Comptes : Scaleway, GCP, VoyageAI, OpenAI, Mistral, Gemini, LangSmith
+- Comptes : Scaleway, GCP, VoyageAI, OpenAI, Mistral, Gemini, Groq, LangSmith
 - Voir section Variables d'environnement
 
 ---
@@ -460,6 +503,8 @@ docker-compose up -d
 # API disponible sur le port 8080 : /wake, /heartbeat, /status, /health
 ```
 
+Les `llama-server` sont déclarés dans `ovh/llama/docker-compose.yml` et démarrés par l'orchestrateur (entrées `llama-*` de `ovh/orchestrator/registry.yaml`), jamais à la main.
+
 ### Pipeline ETL Gestion Patrimoine (ponctuel, one-shot)
 
 ```bash
@@ -486,6 +531,16 @@ cd realisations/immobilier/pipeline
 docker-compose run --rm pipeline python pipeline/orchestrator.py --source dvf
 ```
 
+### KYC pseudonymisation (service ML en local)
+
+Prérequis : `.env` à la racine du MVP (`KYC_CLE_TABLE`, `KYC_JETON_SERVICE`), modèles dans `data/modeles/` (RapidOCR + cache Hugging Face). Détail, évaluation et exemples : `realisations/kyc-pseudonymisation/README.md`.
+
+```bash
+cd realisations/kyc-pseudonymisation
+docker compose -f ml/docker-compose.yml up --build
+# Service sur le port 8010 : /health, /pseudonymiser, /exemples (jeton X-Kyc-Jeton)
+```
+
 ---
 
 ## Variables d'environnement
@@ -510,6 +565,7 @@ FRANCE_TRAVAIL_CLIENT_SECRET=
 OPENAI_API_KEY=
 MISTRAL_API_KEY=
 GEMINI_API_KEY=
+GROQ_API_KEY=
 
 # Embeddings & Reranking
 VOYAGE_API_KEY=
@@ -517,11 +573,28 @@ VOYAGE_API_KEY=
 # ROME prediction
 ROMEO_API_KEY=
 
-# GCP
+# GCP (un compte de service par MVP)
 GCP_SERVICE_ACCOUNT_JSON=
+GCP_SERVICE_ACCOUNT_JSON_SANOFI=
+GCP_SERVICE_ACCOUNT_JSON_SAVENCIA=
+GCP_SERVICE_ACCOUNT_JSON_SG=
+GCP_SERVICE_ACCOUNT_JSON_BANQUE=
+GCP_SERVICE_ACCOUNT_JSON_TOP_OFFRES=
+GCP_SERVICE_ACCOUNT_JSON_IMMOBILIER=
 
-# Orchestrateur OVH
+# ChromaDB (OVH)
+CHROMA_HOST=
+CHROMA_PORT=8000
+CHROMA_USER=
+CHROMA_PASSWORD=
+
+# Orchestrateur et services OVH
+OVH_ML_HOST=
 OVH_ORCHESTRATOR_PORT=8080
+
+# KYC pseudonymisation (jeton partagé avec le service ML, port 8010 par défaut)
+KYC_JETON_SERVICE=
+OVH_ML_PORT_KYC=8010
 
 # Monitoring
 LANGSMITH_API_KEY=
@@ -550,6 +623,13 @@ OVH_ORCHESTRATOR_URL=http://<gateway_gestion-patrimoine-ml-network>:8080
 LLAMA_SERVER_URL=http://<gateway_gestion-patrimoine-ml-network>:8009/v1/chat/completions
 ```
 
+### KYC pseudonymisation — `realisations/kyc-pseudonymisation/.env` (hors dépôt, modèle `.env.example`)
+
+```env
+KYC_CLE_TABLE=          # clé AES-256-GCM des tables de correspondance
+KYC_JETON_SERVICE=      # même valeur que dans le backend
+```
+
 ### dbt — `gcp/dbt_transformation/profiles.yml`
 
 Valeurs de connexion (projet, dataset, SA à impersonner) mises en dur — dbt ne lit pas automatiquement de `.env`. Deux targets : `dev` (ADC + impersonation SA `pipeline-dbt` en local) et `prod` (SA natif attaché au Cloud Run Job).
@@ -568,7 +648,9 @@ Les Cloud Run Jobs (`sync-ft-bigquery`, `dbt-emploi-marche`) se redéploient man
 
 L'infrastructure Scaleway est gérée via **Terraform** (`infra/`). L'infrastructure GCP est gérée via **Terraform** (`gcp/infra/`, `gcp/dbt_transformation/infra/`). Aucune modification manuelle via console.
 
-**Nouvelle variable d'infra** : la valeur va dans `infra/terraform.tfvars` (ignoré par git) et dans le secret GitHub `TF_VARS_FILE`, puis `terraform apply` **avant** de fusionner le code qui la lit (le backend plante au démarrage sans `ACCESS_CODE`). `BACKEND_URL` est un build-arg du frontend (`Dockerfile`, `deploy-frontend.yml`), figé au `next build`.
+**Nouvelle variable d'infra** : la valeur va dans `infra/terraform.tfvars` (ignoré par git) et dans le secret GitHub `TF_VARS_FILE`, puis `terraform apply` **avant** de fusionner le code qui la lit (le backend plante au démarrage sans `ACCESS_CODE`). Le workflow Terraform tourne en `-input=false` et contrôle les noms du tfvars : une variable absente fait échouer le plan au lieu de le bloquer en attente de saisie. `BACKEND_URL` est un build-arg du frontend (`Dockerfile`, `deploy-frontend.yml`), figé au `next build`.
+
+**Services OVH** : pas de CI/CD ; mise à jour par `git pull` (sparse-checkout) ou `scp` sur le serveur, puis reconstruction de l'image et recréation du conteneur (`docker stop` seul relance l'ancienne image).
 
 **Gestion Patrimoine** : développé sur la branche `feature/gestion-patrimoine-mvp`, mergé dans `infra-scaleway-v1.1` et déployé par le CI/CD comme les autres MVPs. Procédure de lancement OVH : `realisations/gestion-patrimoine/Guide_Lancement_Gestion_Patrimoine.md`.
 
@@ -580,7 +662,7 @@ L'infrastructure Scaleway est gérée via **Terraform** (`infra/`). L'infrastruc
 presentation-portefolio/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                  # Config, base de données, sécurité (access_control.py, time_utils.py)
+│   │   ├── core/                  # Config, base de données, sécurité (access_control.py, time_utils.py), llm_client.py
 │   │   ├── models/                # Modèles SQLAlchemy
 │   │   ├── routers/                # Endpoints FastAPI (jobs, cv, explore, market, feedback, chat, company, access...)
 │   │   ├── schemas/                # Schémas Pydantic
@@ -589,6 +671,7 @@ presentation-portefolio/
 │   │       ├── company_crew/       # Agents fiche entreprise (LangChain LCEL)
 │   │       ├── gmail_alerts/       # Parsing alertes email
 │   │       ├── orchestrator_client.py  # Wake + heartbeat vers l'orchestrateur OVH
+│   │       ├── immobilier_*.py     # Lectures BigQuery, cubes org, tableaux bruts, recherche et assistant, Géoplateforme
 │   │       ├── market_queries.py
 │   │       ├── excluded_companies.py
 │   │       └── bigquery_client.py
@@ -599,8 +682,11 @@ presentation-portefolio/
 │   │   ├── banque_de_france/        # router, ml.py, rag.py, schemas.py
 │   │   ├── gestion_patrimoine/      # router.py, schemas.py, profil_agent.py (copie — exécution directe backend)
 │   │   ├── top_offres/              # router.py, schemas.py (lectures BigQuery via services/top_offres_bigquery.py)
-│   │   └── immobilier/              # router.py, bdnb_router.py, schemas (lectures BigQuery via services/immobilier_*_bigquery.py)
-│   ├── migrations/sql/              # Scripts SQL (001 → 021)
+│   │   ├── immobilier/              # router.py, bdnb_router.py, org_router.py, bati_router.py, point_router.py,
+│   │   │                            # georisques_router.py, assistant_router.py + schémas
+│   │   ├── kyc_pseudonymisation/    # router.py (/kyc, limite par IP), ml.py (client du service, jeton), schemas.py
+│   │   └── sqli/, beelix/, wavestone/   # POC de veille : router, rag.py, schemas.py (+ data/ JSON de topic modeling)
+│   ├── migrations/sql/              # Scripts SQL (001 → 022)
 │   ├── scheduler/                   # job_pipeline.py
 │   ├── scripts/                     # Scripts utilitaires manuels
 │   └── Dockerfile
@@ -624,11 +710,12 @@ presentation-portefolio/
 │   └── infra/                       # Terraform GCP (sync job, scheduler, secrets)
 ├── ovh/
 │   ├── orchestrator/                # Orchestrateur wake-on-demand
-│   │   ├── registry.yaml            # déclaration des services (inclut gestion-patrimoine-ml, port 8008)
+│   │   ├── registry.yaml            # déclaration des services et du groupe llama (inclut kyc-ml, port 8010)
 │   │   ├── docker_client.py
 │   │   ├── resource_manager.py
 │   │   ├── timer_manager.py
 │   │   └── main.py                  # API FastAPI /wake /heartbeat /status /health
+│   ├── llama/                       # Dockerfile + docker-compose.yml des llama-server (llama-sg, llama-sanofi, llama-gp)
 │   └── docker-compose.yml
 ├── realisations/
 │   ├── sanofi/
@@ -655,9 +742,17 @@ presentation-portefolio/
 │   │   ├── agents/                   # cibles_agent.py, scoring_agent.py, secteur_agent.py, prompts/
 │   │   ├── dbt/                      # Projet dbt dédié : int_offres_a_scorer, offres_scores, mart_top_du_jour, mart_stats
 │   │   └── scripts/                  # run_quotidien.bat, test_rappel.py, benchmark.py
-│   └── immobilier/
-│       ├── pipeline/                 # V1 DPE ADEME + DVF Etalab (Docker) ; bdnb/ (chargement BDNB local)
-│       └── scripts/                  # check_sources.py, convert_bdnb_parquet.py, explore_bdnb.py
+│   ├── immobilier/
+│   │   ├── pipeline/                 # V1 DPE ADEME + DVF Etalab (Docker) ; bdnb/, bdnb_complement/, loyers/,
+│   │   │                             # referentiel/ (corpus de l'assistant), organisation/ (tables org_*), dpe_ademe/
+│   │   └── scripts/                  # check_sources.py, convert_bdnb_parquet.py, explore_*.py, evaluer_recherche.py, evaluer_assistant.py
+│   ├── kyc-pseudonymisation/
+│   │   ├── pipeline/                 # Jeux d'évaluation : collectors (XFUND, ai4privacy), transformation, validators, annotations/
+│   │   ├── ml/                       # Service FastAPI CPU (port 8010) : ocr/, detection/, fusion/, alignement/, rendu/,
+│   │   │                             # pseudonymisation/, controle/, taxonomie/, tests/ (203 tests)
+│   │   ├── scripts/                  # Bancs niveau A et B, annotation, preparer_exemples.py, purger_donnees.py, lire_table.py
+│   │   └── benchmarks/               # Synthèses versionnées par étape (K0 à K4d)
+│   └── sqli/, beelix/, wavestone/    # POC de veille : pipeline/ (+ ml/ topic modeling pour SQLI et Wavestone, exploration/)
 ├── infra/                            # Terraform Scaleway
 └── frontend/
     ├── app/
@@ -669,15 +764,20 @@ presentation-portefolio/
     │       ├── banque-de-france/
     │       ├── gestion-patrimoine/
     │       ├── top-offres/             # page.tsx, layout.tsx
-    │       └── immobilier/             # page.tsx (V1 + bascule vers l'onglet BDNB)
+    │       ├── immobilier/             # page.tsx (organisation en sept entrées ; anciens onglets masqués)
+    │       ├── kyc-pseudonymisation/   # page.tsx, layout.tsx (noindex)
+    │       └── sqli/, beelix/, wavestone/   # POC non listés (layout noindex)
     ├── components/
     │   ├── sanofi/ml/, savencia/ml/, sg/sg-assurances/ml/, banque-de-france/ml/
     │   ├── gestion-patrimoine/       # ProfilGenerator.tsx, ChatAssistant.tsx
     │   ├── top-offres/               # TopSidebar, OverviewView, TopCharts, TopDuJourView, EntreprisesView, BrouillonsView...
-    │   ├── immobilier/               # V1 : CarteParis, DpeView, PrixView, ChangementsView, Reperes… ; bdnb/ : onglet Bâtiments
+    │   ├── immobilier/               # V1 ; bdnb/ (Loyers, Assistant, Carte, Analyse) ; org/ (page actuelle)
+    │   ├── kyc-pseudonymisation/     # KycSidebar, ExemplesView, DirectView, MethodeView, ResultatPanel
+    │   ├── sqli/, beelix/, wavestone/
     │   ├── AccessProvider.tsx, AccessCodeForm.tsx, PrivateSection.tsx   # accès public / privé
     │   └── ui/                       # shadcn/ui
-    ├── lib/                          # api.ts (helper request, ApiError), access.ts, topOffres.ts, sanofiApi.ts, savenciaApi.ts, sgApi.ts, banqueApi.ts, gestionPatrimoineApi.ts
+    ├── public/kyc-pseudonymisation/exemples/   # exemples KYC pré-calculés (images + JSON)
+    ├── lib/                          # api.ts (helper request, ApiError), access.ts, topOffres.ts, sanofiApi.ts, savenciaApi.ts, sgApi.ts, banqueApi.ts, gestionPatrimoineApi.ts, immobilier*Api.ts, kycApi.ts, sqli/beelix/wavestoneApi.ts
     └── Dockerfile
 ```
 
@@ -686,14 +786,17 @@ presentation-portefolio/
 ## Roadmap
 
 ### Court terme
-- Trancher la cohabitation des 3 `llama-server` toujours-actifs (SG, Sanofi, Gestion Patrimoine) sur un VPS à RAM/CPU limités : upgrade VPS OVH, ou conteneuriser les `llama-server` pour les rendre pilotables par l'orchestrateur wake-on-demand
+- OVH : finir la bascule des `llama-server` en conteneurs (retirer les unités systemd SG et Gestion Patrimoine, encore activées comme filet) ; mettre à jour le serveur par `git pull` après la fusion de KYC (nettoyage des copies `scp`)
+- KYC pseudonymisation : TLS sur le service (port 8010), puis retrait du noindex
 - Mettre à jour `docker-compose` sur OVH (bug `KeyError: 'ContainerConfig'`, incompatibilité avec le moteur Docker actuel — impacte potentiellement tous les MVPs, contourné ponctuellement par `docker rm -f` + `DOCKER_BUILDKIT=0`)
 - Toujours isoler le nom de projet Docker Compose (`-p <nom>`) sur OVH — plusieurs dossiers `ml/` homonymes entre MVPs créent une confusion de nommage de conteneurs
 - Finaliser le backlog Release 2 Sanofi (règle iptables persistante, streaming Graph RAG, LangSmith sur Graph RAG)
+- Replis des modèles LLM pour les agents de `job_crew` et `company_crew` (un modèle peut être arrêté par son fournisseur) et log d'erreur qui nomme l'agent et le modèle
 - MVP Mirakl — E-commerce NLP/GenAI
 - Banque de France : Webstat (détection d'anomalies, série à fréquence adaptée à trouver) et NER (établissement, base légale) sur les décisions ACPR
-- Top Offres : clôturer l'évaluation (objectif de rappel, garde-fou si le modèle tourne sur CPU, revue du prompt de scoring), Planificateur de tâches Windows pour le run quotidien, recouvrement des 30 jours en tranches, groupes d'offres par mot-clé, bonus de mots-clés, signal de récurrence
-- Immobilier : pipeline DPE complet (854 971 diagnostics, la production affiche un échantillon), relecture des CGU DGFiP, puis phase 4 BDNB (fiche bien)
+- Top Offres : clôturer l'évaluation (objectif de rappel, garde-fou si le modèle tourne sur CPU, revue du prompt de scoring), Planificateur de tâches Windows pour le run quotidien, recouvrement des 30 jours en tranches, groupes d'offres par mot-clé, bonus de mots-clés, signal de récurrence ; descriptions complètes des offres (pilote de couverture en cours)
+- Immobilier : pipeline DPE complet (854 971 diagnostics, la V1 affiche un échantillon), code d'accès des tableaux bruts, caractéristiques de la parcelle, puis phase 4 (fiche bien)
+- POC de veille : limite de débit sur `/sqli/rag` et `/beelix/rag`
 
 ### Moyen terme
 - Automatisation Cloud Run Jobs pour les MVPs (refresh périodique des pipelines ML)
@@ -718,6 +821,7 @@ presentation-portefolio/
 - **Piloté par un objectif métier concret** : décrocher un CDI Data Scientist à Paris
 - **Architecture scalable** : pattern IaC Terraform + GitHub Actions reproductible à chaque nouveau secteur
 - **Décisions pragmatiques assumées** : seuils MVP acceptés (mAP50=0.51, F1=0.84), coût OVH CPU préféré à Vertex AI T4 permanent, on-demand plutôt que toujours-allumé, function calling simulé par prompt plutôt que natif quand la robustesse prime sur l'élégance
+- **Mesure honnête** : cibles ratées affichées comme telles (sur-masquage KYC 18,4 % pour une cible de 15 %), cas limites gardés dans les démos
 
 ---
 
