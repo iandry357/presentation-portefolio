@@ -45,7 +45,8 @@ run_all.bat        & rem offres d'hier et d'aujourd'hui
 run_all.bat 3      & rem offres des 3 derniers jours
 ```
 
-Paramètres en tête de `run_all.bat` (`JOURS_MAX`, `RELECTURE`, `FOURNISSEURS`) et de `common.py`.
+Paramètres en tête de `run_all.bat` (`JOURS_MAX`, `RECHERCHE`, `RELECTURE`, `FOURNISSEURS`) et de `common.py`.
+Ollama doit tourner avec les modèles des agents, et `input/profil.json` doit exister (`exporter_profil.py`).
 
 ## Enchaînement de `run_all.bat`
 
@@ -53,13 +54,33 @@ Paramètres en tête de `run_all.bat` (`JOURS_MAX`, `RELECTURE`, `FOURNISSEURS`)
 |---|---|---|---|
 | 1 | `recap.py --debut` | Marque le début du lot | `output/executions.log` |
 | 2 | `00_inspect_schema.py` | Offres de `top_offres.mart_top_du_jour` (repli `emploi_marche.stg_offres`), plafond 1 Go | `input/offers_sample.csv` |
-| 3 | `purge_vides.py` | Supprime du cache les recherches vides et les offres sans domaine, pour les rejouer | `cache/` |
-| 4 | `run_pilot.py --etape-a-seule` | Recherche du domaine employeur | `cache/offers/` |
-| 5 | `domaine_alternatif.py --injecter` | Domaine sans moteur payant (Wikidata, domaine deviné) | `output/domaines_alternatifs.csv` |
-| 6 | `sitemap_check.py --verifier` | Sitemaps, rapprochement titre / URL, téléchargement | `output/sitemap_check.csv` |
-| 7 | `regrouper.py --telecharger` | Départage, empreinte des descriptions, doublons | `output/sitemap_final.csv`, `groupes.csv` |
-| 8 | `exporter.py` | Un dossier par entreprise | `output/entreprises/` |
-| 9 | `recap.py --archiver` | Récapitulatif et archivage du lot | `output/lots/<date>_<heure>/` |
+| 3 | `traiter_captures.py` | Captures non encore traitées : règles, Extracteur + Parser, Analyste (voir ci-dessous) | `output/descriptions/<jour>/`, `output/descriptions_<date>.csv` |
+| 4 | `purge_vides.py` | Si `RECHERCHE=1` : supprime du cache les recherches vides et les offres sans domaine, pour les rejouer | `cache/` |
+| 5 | `run_pilot.py --etape-a-seule` | Si `RECHERCHE=1` : recherche du domaine employeur | `cache/offers/` |
+| 6 | `domaine_alternatif.py --injecter` | Si `RECHERCHE=1` : domaine sans moteur payant (Wikidata, domaine deviné) | `output/domaines_alternatifs.csv` |
+| 7 | `sitemap_check.py --verifier` | Si `RECHERCHE=1` : sitemaps, rapprochement titre / URL, téléchargement | `output/sitemap_check.csv` |
+| 8 | `regrouper.py --telecharger` | Si `RECHERCHE=1` : départage, empreinte des descriptions, doublons | `output/sitemap_final.csv`, `groupes.csv` |
+| 9 | `exporter.py` | Si `RECHERCHE=1` : un dossier par entreprise | `output/entreprises/` |
+| 10 | `recap.py --archiver` | Récapitulatif et archivage du lot (CSV de `output/`, dont celui des descriptions) | `output/lots/<date>_<heure>/` |
+
+Recherche (`RECHERCHE=1`) : étapes de la phase 1 telles quelles, sur toutes les offres du jour (captures comprises).
+
+## Traitement des captures (`traiter_captures.py`, X3)
+
+```bat
+python traiter_captures.py                        & rem tous les jours, captures non traitées
+python traiter_captures.py --jour 2026-12-24      & rem un seul jour
+python traiter_captures.py --forcer --limite 3    & rem retraiter, au plus 3 offres
+```
+
+- Offres `france_travail_api_*` écartées (description déjà donnée par l'API).
+- Une seule capture par `id_unique`, la plus récente, tous jours confondus ; une recapture remplace le résultat
+  précédent (ancien JSON supprimé).
+- Reprise incrémentale : une offre au statut final (`ok`, `sans_description`, `expiree_ignoree`) est sautée, une
+  offre en `erreur` est retraitée ; une interruption (Ctrl+C) garde les offres déjà traitées.
+- Un JSON par offre (`output/descriptions/<jour>/<capture>.json` : règles, extraction, analyse, modèles,
+  `version_profil`) et un CSV des offres traitées pendant le passage (colonne `mon_avis` à remplir à la main).
+- Durée : ≈ 22 s par offre (`gemma4:e4b`).
 
 Scripts hors enchaînement :
 - `search.py "requête"` : test de recherche et état des compteurs ;

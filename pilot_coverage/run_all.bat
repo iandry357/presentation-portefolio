@@ -14,12 +14,18 @@ if not "%~1"=="" set JOURS_MAX=%~1
 rem RELECTURE=1 : pause pour relire output\domaines_alternatifs.csv (homonymes) avant l'injection
 set RELECTURE=0
 set FOURNISSEURS=duckduckgo
+rem RECHERCHE=1 : relance aussi la recherche en ligne (etapes du pilote d'origine, toutes les offres du jour)
+set RECHERCHE=0
 
 cd /d "%~dp0"
 
-echo Lot sur JOURS_MAX=%JOURS_MAX% jour(s)
+echo Lot sur JOURS_MAX=%JOURS_MAX% jour(s), RECHERCHE=%RECHERCHE%
 python recap.py --debut || goto :erreur
 python 00_inspect_schema.py --jours %JOURS_MAX% || goto :erreur
+rem Captures : regles, Extracteur + Parser, Analyste (Ollama), captures non encore traitees
+python traiter_captures.py || goto :erreur
+if not "%RECHERCHE%"=="1" goto :fin
+
 python purge_vides.py || goto :erreur
 python run_pilot.py --etape-a-seule --fournisseurs %FOURNISSEURS% || goto :erreur
 if "%RELECTURE%"=="1" (
@@ -33,6 +39,7 @@ python sitemap_check.py --verifier || goto :erreur
 python regrouper.py --telecharger || goto :erreur
 python exporter.py --jours %JOURS_MAX% || goto :erreur
 
+:fin
 python recap.py --archiver
 exit /b 0
 

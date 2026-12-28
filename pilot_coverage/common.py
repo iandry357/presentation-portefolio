@@ -85,6 +85,7 @@ FICHIER_RESULTATS = DOSSIER_OUTPUT / "results.csv"
 FICHIER_RESUME = DOSSIER_OUTPUT / "summary.md"
 FICHIER_JOURNAL = DOSSIER_OUTPUT / "executions.log"
 DOSSIER_CAPTURES = RACINE / "captures"  # captures/<AAAA-MM-JJ>/<nom>.html + .json
+DOSSIER_DESCRIPTIONS = DOSSIER_OUTPUT / "descriptions"  # traiter_captures.py : <AAAA-MM-JJ>/<capture>.json
 
 # --- Listes de domaines (correspondance par sous-chaîne sur le nom d'hôte) ---
 BLOCKLIST_AGREGATEURS = [
