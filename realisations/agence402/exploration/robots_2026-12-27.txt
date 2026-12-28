@@ -1,0 +1,9 @@
+# https://agence402.com/robots.txt relevé le 2026-12-27
+User-agent: *
+Allow: /
+Disallow: /intranet/
+Disallow: /interne/
+Disallow: /propositions/
+Disallow: /api/
+
+Sitemap: https://agence402.com/sitemap.xml

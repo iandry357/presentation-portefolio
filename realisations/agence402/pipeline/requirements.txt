@@ -1,0 +1,13 @@
+# ─────────────────────────────────────────
+# Collecte
+# ─────────────────────────────────────────
+requests==2.32.3
+python-dotenv==1.0.1
+lxml
+
+# ─────────────────────────────────────────
+# Extraction (LLM local), validation, BigQuery
+# ─────────────────────────────────────────
+pydantic==2.7.1
+tenacity
+google-cloud-bigquery==3.25.0

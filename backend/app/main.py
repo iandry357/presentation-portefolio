@@ -32,7 +32,7 @@ from routers.sqli.router import router as sqli_router
 from routers.beelix.router import router as beelix_router
 from routers.wavestone.router import router as wavestone_router
 from routers.kyc_pseudonymisation.router import router as kyc_router
-
+from routers.agence402.router import router as agence402_router
 
 # from apscheduler.schedulers.asyncio import AsyncIOScheduler
 # from apscheduler.triggers.cron import CronTrigger
@@ -116,6 +116,7 @@ app.include_router(sqli_router)
 app.include_router(beelix_router)
 app.include_router(wavestone_router)
 app.include_router(kyc_router)
+app.include_router(agence402_router)
 
 @app.get("/")
 async def root():
