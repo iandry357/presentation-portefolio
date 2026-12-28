@@ -33,6 +33,36 @@ async function memoriserOffres(offres) {
   await chrome.storage.local.set({ offres_recentes: liste });
 }
 
+// Relais vers le service local pour content.js : un appel depuis la page partirait avec l'origine du site
+// (localhost:3005), refusée par le service ; depuis le service worker, l'origine est celle de l'extension.
+const URL_SERVICE_ETAT = 'http://127.0.0.1:8765/etat';
+
+async function etatOffres(ids) {
+  const { jeton } = await chrome.storage.local.get('jeton');
+  if (!jeton) return { erreur: 'jeton absent' };
+  try {
+    const reponse = await fetch(URL_SERVICE_ETAT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Jeton-Capture': jeton },
+      body: JSON.stringify({ ids }),
+    });
+    if (!reponse.ok) return { erreur: `service : ${reponse.status}` };
+    return { etats: await reponse.json() };
+  } catch {
+    return { erreur: 'service local injoignable' };
+  }
+}
+
+chrome.runtime.onMessage.addListener((message, expediteur, repondre) => {
+  if (message.type === 'etat_offres') {
+    etatOffres(message.ids).then(repondre);
+    return true;   // réponse asynchrone
+  }
+  if (message.type === 'ouvrir_avis') {
+    chrome.tabs.create({ url: `${chrome.runtime.getURL('avis.html')}#${encodeURIComponent(message.id_unique)}` });
+  }
+});
+
 // Le clic (script de page) et l'ouverture de l'onglet (navigateur) arrivent dans un ordre quelconque :
 // chacun est mémorisé, puis le rapprochement est tenté.
 chrome.runtime.onMessage.addListener((message, expediteur) => {

@@ -212,11 +212,30 @@ def telecharger_texte(url, taille_max=10 * 1024 * 1024, rafraichir=False):
 
 
 def _espaces(texte):
-    return re.sub(r"\s+", " ", texte).strip()
+    """Texte à plat (titres) : séparateurs de blocs et blancs réduits à une espace."""
+    return re.sub(r"\s+", " ", texte.replace(common.SEPARATEUR_BLOC, " ")).strip()
+
+
+def marquer_blocs(soup):
+    """Pose common.SEPARATEUR_BLOC avant et après chaque bloc HTML (common.BALISES_BLOC), et à la place des <br> :
+    get_text(" ", strip=True) supprimerait un simple \\n, pas ce caractère, converti ensuite par
+    common.texte_en_lignes. Modifie et renvoie le soup."""
+    for balise in soup.find_all(common.BALISES_BLOC):
+        if balise.name == "br":
+            balise.replace_with(common.SEPARATEUR_BLOC)
+        else:
+            balise.insert_before(common.SEPARATEUR_BLOC)
+            balise.insert_after(common.SEPARATEUR_BLOC)
+    return soup
 
 
 def _html_vers_texte(contenu):
-    return _espaces(BeautifulSoup(html_lib.unescape(contenu), "html.parser").get_text(" ", strip=True))
+    """Description JSON-LD : HTML (blocs marqués) ou texte brut (ses \\n deviennent des frontières de lignes)."""
+    contenu = html_lib.unescape(contenu)
+    if "<" not in contenu:
+        contenu = contenu.replace("\n", common.SEPARATEUR_BLOC)
+    soup = marquer_blocs(BeautifulSoup(contenu, "html.parser"))
+    return common.texte_en_lignes(soup.get_text(" ", strip=True))
 
 
 def _noeuds_jsonld(donnees):
@@ -275,10 +294,11 @@ def extraire_texte_principal(soup):
         marque = (" ".join(bloc.get("class") or []) + " " + (bloc.get("id") or "")).lower()
         if any(m in marque for m in MOTS_BLOC_OFFRE):
             candidats.append(bloc)
-    textes = [t for t in (_espaces(c.get_text(" ", strip=True)) for c in candidats) if len(t) <= TAILLE_MAX_BLOC]
+    textes = [t for t in (common.texte_en_lignes(c.get_text(" ", strip=True)) for c in candidats)
+              if len(t) <= TAILLE_MAX_BLOC]
     if textes:
         return max(textes, key=len)
-    return _espaces((soup.body or soup).get_text(" ", strip=True))
+    return common.texte_en_lignes((soup.body or soup).get_text(" ", strip=True))
 
 
 def score_titre(titre_offre, titre_page):
@@ -304,15 +324,16 @@ def extraire_texte_page(soup):
     for nom in BALISES_HORS_TEXTE_PAGE:
         for b in soup.find_all(nom):
             b.decompose()
-    return _espaces((soup.body or soup).get_text(" ", strip=True))
+    return common.texte_en_lignes((soup.body or soup).get_text(" ", strip=True))
 
 
 def analyser_html(html, titre_offre, url=""):
     """Analyse d'une page déjà obtenue (téléchargée ou capturée) : description (règle du site, sinon JSON-LD,
     sinon bloc principal), titre de la page, cohérence avec le titre de l'offre, motif « offre expirée »
-    (motifs du site), texte de page nettoyé (pour le LLM). Description complète, sans troncature."""
+    (motifs du site), texte de page nettoyé (pour le LLM). Description complète, sans troncature.
+    Description et texte de page gardent un retour à la ligne par bloc HTML (marquer_blocs) ; titres à plat."""
     res = dict(ANALYSE_VIDE)
-    soup = BeautifulSoup(_alleger(html), "html.parser")
+    soup = marquer_blocs(BeautifulSoup(_alleger(html), "html.parser"))
     jp = extraire_jobposting(soup)
     h1 = soup.find("h1")
     titre_h1 = _espaces(h1.get_text(" ", strip=True)) if h1 else ""

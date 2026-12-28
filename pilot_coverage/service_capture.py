@@ -11,17 +11,20 @@ from typing import Literal, Optional
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 import common
+import etat_offres
 import fetch
 
 # --- Paramètres configurables ---
 HOTE = "127.0.0.1"
 PORT = common.PORT_SERVICE_CAPTURE
 TAILLE_MAX_OCTETS = common.TAILLE_MAX_CAPTURE_MO * 1024 * 1024
+TAILLE_MAX_AUTRES_OCTETS = 1024 * 1024  # corps des autres POST (état, avis)
 EN_TETE_JETON = "X-Jeton-Capture"
-CHEMINS_PROTEGES = ("/captures",)
+CHEMINS_LIBRES = ("/sante",)  # toutes les autres routes : origine d'extension et jeton exigés
+MAX_IDS_ETAT = 500
 
 app = FastAPI(title="Pilote de couverture : capture", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -45,18 +48,71 @@ def _refus(code, motif):
 
 @app.middleware("http")
 async def controle_acces(request: Request, suite):
-    """Origine, jeton et taille vérifiés avant la lecture du corps de la requête."""
-    if request.url.path.startswith(CHEMINS_PROTEGES):
+    """Origine, jeton et taille (POST seulement) vérifiés avant la lecture du corps de la requête."""
+    if request.url.path not in CHEMINS_LIBRES:
         origine = request.headers.get("origin", "")
         if not origine.startswith(common.PREFIXES_ORIGINE_CAPTURE):
             return _refus(403, f"origine non autorisée : {origine or 'absente'}")
         jeton = request.headers.get(EN_TETE_JETON, "")
         if not secrets.compare_digest(jeton.encode(), common.JETON_CAPTURE.encode()):
             return _refus(401, "jeton invalide")
-        taille = request.headers.get("content-length", "")
-        if not taille.isdigit() or int(taille) > TAILLE_MAX_OCTETS:
-            return _refus(413, f"taille absente ou supérieure à {common.TAILLE_MAX_CAPTURE_MO} Mo")
+        if request.method == "POST":
+            maximum = TAILLE_MAX_OCTETS if request.url.path == "/captures" else TAILLE_MAX_AUTRES_OCTETS
+            taille = request.headers.get("content-length", "")
+            if not taille.isdigit() or int(taille) > maximum:
+                return _refus(413, f"taille absente ou supérieure à {maximum // (1024 * 1024)} Mo")
     return await suite(request)
+
+
+# --- État des offres, page d'avis (etat_offres.py) ---
+
+class DemandeEtat(BaseModel):
+    ids: list[str] = Field(max_length=MAX_IDS_ETAT)
+
+
+class Avis(BaseModel):
+    id_unique: str
+    temps: Literal["aveugle", "corrige"]
+    recommandation: Literal["forte", "moyenne", "faible"]
+    score: int = Field(ge=0, le=100)
+    commentaire: str = ""
+
+
+@app.post("/etat")
+def etat(demande: DemandeEtat):
+    """Badges du Top du jour : capture, analyse, avis et expiration des offres affichées."""
+    return etat_offres.etat(demande.ids)
+
+
+# Routes de lecture en POST : Edge n'envoie pas d'en-tête Origin sur un GET depuis une page d'extension, et le
+# contrôle d'accès l'exige.
+class DemandeFiche(BaseModel):
+    id_unique: str
+
+
+@app.post("/offres")
+def offres():
+    """Liste de la page d'avis : toutes les offres capturées, la plus récente d'abord."""
+    return etat_offres.liste_offres()
+
+
+@app.post("/fiche")
+def fiche(demande: DemandeFiche):
+    """Fiche d'une offre (id_unique dans le corps : il peut être une URL)."""
+    resultat = etat_offres.fiche(demande.id_unique)
+    if resultat is None:
+        return JSONResponse(status_code=404, content={"statut": "inconnue", "motif": "offre sans capture ni avis"})
+    return resultat
+
+
+@app.post("/avis")
+def avis(a: Avis):
+    try:
+        enregistre = etat_offres.enregistrer_avis(a.id_unique, a.temps, a.recommandation, a.score, a.commentaire)
+    except ValueError as e:
+        return JSONResponse(status_code=400, content={"statut": "refuse", "motif": str(e)})
+    print(f"[avis] {a.temps} | {a.recommandation} {a.score} | {a.id_unique[:80]}")
+    return {"statut": "enregistre", "id_unique": a.id_unique, "avis": enregistre}
 
 
 @app.get("/sante")

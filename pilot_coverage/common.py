@@ -161,6 +161,21 @@ def normaliser(texte):
     return re.sub(r"[^a-z0-9]+", " ", texte).strip()
 
 
+# --- Texte avec retours à la ligne (fetch.py, extraction_sites.py) ---
+SEPARATEUR_BLOC = "\ue000"  # posé autour des blocs HTML par fetch.marquer_blocs (zone privée Unicode : ni blanc, ni texte)
+BALISES_BLOC = ["p", "div", "li", "ul", "ol", "br", "hr", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "table",
+                "section", "article", "header", "footer", "main", "aside", "nav", "blockquote", "pre", "dl", "dt", "dd",
+                "form", "fieldset", "figure", "figcaption", "details", "summary"]
+
+
+def texte_en_lignes(texte):
+    """Blancs réduits à une espace, un retour à la ligne à chaque séparateur de bloc, sans ligne vide. Remplacer chaque
+    \\n par une espace redonne exactement le texte à plat d'avant (blancs réduits) : règles, ancres et coupures
+    restent valables. Les \\n de la mise en forme du code HTML restent des espaces (pas de phrase coupée)."""
+    texte = re.sub(r"\s+", " ", texte).replace(SEPARATEUR_BLOC, "\n")
+    return "\n".join(ligne for ligne in (morceau.strip() for morceau in texte.split("\n")) if ligne)
+
+
 def similarite_titres(a, b):
     return SequenceMatcher(None, normaliser(a), normaliser(b)).ratio()
 

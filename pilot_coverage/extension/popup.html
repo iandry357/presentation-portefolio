@@ -26,7 +26,25 @@
   </div>
   <button id="capturer" disabled>Capturer</button>
   <p id="resultat"></p>
-  <p class="discret"><a href="#" id="options">Options (jeton)</a></p>
+  <div id="avis" hidden></div>
+  <p class="discret">
+    <a href="avis.html" target="_blank">Avis</a> ·
+    <a href="suivi.html" target="_blank">Suivi</a> ·
+    <a href="#" id="options">Options (jeton)</a>
+  </p>
+  <style>
+    /* Formulaire d'avis à l'aveugle (mêmes classes que pages.css, sans le reste de la feuille) */
+    .formulaire { display: grid; gap: 6px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px; }
+    .formulaire .recos { display: flex; gap: 4px; }
+    .formulaire .recos label { flex: 1; text-align: center; border: 1px solid #d1d5db; border-radius: 6px; padding: 4px; cursor: pointer; background: #fff; }
+    .formulaire .recos input { display: none; }
+    .formulaire .recos label:has(input:checked) { background: #065f46; color: #fff; border-color: #065f46; }
+    .formulaire .score { display: flex; gap: 6px; align-items: center; }
+    .formulaire .score input[type=range] { flex: 1; }
+    .formulaire .score input[type=number] { width: 56px; font: inherit; padding: 3px; }
+    .formulaire textarea { font: inherit; padding: 4px; min-height: 44px; resize: vertical; }
+    .formulaire button { background: #065f46; }
+  </style>
   <script src="popup.js"></script>
 </body>
 </html>

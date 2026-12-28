@@ -38,8 +38,8 @@ REGLES_SITES = {
 
 
 def _norm(texte):
-    """Minuscules, sans accents, apostrophes typographiques unifiées, espaces réduits."""
-    texte = unicodedata.normalize("NFKD", texte.replace("’", "'"))
+    """Minuscules, sans accents, apostrophes typographiques unifiées, espaces (et séparateurs de blocs) réduits."""
+    texte = unicodedata.normalize("NFKD", texte.replace(common.SEPARATEUR_BLOC, " ").replace("’", "'"))
     texte = "".join(c for c in texte if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", texte).strip().lower()
 
@@ -68,14 +68,15 @@ def _par_titre(soup, regle):
         if _norm(balise.get_text(" ", strip=True)) in titres:
             bloc = balise.find_next(attrs=regle["bloc_apres_titre"])
             if bloc:
-                return re.sub(r"\s+", " ", bloc.get_text(" ", strip=True)).strip()
+                return common.texte_en_lignes(bloc.get_text(" ", strip=True))  # retours à la ligne par bloc
     return ""
 
 
 def _par_bornes(texte_page, regle):
     """Repli : texte de la page entre le titre de section et le premier marqueur de fin qui le suit. Recherche sans
-    casse, apostrophes unifiées (remplacement caractère pour caractère : les positions restent celles de l'original)."""
-    bas = texte_page.replace("’", "'").lower()
+    casse, apostrophes unifiées, \\n lu comme une espace (remplacements caractère pour caractère : les positions
+    restent celles de l'original)."""
+    bas = _bas(texte_page)
     for titre in regle["titres_section"]:
         debut = bas.find(titre.replace("’", "'").lower())
         if debut < 0:
@@ -143,8 +144,9 @@ def motif_expiree(texte_page, url):
 
 
 def _bas(texte):
-    """Sans casse, apostrophes unifiées, caractère pour caractère : les positions restent celles de l'original."""
-    return texte.replace("’", "'").lower()
+    """Sans casse, apostrophes unifiées, \\n lu comme une espace, caractère pour caractère : les positions restent
+    celles de l'original (règles de coupure et bornes écrites sur le texte à plat)."""
+    return texte.replace("’", "'").replace("\n", " ").lower()
 
 
 def _lire_fichier_coupures(chemin):

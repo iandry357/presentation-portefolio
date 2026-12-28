@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Pilote de couverture : avis</title>
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header>
+    <h1>Pilote de couverture</h1>
+    <nav><a href="avis.html" class="actif">Avis</a><a href="suivi.html">Suivi</a></nav>
+    <span class="etat" id="etat"></span>
+  </header>
+  <main class="avis">
+    <section class="carte liste">
+      <div class="filtres">
+        <select id="filtre">
+          <option value="toutes">Toutes les offres</option>
+          <option value="scorees_sans_avis_corrige">Scorées, avis à relire</option>
+          <option value="sans_avis">Sans avis</option>
+          <option value="avec_avis">Avec avis</option>
+          <option value="expirees">Expirées</option>
+        </select>
+      </div>
+      <div id="liste"></div>
+    </section>
+    <section class="carte" id="fiche">
+      <p class="discret">Choisir une offre dans la liste.</p>
+    </section>
+  </main>
+  <script src="avis.js"></script>
+</body>
+</html>

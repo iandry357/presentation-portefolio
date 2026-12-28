@@ -141,8 +141,10 @@ def _normaliser_positions(texte):
 
 
 def _chercher(texte, ancre, depuis):
-    """(début, fin, mode) de la première occurrence de l'ancre à partir de `depuis`, ou None."""
-    i = texte.find(ancre, depuis)
+    """(début, fin, mode) de la première occurrence de l'ancre à partir de `depuis`, ou None. Recherche exacte avec
+    \\n lu comme une espace (texte de page à retours à la ligne, positions inchangées)."""
+    ancre = ancre.replace("\n", " ")
+    i = texte.replace("\n", " ").find(ancre, depuis)
     if i >= 0:
         return i, i + len(ancre), "exacte"
     norm, positions = _normaliser_positions(texte)

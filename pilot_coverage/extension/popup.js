@@ -131,9 +131,76 @@ async function capturer() {
   }
 }
 
+// --- Avis à l'aveugle : affiché dès que l'onglet est marqué capturé (marquerCapturee), ou à l'ouverture du popup
+// sur un onglet déjà capturé. Envoyé au service (POST /avis, temps « aveugle ») ; corrigé ensuite dans avis.html.
+const URL_AVIS = 'http://127.0.0.1:8765/avis';
+
+function afficherFormulaireAvis(offre) {
+  const zone = el('avis');
+  if (!offre?.id_unique || !zone.hidden) return;
+  const recos = ['forte', 'moyenne', 'faible'].map(r => {
+    const label = document.createElement('label');
+    const radio = Object.assign(document.createElement('input'), { type: 'radio', name: 'reco', value: r });
+    label.append(radio, r);
+    return label;
+  });
+  const curseur = Object.assign(document.createElement('input'), { type: 'range', min: 0, max: 100, value: 50 });
+  const nombre = Object.assign(document.createElement('input'), { type: 'number', min: 0, max: 100, value: 50 });
+  curseur.addEventListener('input', () => { nombre.value = curseur.value; });
+  nombre.addEventListener('input', () => { curseur.value = nombre.value; });
+  const commentaire = Object.assign(document.createElement('textarea'), { placeholder: 'Commentaire (facultatif)' });
+  const bouton = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Enregistrer mon avis' });
+  const retour = ligne('', 'discret');
+
+  bouton.addEventListener('click', async () => {
+    const choix = recos.map(l => l.querySelector('input')).find(i => i.checked);
+    const score = Number(nombre.value);
+    if (!choix) { retour.textContent = 'Choisir une recommandation.'; retour.className = 'erreur'; return; }
+    if (!Number.isInteger(score) || score < 0 || score > 100) {
+      retour.textContent = 'Score : entier de 0 à 100.'; retour.className = 'erreur'; return;
+    }
+    bouton.disabled = true;
+    try {
+      const { jeton } = await chrome.storage.local.get('jeton');
+      const reponse = await fetch(URL_AVIS, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Jeton-Capture': jeton || '' },
+        body: JSON.stringify({ id_unique: offre.id_unique, temps: 'aveugle', recommandation: choix.value, score,
+                               commentaire: commentaire.value }),
+      });
+      const corps = await reponse.json();
+      if (!reponse.ok) throw new Error(`Refusé (${reponse.status}) : ${corps.motif || JSON.stringify(corps.detail)}`);
+      retour.textContent = `✓ Avis enregistré : ${score} · ${choix.value}`;
+      retour.className = 'ok';
+    } catch (e) {
+      retour.textContent = e.message.startsWith('Refusé') ? e.message : 'Service local injoignable.';
+      retour.className = 'erreur';
+    } finally {
+      bouton.disabled = false;
+    }
+  });
+
+  const recosBloc = Object.assign(document.createElement('div'), { className: 'recos' });
+  recosBloc.append(...recos);
+  const scoreBloc = Object.assign(document.createElement('div'), { className: 'score' });
+  scoreBloc.append(curseur, nombre);
+  const formulaire = Object.assign(document.createElement('div'), { className: 'formulaire' });
+  formulaire.append(ligne('Mon avis (à l\'aveugle)', ''), recosBloc, scoreBloc, commentaire, bouton, retour);
+  zone.replaceChildren(formulaire);
+  zone.hidden = false;
+}
+
+chrome.storage.onChanged.addListener((changements, espace) => {
+  if (espace !== 'session' || !changements.onglets || !onglet) return;
+  const offre = changements.onglets.newValue?.[onglet.id];
+  if (offre?.capturee) afficherFormulaireAvis(offre);
+});
+
 el('capturer').addEventListener('click', capturer);
 el('options').addEventListener('click', e => {
   e.preventDefault();
   chrome.runtime.openOptionsPage();
 });
-initialiser().catch(e => afficher(e.message, 'erreur'));
+initialiser()
+  .then(() => { if (offreRattachee?.capturee) afficherFormulaireAvis(offreRattachee); })
+  .catch(e => afficher(e.message, 'erreur'));
