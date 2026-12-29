@@ -50,6 +50,7 @@ export default function TopOffreCard({ offre, busy, onDecision, onTypeChange }: 
       data-id-unique={offre.id_unique}
       data-titre={offre.titre}
       data-entreprise={offre.entreprise_nom ?? ''}
+      data-source={offre.source ?? ''}
     >
 
       {/* En-tête : titre, entreprise, score */}

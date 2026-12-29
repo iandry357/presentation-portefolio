@@ -106,6 +106,7 @@ export default function EntrepriseOffres({ entreprise, entrepriseNom, jours }: E
                 data-id-unique={offre.id_unique}
                 data-titre={offre.titre}
                 data-entreprise={entrepriseNom ?? ''}
+                data-source={offre.source ?? ''}
               >
                 <div className="flex items-start gap-3">
                   <span className="w-8 shrink-0 text-right text-base font-semibold text-gray-900 tabular-nums">
