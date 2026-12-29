@@ -4,7 +4,9 @@ Règles :
   - offres france_travail_api_* écartées (description déjà donnée par l'API) ;
   - une seule capture par id_unique (la plus récente ; sans id_unique, la capture est sa propre clé) ;
   - reprise incrémentale : une offre au statut final (STATUTS_FINAUX) pour la même capture est sautée ; une offre en
-    erreur est retraitée ; une recapture remplace le résultat précédent (ancien JSON supprimé).
+    erreur est retraitée ; une recapture remplace le résultat précédent (ancien JSON supprimé) ;
+  - captures sans source (antérieures à l'attribut data-source) : source du mart lue par une seule requête BigQuery
+    et écrite dans le .json de la capture (source_origine = "bigquery").
   python traiter_captures.py                        tous les jours, captures non traitées
   python traiter_captures.py --jour 2026-12-24      un seul jour (après dédoublonnage sur tous les jours)
   python traiter_captures.py --forcer --limite 3    retraiter, au plus 3 offres
@@ -15,6 +17,8 @@ import csv
 import time
 from collections import Counter
 from datetime import datetime
+
+from google.cloud import bigquery
 
 import agents_analyse
 import agents_extraction
@@ -28,7 +32,7 @@ from extraire_captures import captures, lire_html
 STATUTS_FINAUX = ("ok", "sans_description", "expiree_ignoree")
 SEPARATEUR_LISTE = " | "
 LARGEUR_SITE = 22
-COLONNES_CSV = ["capture", "jour", "site", "titre_carte", "entreprise", "liste_top_offres", "statut",
+COLONNES_CSV = ["capture", "jour", "site", "source", "titre_carte", "entreprise", "liste_top_offres", "statut",
                 "source_description", "longueur_description", "offre_expiree", "a_surveiller", "match_score",
                 "recommendation", "version_analyste", "angle", "a_mettre_en_avant", "points_a_preparer", "strengths",
                 "gaps", "differentiators", "a_verifier", "duree_extraction_s", "duree_analyste_s", "remplace",
@@ -61,6 +65,43 @@ def selectionner(jour):
                 if not jour or chemin.parent.name == jour]
     retenues.sort(key=lambda x: (x[2].parent.name, _nom(x[2])))
     return retenues, ecartees, lues - len(par_cle)
+
+
+def completer_sources(retenues):
+    """Captures retenues sans source (antérieures au lot A) : source lue dans le mart par une seule requête BigQuery,
+    écrite dans le .json de la capture et dans la meta en mémoire. (complétées, introuvables) ; une erreur BigQuery
+    n'arrête pas le run (captures laissées sans source, nouvel essai au prochain passage)."""
+    manquantes = [(meta, chemin) for _, meta, chemin in retenues if meta.get("id_unique") and not meta.get("source")]
+    if not manquantes:
+        return 0, 0
+    ids = sorted({meta["id_unique"] for meta, _ in manquantes})
+    if not common.GCP_PROJECT_ID:
+        print("[source] GCP_PROJECT_ID absent : captures sans source laissées telles quelles")
+        return 0, len(ids)
+    requete = f"""
+        SELECT id_unique, ANY_VALUE(source) AS source
+        FROM `{common.GCP_PROJECT_ID}.{common.TABLE_PRINCIPALE}`
+        WHERE id_unique IN UNNEST(@ids) AND source IS NOT NULL
+        GROUP BY id_unique
+    """
+    config = bigquery.QueryJobConfig(maximum_bytes_billed=common.MAX_OCTETS_REQUETE,
+                                     query_parameters=[bigquery.ArrayQueryParameter("ids", "STRING", ids)])
+    try:
+        client = bigquery.Client(project=common.GCP_PROJECT_ID)
+        sources = {ligne["id_unique"]: ligne["source"] for ligne in client.query(requete, job_config=config).result()}
+    except Exception as e:
+        print(f"[source] BigQuery en erreur, captures sans source laissées telles quelles : {type(e).__name__} : {e}")
+        return 0, len(ids)
+    completees = 0
+    for meta, chemin in manquantes:
+        source = sources.get(meta["id_unique"])
+        if not source:
+            continue
+        meta["source"] = source
+        meta["source_origine"] = "bigquery"
+        common.ecrire_json(chemin.parent / f"{_nom(chemin)}.json", meta)
+        completees += 1
+    return completees, len(ids) - len(sources)
 
 
 def resultats_existants():
@@ -117,6 +158,7 @@ def ligne_csv(entree, listes, duree_ext, duree_an, remplace):
     orientation = an.get("orientation") or {}
     return {
         "capture": entree["capture"], "jour": entree["jour"], "site": common.hote(meta.get("url_finale", "")),
+        "source": meta.get("source") or "",
         "titre_carte": meta.get("titre_carte") or meta.get("titre_onglet") or "",
         "entreprise": (r.get("extracteur") or {}).get("entreprise") or meta.get("entreprise_carte") or "",
         "liste_top_offres": listes.get(meta.get("id_unique"), ""), "statut": entree["statut"],
@@ -155,6 +197,9 @@ def main():
 
     debut = time.perf_counter()
     retenues, ecartees, doublons = selectionner(args.jour)
+    sources_completees, sources_introuvables = completer_sources(retenues)
+    if sources_completees or sources_introuvables:
+        print(f"[source] complétées depuis BigQuery : {sources_completees} | introuvables : {sources_introuvables}")
     index = resultats_existants()
     a_traiter = [(cle, meta, chemin) for cle, meta, chemin in retenues
                  if args.forcer or not _deja_traitee(index.get(cle, []), _nom(chemin))]
@@ -206,6 +251,7 @@ def main():
           f"à surveiller : {a_surveiller} | à vérifier : {a_verifier} | remplacées : {remplacees}")
     common.journaliser("traiter_captures.py", debut, jour=args.jour or "tous", traitees=len(lignes),
                        deja_traitees=sautees, doublons=doublons, ecartees=ecartees, remplacees=remplacees,
+                       sources_completees=sources_completees, sources_introuvables=sources_introuvables,
                        statuts=dict(statuts), a_surveiller=a_surveiller, a_verifier=a_verifier,
                        version_profil=profil["version_profil"], interrompu=interrompu)
 

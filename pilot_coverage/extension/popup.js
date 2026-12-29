@@ -111,6 +111,7 @@ async function capturer() {
           rattachement,
           titre_carte: offre?.titre ?? null,
           entreprise_carte: offre?.entreprise ?? null,
+          source: offre?.source || null,
           url_cliquee: offre?.url_cliquee ?? null,
           navigateur: navigator.userAgent,
         }),

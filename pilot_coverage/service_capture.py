@@ -40,6 +40,7 @@ class Capture(BaseModel):
     rattachement: Literal["onglet", "choix_manuel", "aucun"] = "aucun"
     titre_carte: Optional[str] = None
     entreprise_carte: Optional[str] = None
+    source: Optional[str] = None  # source du mart (attribut data-source de la carte), absente sans rattachement
     url_cliquee: Optional[str] = None
     navigateur: Optional[str] = None
 

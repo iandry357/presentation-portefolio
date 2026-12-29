@@ -7,6 +7,7 @@ function offreDeCarte(carte) {
     id_unique: carte.dataset.idUnique,
     titre: carte.dataset.titre || '',
     entreprise: carte.dataset.entreprise || '',
+    source: carte.dataset.source || '',   // source du mart (data-source), relayée jusqu'à la capture
   };
 }
 
