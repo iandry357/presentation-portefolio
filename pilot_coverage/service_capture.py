@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 import common
 import etat_offres
 import fetch
+import report
 
 # --- Paramètres configurables ---
 HOTE = "127.0.0.1"
@@ -27,6 +28,8 @@ CHEMINS_LIBRES = ("/sante",)  # toutes les autres routes : origine d'extension e
 MAX_IDS_ETAT = 500
 
 app = FastAPI(title="Pilote de couverture : capture", docs_url=None, redoc_url=None, openapi_url=None)
+# Tableau de suivi d'usage (X5), recalculé à chaque appel ; POST comme les autres routes de lecture (en-tête Origin)
+app.add_api_route("/suivi", report.calculer, methods=["POST"])
 
 
 class Capture(BaseModel):
