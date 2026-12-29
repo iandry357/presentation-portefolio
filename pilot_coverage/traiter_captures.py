@@ -1,7 +1,9 @@
 """Run quotidien sur les captures (X3) : règles (fetch.analyser_html), Extracteur + Parser (agents_extraction),
 Analyste (agents_analyse), pour chaque capture non encore traitée. Lancé par run_all.bat.
 Règles :
-  - offres france_travail_api_* écartées (description déjà donnée par l'API) ;
+  - offres France Travail (france_travail_api_* et email_france_travail_*, lot B) : pas d'Extracteur ; description
+    lue dans <nom>.ft.json (écrit au clic), sinon nouvel essai BigQuery puis API (france_travail.py) ; Parser puis
+    Analyste ; sans description : statut description_indisponible, non final, retenté à chaque passage ;
   - une seule capture par id_unique (la plus récente ; sans id_unique, la capture est sa propre clé) ;
   - reprise incrémentale : une offre au statut final (STATUTS_FINAUX) pour la même capture est sautée ; une offre en
     erreur est retraitée ; une recapture remplace le résultat précédent (ancien JSON supprimé) ;
@@ -24,12 +26,14 @@ import agents_analyse
 import agents_extraction
 import common
 import fetch
+import france_travail
 import llm_client
 from banc_analyste import lire_listes
 from extraire_captures import captures, lire_html
 
 # --- Paramètres configurables ---
-STATUTS_FINAUX = ("ok", "sans_description", "expiree_ignoree")
+STATUTS_FINAUX = ("ok", "sans_description", "expiree_ignoree")  # description_indisponible : non final (retenté)
+STATUT_FT_INDISPONIBLE = "description_indisponible"
 SEPARATEUR_LISTE = " | "
 LARGEUR_SITE = 22
 COLONNES_CSV = ["capture", "jour", "site", "source", "titre_carte", "entreprise", "liste_top_offres", "statut",
@@ -48,13 +52,10 @@ def _cle(meta, nom):
 
 
 def selectionner(jour):
-    """(captures retenues [(clé, meta, chemin)], nombre d'écartées France Travail, nombre de doublons écartés).
+    """(captures retenues [(clé, meta, chemin)], nombre de doublons écartés).
     Dédoublonnage sur tous les jours ; le filtre --jour s'applique ensuite."""
-    par_cle, ecartees, lues = {}, 0, 0
+    par_cle, lues = {}, 0
     for meta, chemin in captures():
-        if common.offre_sans_llm(meta.get("id_unique")):
-            ecartees += 1
-            continue
         lues += 1
         cle = _cle(meta, _nom(chemin))
         rang = (meta.get("date_capture") or "", _nom(chemin))
@@ -64,7 +65,7 @@ def selectionner(jour):
     retenues = [(cle, meta, chemin) for cle, (_, meta, chemin) in par_cle.items()
                 if not jour or chemin.parent.name == jour]
     retenues.sort(key=lambda x: (x[2].parent.name, _nom(x[2])))
-    return retenues, ecartees, lues - len(par_cle)
+    return retenues, lues - len(par_cle)
 
 
 def completer_sources(retenues):
@@ -124,27 +125,58 @@ def _joindre(valeurs):
     return SEPARATEUR_LISTE.join(valeurs or [])
 
 
+def description_ft(meta, chemin):
+    """Résultat France Travail de la capture (<nom>.ft.json). S'il manque ou si la description n'avait pas été
+    obtenue : nouvel essai BigQuery puis API, fichier réécrit et résumé mis à jour dans le .json de la capture."""
+    fichier = chemin.parent / f"{_nom(chemin)}.ft.json"
+    ft = common.lire_json(fichier)
+    if ft and ft.get("statut") in france_travail.STATUTS_OBTENUS:
+        return ft
+    ft = france_travail.description_ft(common.ft_id(meta.get("id_unique")))
+    common.ecrire_json(fichier, ft)
+    meta.update(fichier_ft=fichier.name, france_travail=france_travail.resume(ft))
+    common.ecrire_json(chemin.parent / f"{_nom(chemin)}.json", meta)
+    return ft
+
+
 def traiter(cle, meta, chemin, profil):
     """(entrée JSON complète, durée extraction, durée analyste) pour une capture."""
     titre = meta.get("titre_carte") or meta.get("titre_onglet") or ""
     url = meta.get("url_finale", "")
     t0 = time.perf_counter()
-    regles = fetch.analyser_html(lire_html(chemin), titre, url)
-    r = agents_extraction.extraire(regles["texte_page"], url, regles["description"], regles["source_description"],
-                                   motif_expiree=regles["offre_expiree"])
+    ft = description_ft(meta, chemin) if common.ft_id(meta.get("id_unique")) else None
+    # Offre absente de la collecte et de l'API (offre partenaire non déposée) : repli sur la page capturée, comme
+    # les autres sites ; statut final ensuite (pas de retraitement si l'API répond plus tard). Panne (injoignable) :
+    # pas de repli, description_indisponible retentée au passage suivant.
+    repli_page = ft is not None and ft.get("statut") == "indisponible"
+    sans_extracteur = ft is not None and not repli_page
+    if sans_extracteur:
+        regles = {"source_description": "", "description": "", "offre_expiree": None}
+        r = agents_extraction.depuis_france_travail(ft)
+    else:
+        regles = fetch.analyser_html(lire_html(chemin), titre, url)
+        r = agents_extraction.extraire(regles["texte_page"], url, regles["description"],
+                                       regles["source_description"], motif_expiree=regles["offre_expiree"])
+        if repli_page:
+            r["a_verifier"].append("repli_page_ft")
     t1 = time.perf_counter()
-    a = agents_analyse.analyser(r, titre, profil)
+    if sans_extracteur and ft.get("statut") not in france_travail.STATUTS_OBTENUS:
+        a = {"statut": STATUT_FT_INDISPONIBLE, "analysis": None, "stats": None, "a_verifier": [],
+             "erreurs": [], "a_surveiller": False, "offre_expiree": False}
+    else:
+        a = agents_analyse.analyser(r, titre, profil)
     t2 = time.perf_counter()
     statut = "erreur" if r["erreurs"] or a["statut"] == "erreur" else a["statut"]
     entree = {
         "capture": _nom(chemin), "jour": chemin.parent.name, "cle": cle, "statut": statut,
         "date_traitement": f"{datetime.now():%Y-%m-%d %H:%M:%S}",
-        "modeles": {"extracteur": common.MODELE_EXTRACTEUR, "parser": common.MODELE_PARSER,
-                    "analyste": common.MODELE_ANALYSTE},
-        "versions_consignes": {"extracteur": agents_extraction.VERSION_EXTRACTEUR,
+        "modeles": {"extracteur": None if sans_extracteur else common.MODELE_EXTRACTEUR,
+                    "parser": common.MODELE_PARSER, "analyste": common.MODELE_ANALYSTE},
+        "versions_consignes": {"extracteur": None if sans_extracteur else agents_extraction.VERSION_EXTRACTEUR,
                                "parser": agents_extraction.VERSION_PARSER,
                                "analyste": agents_analyse.VERSION_ANALYSTE},
         "version_profil": profil.get("version_profil"), "meta": meta,
+        "france_travail": france_travail.resume(ft) if ft is not None else None,
         "regles": {"source_description": regles["source_description"], "description": regles["description"],
                    "offre_expiree": regles["offre_expiree"]},
         "extraction": r, "analyste": a,
@@ -196,7 +228,8 @@ def main():
         print(f"[coupures] {a}")
 
     debut = time.perf_counter()
-    retenues, ecartees, doublons = selectionner(args.jour)
+    retenues, doublons = selectionner(args.jour)
+    nb_france_travail = sum(1 for _, meta, _ in retenues if common.ft_id(meta.get("id_unique")))
     sources_completees, sources_introuvables = completer_sources(retenues)
     if sources_completees or sources_introuvables:
         print(f"[source] complétées depuis BigQuery : {sources_completees} | introuvables : {sources_introuvables}")
@@ -208,7 +241,8 @@ def main():
         a_traiter = a_traiter[:args.limite]
     listes = lire_listes()
     print(f"{len(retenues)} offres retenues | à traiter : {len(a_traiter)} | déjà traitées : {sautees} | "
-          f"doublons écartés : {doublons} | France Travail écartées : {ecartees} | profil {profil['version_profil']}\n")
+          f"doublons écartés : {doublons} | dont France Travail : {nb_france_travail} | "
+          f"profil {profil['version_profil']}\n")
 
     nom_passe = f"descriptions_{datetime.now():%Y-%m-%d_%H-%M}"
     lignes, remplacees, interrompu = [], 0, False
@@ -250,10 +284,10 @@ def main():
     print(f"\n{len(lignes)} offres traitées | statuts : {dict(statuts)} | recommandations : {dict(recos)} | "
           f"à surveiller : {a_surveiller} | à vérifier : {a_verifier} | remplacées : {remplacees}")
     common.journaliser("traiter_captures.py", debut, jour=args.jour or "tous", traitees=len(lignes),
-                       deja_traitees=sautees, doublons=doublons, ecartees=ecartees, remplacees=remplacees,
-                       sources_completees=sources_completees, sources_introuvables=sources_introuvables,
-                       statuts=dict(statuts), a_surveiller=a_surveiller, a_verifier=a_verifier,
-                       version_profil=profil["version_profil"], interrompu=interrompu)
+                       deja_traitees=sautees, doublons=doublons, france_travail=nb_france_travail,
+                       remplacees=remplacees, sources_completees=sources_completees,
+                       sources_introuvables=sources_introuvables, statuts=dict(statuts), a_surveiller=a_surveiller,
+                       a_verifier=a_verifier, version_profil=profil["version_profil"], interrompu=interrompu)
 
 
 if __name__ == "__main__":

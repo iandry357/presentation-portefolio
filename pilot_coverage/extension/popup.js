@@ -19,12 +19,26 @@ function ligne(texte, classe) {
   return div;
 }
 
+// Offre France Travail (lot B) : description lue dans BigQuery ou l'API, à la place de l'extraction de la page.
+function ligneFranceTravail(ft) {
+  const longueur = (ft.longueur_description ?? 0).toLocaleString('fr-FR');
+  if (ft.statut === 'bigquery') return ligne(`Description France Travail : ${longueur} caractères (collecte BigQuery)`, 'ok');
+  if (ft.statut === 'api') return ligne(`Description France Travail : ${longueur} caractères (API France Travail)`, 'ok');
+  if (ft.statut === 'indisponible') {
+    return ligne('⚠ Description France Travail absente de la collecte et de l\'API : analyse sur le texte de la page au prochain run', 'alerte');
+  }
+  return ligne(`⚠ BigQuery et API France Travail injoignables : nouvel essai au prochain run`
+    + (ft.erreurs?.length ? ` (${ft.erreurs[0]})` : ''), 'alerte');
+}
+
 // Retour du service : enregistrement, puis résumé de l'extraction (erreur > expirée > à vérifier > ok).
 function afficherCapture(corps, rattachement) {
   const x = corps.extraction || {};
   const longueur = (x.longueur_description ?? 0).toLocaleString('fr-FR');
   let detail;
-  if (x.statut === 'erreur') {
+  if (corps.france_travail) {
+    detail = ligneFranceTravail(corps.france_travail);
+  } else if (x.statut === 'erreur') {
     detail = ligne(`✗ Extraction en erreur : ${x.erreur}`, 'erreur');
   } else if (x.offre_expiree) {
     detail = ligne(`⚠ Offre expirée : « ${x.offre_expiree} »`, 'alerte');

@@ -63,13 +63,34 @@ MODELE_ANALYSTE = os.environ.get("MODELE_ANALYSTE", "gemma4:e4b")
 PLAFOND_TEXTE_LLM = 16000  # caractères envoyés à l'Extracteur après coupure ; provisoire, à fixer après banc_extracteur.py --mesure
 NUM_CTX = 8192  # contexte Ollama ; provisoire, à ajuster avec le plafond
 DUREE_PERIODE_COUPURES_JOURS = 30  # un fichier regles/coupures/<AAAA-MM-JJ>.json par période
-PREFIXES_ID_SANS_LLM = ("france_travail_api_",)  # offres dont la description vient déjà de l'API : jamais envoyées au LLM
+PREFIXES_ID_SANS_LLM = ("france_travail_api_",)  # bancs (banc_extracteur, banc_analyste) : offres France Travail écartées
 TABLE_CIBLES = "top_offres.cibles"  # cibles de postes validées, lues par exporter_profil.py
+
+# --- France Travail (lot B) : description lue dans BigQuery offres_brutes, sinon dans l'API (france_travail.py) ---
+PREFIXES_ID_FRANCE_TRAVAIL = ("france_travail_api_", "email_france_travail_")  # id_unique = préfixe + identifiant FT
+PREFIXE_ID_FT_API = "france_travail_api_"  # ligne de offres_brutes collectée par l'API : description complète
+TABLE_OFFRES_BRUTES = "emploi_marche.offres_brutes"
+FRANCE_TRAVAIL_CLIENT_ID = os.environ.get("FRANCE_TRAVAIL_CLIENT_ID")  # mêmes identifiants que le backend
+FRANCE_TRAVAIL_CLIENT_SECRET = os.environ.get("FRANCE_TRAVAIL_CLIENT_SECRET")
+FT_TOKEN_URL = "https://entreprise.francetravail.fr/connexion/oauth2/access_token"
+FT_TOKEN_REALM = "/partenaire"
+FT_TOKEN_SCOPES = "api_offresdemploiv2 o2dsoffre"
+FT_OFFRE_URL = "https://api.francetravail.io/partenaire/offresdemploi/v2/offres"  # + /<identifiant FT>
+FT_TIMEOUT_S = 15
 
 
 def offre_sans_llm(id_unique):
-    """True si l'offre est écartée des agents (description déjà obtenue par l'API France Travail)."""
+    """True si l'offre est écartée des bancs d'essai (offre France Travail : pas de texte de page exploitable)."""
     return str(id_unique or "").startswith(PREFIXES_ID_SANS_LLM)
+
+
+def ft_id(id_unique):
+    """Identifiant France Travail d'une offre France Travail (API ou alerte e-mail), sinon None."""
+    texte = str(id_unique or "")
+    for prefixe in PREFIXES_ID_FRANCE_TRAVAIL:
+        if texte.startswith(prefixe) and len(texte) > len(prefixe):
+            return texte[len(prefixe):]
+    return None
 
 # --- Chemins ---
 RACINE = Path(__file__).resolve().parent

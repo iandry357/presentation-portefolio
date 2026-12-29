@@ -1,7 +1,9 @@
 """Service local de capture (X1) : reçoit de l'extension Edge le HTML d'une page d'offre ouverte depuis Top Offres
 et l'enregistre dans captures/<jour>/ avec ses métadonnées (HTML compressé en .html.gz). Extraction au clic (X2) :
-description dans <nom>.txt, résumé dans le bloc « extraction » du .json et dans la réponse au popup. Écoute sur
-127.0.0.1 seulement ; origine d'extension et jeton partagé exigés. Lancement : service_capture.bat."""
+description dans <nom>.txt, résumé dans le bloc « extraction » du .json et dans la réponse au popup. Offre France
+Travail (lot B) : description lue dans BigQuery, sinon dans l'API (france_travail.py), résultat dans <nom>.ft.json,
+résumé dans le bloc « france_travail ». Écoute sur 127.0.0.1 seulement ; origine d'extension et jeton partagé exigés.
+Lancement : service_capture.bat."""
 import gzip
 import secrets
 import time
@@ -16,6 +18,7 @@ from pydantic import BaseModel, Field
 import common
 import etat_offres
 import fetch
+import france_travail
 import report
 
 # --- Paramètres configurables ---
@@ -170,23 +173,37 @@ def enregistrer(capture: Capture):
     fichier_texte = _ecrire_texte(dossier, f"{nom}.txt", description)
     fichier_page = _ecrire_texte(dossier, f"{nom}.page.txt", texte_page)
 
+    # Offre France Travail : description par BigQuery, sinon par l'API (≈ 1 à 3 s de plus)
+    ft = common.ft_id(capture.id_unique)
+    resume_ft = None
+    if ft:
+        resultat_ft = france_travail.description_ft(ft)
+        common.ecrire_json(dossier / f"{nom}.ft.json", resultat_ft)
+        resume_ft = france_travail.resume(resultat_ft)
+
     meta = capture.model_dump(exclude={"html"})
     meta.update(date_capture=f"{maintenant:%Y-%m-%d %H:%M:%S}", taille_html=len(capture.html),
                 fichier_html=f"{nom}.html.gz", fichier_texte=fichier_texte, fichier_page=fichier_page,
                 extraction=extraction)
+    if ft:
+        meta.update(fichier_ft=f"{nom}.ft.json", france_travail=resume_ft)
     common.ecrire_json(dossier / f"{nom}.json", meta)
 
-    if extraction["statut"] == "erreur":
+    if resume_ft:
+        resume = (f"France Travail {resume_ft['statut']} {resume_ft['longueur_description']} car."
+                  f"{' | ' + resume_ft['erreurs'][0][:120] if resume_ft['erreurs'] else ''}")
+    elif extraction["statut"] == "erreur":
         resume = f"extraction en erreur : {extraction['erreur']}"
     else:
         resume = (f"{extraction['source_description'] or 'vide'} {extraction['longueur_description']} car."
                   f"{' | expirée' if extraction['offre_expiree'] else ''}"
                   f"{' | à vérifier' if extraction['a_verifier'] else ''}")
-    print(f"[capture] {nom} | {capture.rattachement} | {capture.entreprise_carte or '?'} | "
+    print(f"[capture] {nom} | {capture.rattachement} | {capture.source or '?'} | {capture.entreprise_carte or '?'} | "
           f"{capture.titre_carte or capture.titre_onglet or '?'} | {len(capture.html)} car. | {resume} | "
           f"{time.perf_counter() - debut:.2f} s")
     return {"statut": "enregistree", "fichier": nom, "id_unique": capture.id_unique,
-            "rattachement": capture.rattachement, "taille_html": len(capture.html), "extraction": extraction}
+            "rattachement": capture.rattachement, "taille_html": len(capture.html), "extraction": extraction,
+            "france_travail": resume_ft}
 
 
 def main():

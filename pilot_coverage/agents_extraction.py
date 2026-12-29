@@ -286,3 +286,41 @@ def extraire(texte_page, url, description_regles="", source_regles="", llm_seul=
     except llm_client.LLMError as e:
         res["erreurs"].append(f"parser : {e}")
     return res
+
+
+# --- Offres France Travail (lot B) ---
+INFOS_FRANCE_TRAVAIL = (("contrat", "Contrat"), ("salaire", "Salaire"), ("experience", "Expérience"))
+
+
+def depuis_france_travail(ft):
+    """Résultat au format d'extraire() pour une offre France Travail : pas d'Extracteur (texte de page non
+    exploitable) ; description lue dans BigQuery ou l'API (france_travail.description_ft) ; entreprise, présentation
+    et lieu de France Travail dans le bloc extracteur ; Parser sur la description suivie du contrat, du salaire et de
+    l'expérience indiqués par France Travail ; contract_type de France Travail prioritaire sur celui du Parser."""
+    description = (ft.get("description") or "").strip()
+    res = {"url": ft.get("url") or "", "longueur_page": 0, "llm_seul": False, "erreurs": [], "a_verifier": [],
+           "extracteur": {"entreprise": ft.get("entreprise"),
+                          "presentation_entreprise": ft.get("presentation_entreprise"), "lieu": ft.get("lieu"),
+                          "date_publication": ft.get("date_publication"), "offre_expiree": False,
+                          "phrase_expiree": None},
+           "parser": None, "stats_extracteur": None, "stats_parser": None, "description_llm": "", "mode_ancres": "",
+           "ratio_llm_regles": None, "description": description,
+           "source_description": f"france_travail_{ft.get('statut')}" if description else "", "source_regles": "",
+           "offre_expiree": False, "phrase_expiree": None, "origine_expiree": [], "segments_retires": [],
+           "longueur_coupee": 0, "plafond_atteint": False, "longueur_envoyee": 0}
+    if not description:
+        res["a_verifier"].append("sans_description")
+        return res
+
+    infos = [f"- {libelle} : {ft[cle]}" for cle, libelle in INFOS_FRANCE_TRAVAIL if ft.get(cle)]
+    texte = description + ("\n\nInformations France Travail :\n" + "\n".join(infos) if infos else "")
+    try:
+        brut, res["stats_parser"] = appeler_parser(texte)
+        res["parser"] = _vers_none(brut, NUMERIQUES_PARSER)
+        if ft.get("contrat"):
+            res["parser"]["contract_type"] = ft["contrat"]
+        if res["stats_parser"]["contexte_sature"]:
+            res["a_verifier"].append("contexte_sature_parser")
+    except llm_client.LLMError as e:
+        res["erreurs"].append(f"parser : {e}")
+    return res

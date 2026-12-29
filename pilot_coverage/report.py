@@ -41,6 +41,8 @@ def _captures():
         return liste
     for dossier in sorted(d for d in common.DOSSIER_CAPTURES.iterdir() if d.is_dir() and d.name >= DEBUT_SUIVI):
         for chemin in sorted(dossier.glob("*.json")):
+            if chemin.name.endswith(".ft.json"):  # description France Travail (lot B), pas une capture
+                continue
             meta = common.lire_json(chemin)
             if meta:
                 liste.append((dossier.name, meta))

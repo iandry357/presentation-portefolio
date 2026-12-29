@@ -72,7 +72,9 @@ function badges(o) {
     if (a.a_rescorer) liste.push(['À rescorer', '']);
   } else if (a?.statut === 'erreur') liste.push(['Analyse en erreur', 'rouge']);
   else if (a?.statut === 'sans_description') liste.push(['Sans description', 'ambre']);
-  else if (c && !o.sans_llm) liste.push(['En attente du run', '']);
+  else if (a?.statut === 'description_indisponible'
+    || (!a && c?.france_travail === 'injoignable')) liste.push(['Description FT indisponible', 'ambre']);
+  else if (c) liste.push(['En attente du run', '']);
   if (o.avis?.aveugle) liste.push([`Aveugle ${o.avis.aveugle.score} · ${o.avis.aveugle.recommandation}`, 'vert']);
   if (o.avis?.corrige) liste.push([`Corrigé ${o.avis.corrige.score} · ${o.avis.corrige.recommandation}`, 'vert']);
   return el('div', { classe: 'badges' }, liste.map(([texte, couleur]) => el('span', { classe: `badge ${couleur}` }, texte)));

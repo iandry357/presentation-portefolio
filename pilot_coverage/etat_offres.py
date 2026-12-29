@@ -1,5 +1,6 @@
 """État des offres du pilote, par id_unique, recalculé à chaque appel à partir des fichiers locaux :
-  - capture : dernière capture de l'offre (captures/<jour>/*.json, écrit par service_capture.py) ;
+  - capture : dernière capture de l'offre (captures/<jour>/*.json, écrit par service_capture.py) ; offre France
+              Travail : statut de la description lue au clic (bloc france_travail, détail dans <nom>.ft.json) ;
   - analyse : résultat de traiter_captures.py (output/descriptions/<jour>/*.json, clé `cle` = id_unique) ;
   - avis    : ton avis (output/avis.json) en deux temps, « aveugle » (popup, à la capture) et « corrige » (page d'avis,
               après l'analyse) ; recommandation, score, commentaire, date, et copie de l'analyse au moment de l'avis.
@@ -35,6 +36,8 @@ def index_captures():
         return index
     for dossier in sorted(d for d in common.DOSSIER_CAPTURES.iterdir() if d.is_dir()):
         for chemin in sorted(dossier.glob("*.json")):
+            if chemin.name.endswith(".ft.json"):  # description France Travail, pas une capture
+                continue
             meta = common.lire_json(chemin)
             if not meta or not meta.get("id_unique"):
                 continue
@@ -77,6 +80,8 @@ def _resume_capture(c):
         "statut_extraction": x.get("statut"), "source_description": x.get("source_description"),
         "longueur_description": x.get("longueur_description"), "offre_expiree": x.get("offre_expiree") or None,
         "a_verifier": bool(x.get("a_verifier")),
+        # France Travail : bigquery / api / indisponible / injoignable ; None pour les autres offres
+        "france_travail": (meta.get("france_travail") or {}).get("statut"),
     }
 
 
@@ -107,7 +112,6 @@ def _etat_un(ident, captures, analyses, avis):
         "analyse": analyse,
         "avis": avis.get(ident),
         "offre_expiree": expiree or None,
-        "sans_llm": common.offre_sans_llm(ident),  # France Travail : jamais analysée (description par l'API)
     }
 
 
@@ -140,12 +144,18 @@ def liste_offres():
 
 
 def _description_capture(c):
-    """Description extraite au clic (captures/<jour>/<nom>.txt), à défaut d'analyse."""
-    fichier = c["meta"].get("fichier_texte")
+    """(description, source) de la capture, à défaut d'analyse : description France Travail (<nom>.ft.json) pour une
+    offre France Travail, sinon description extraite au clic (captures/<jour>/<nom>.txt)."""
+    meta = c["meta"]
+    if meta.get("fichier_ft"):
+        ft = common.lire_json(common.DOSSIER_CAPTURES / c["jour"] / meta["fichier_ft"]) or {}
+        if ft.get("description"):
+            return ft["description"], f"france_travail_{ft.get('statut')}"
+    fichier = meta.get("fichier_texte")
     if not fichier:
-        return ""
+        return "", None
     chemin = common.DOSSIER_CAPTURES / c["jour"] / fichier
-    return chemin.read_text(encoding="utf-8") if chemin.is_file() else ""
+    return (chemin.read_text(encoding="utf-8"), None) if chemin.is_file() else ("", None)
 
 
 def fiche(ident):
@@ -157,14 +167,16 @@ def fiche(ident):
     c, entree = captures.get(ident), analyses.get(ident) or {}
     meta = (c or {}).get("meta") or entree.get("meta") or {}
     ext = entree.get("extraction") or {}
+    description, source_capture = _description_capture(c) if c else ("", None)
     e.update(
         titre=meta.get("titre_carte") or meta.get("titre_onglet") or "",
         entreprise=(ext.get("extracteur") or {}).get("entreprise") or meta.get("entreprise_carte") or "",
         url=meta.get("url_finale"),
         extracteur=ext.get("extracteur"),
         parser=ext.get("parser"),
-        description=ext.get("description") or (_description_capture(c) if c else ""),
-        source_description=ext.get("source_description") or (e["capture"] or {}).get("source_description"),
+        description=ext.get("description") or description,
+        source_description=(ext.get("source_description") or source_capture
+                            or (e["capture"] or {}).get("source_description")),
         analysis=(entree.get("analyste") or {}).get("analysis"),
     )
     return e

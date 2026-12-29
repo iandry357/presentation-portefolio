@@ -55,7 +55,10 @@ function badges(e) {
     liste.push(['Analyse en erreur', 'rouge', true]);
   } else if (a?.statut === 'sans_description') {
     liste.push(['Sans description', 'ambre', true]);
-  } else if (c && !e.sans_llm) {
+  } else if (a?.statut === 'description_indisponible'
+    || (!a && c?.france_travail === 'injoignable')) {
+    liste.push(['Description FT indisponible', 'ambre', true]);   // panne : retentée à chaque run ; « indisponible » : repli sur la page au run
+  } else if (c) {
     liste.push(['En attente du run', 'gris', false]);
   }
   const avis = e.avis?.corrige || e.avis?.aveugle;
