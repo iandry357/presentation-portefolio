@@ -282,10 +282,12 @@ async def get_entreprises(
     dependencies=[Depends(require_access)],
 )
 async def get_offres_entreprise(
+    db: AsyncSession = Depends(get_db),
     entreprise: str = Query(..., min_length=1),
     jours: int = Query(default=JOURS_ENTREPRISES_DEFAUT, ge=1, le=90),
 ):
-    """Offres scorées d'une entreprise (à la demande, au dépliage d'une ligne)."""
+    """Offres scorées d'une entreprise (à la demande, au dépliage d'une ligne), avec la décision
+    de l'utilisateur sur chacune (l'offre décidée reste affichée avec son état)."""
     cle = normaliser(entreprise)
     if not cle:
         raise HTTPException(status_code=422, detail="Nom d'entreprise invalide")
@@ -296,10 +298,26 @@ async def get_offres_entreprise(
         logger.error(f"[top_offres] Erreur lecture offres de l'entreprise : {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Erreur lecture BigQuery")
 
+    decisions: Dict[str, Tuple[str, Optional[int]]] = {}
+    ids = [offre["id_unique"] for offre in offres]
+    if ids:
+        result = await db.execute(
+            select(TopOffreDecision.id_unique, TopOffreDecision.decision, TopOffreDecision.job_offer_id)
+            .where(TopOffreDecision.id_unique.in_(ids))
+        )
+        decisions = {id_unique: (decision, job_id) for id_unique, decision, job_id in result.all()}
+
     return OffresEntrepriseResponse(
         entreprise_normalise=cle,
         jours=jours,
-        offres=[OffreEntreprise(**offre) for offre in offres],
+        offres=[
+            OffreEntreprise(**{
+                **offre,
+                "decision": decisions.get(offre["id_unique"], (None, None))[0],
+                "job_offer_id": decisions.get(offre["id_unique"], (None, None))[1],
+            })
+            for offre in offres
+        ],
     )
 
 

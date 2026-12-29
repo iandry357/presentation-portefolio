@@ -119,6 +119,9 @@ class OffreEntreprise(BaseModel):
     categorie: Optional[str] = None
     liste: str
     raison: Optional[str] = None
+    # Décision de l'utilisateur sur cette offre (TopOffreDecision) ; null sans décision
+    decision: Optional[Literal["pas_interesse", "interesse", "expire"]] = None
+    job_offer_id: Optional[int] = None
 
 
 class OffresEntrepriseResponse(BaseModel):
