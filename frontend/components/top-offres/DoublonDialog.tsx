@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
-import { TopOffre, TopOffreProche } from '@/types';
+import { TopOffreProche } from '@/types';
 
 const CRITERES: Record<TopOffreProche['critere'], string> = {
   ft_id: 'Même identifiant France Travail',
@@ -10,7 +10,7 @@ const CRITERES: Record<TopOffreProche['critere'], string> = {
 };
 
 interface DoublonDialogProps {
-  offre: TopOffre;
+  offre: { titre: string };   // offre du Top du jour ou de l'onglet Entreprises
   doublons: TopOffreProche[];
   busy: boolean;
   onCreerQuandMeme: () => void;

@@ -431,7 +431,11 @@ export default function EntreprisesView() {
                       {ouverte && (
                         <tr className="border-b last:border-0 bg-gray-50">
                           <td colSpan={7} className="px-3 py-3">
-                            <EntrepriseOffres entreprise={entreprise.entreprise_normalise} jours={jours} />
+                            <EntrepriseOffres
+                              entreprise={entreprise.entreprise_normalise}
+                              entrepriseNom={entreprise.entreprise_nom}
+                              jours={jours}
+                            />
                           </td>
                         </tr>
                       )}

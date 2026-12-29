@@ -482,6 +482,8 @@ export interface OffreEntreprise {
   categorie: string | null;
   liste: string;                        // a_lire, zone_grise ou masque
   raison: string | null;
+  decision: TopDecisionType | null;     // décision de l'utilisateur (TopOffreDecision) ; null sans décision
+  job_offer_id: number | null;          // brouillon ou offre de /jobs liée à « intéressé »
 }
 
 export interface OffresEntrepriseResponse {

@@ -4,8 +4,6 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
 import {
-  createTopDecision,
-  deleteTopDecision,
   deleteTypeEntreprise,
   getTop,
   getTopStats,
@@ -14,39 +12,25 @@ import {
 import { LISTES } from '@/lib/topOffres';
 import { cn } from '@/lib/utils';
 import {
-  TopDecisionType,
   TopListe,
   TopOffre,
-  TopOffreProche,
   TopResponse,
   TopTri,
   TypeEntrepriseCorrigeable,
 } from '@/types';
 import TopOffreCard from './TopOffreCard';
 import DoublonDialog from './DoublonDialog';
+import { useDecisionTop } from './useDecisionTop';
 
 // Paramètres
 const PERIODES = [3, 7, 14, 30];
 const JOURS_DEFAUT = 7;
-const DELAI_MESSAGE_MS = 8000;
 const JOURS_CIBLES = 30;   // période demandée à /stats, uniquement pour récupérer les intitulés des cibles
 
 const TRIS: { id: TopTri; label: string }[] = [
   { id: 'pertinence', label: 'Pertinence' },
   { id: 'recent', label: 'Plus récentes' },
 ];
-
-interface Message {
-  texte: string;
-  erreur?: boolean;
-  lien?: { href: string; label: string };
-  annulerId?: string;   // id_unique d'une décision « pas intéressé » ou « expirée » annulable
-}
-
-interface DoublonsEnAttente {
-  offre: TopOffre;
-  doublons: TopOffreProche[];
-}
 
 export default function TopDuJourView() {
   const [jours, setJours] = useState(JOURS_DEFAUT);
@@ -59,9 +43,6 @@ export default function TopDuJourView() {
   const [data, setData] = useState<TopResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
-  const [doublons, setDoublons] = useState<DoublonsEnAttente | null>(null);
-  const [message, setMessage] = useState<Message | null>(null);
 
   // Rechargement silencieux : pas de squelette (après une décision, une correction de type)
   const load = useCallback(async (silencieux = false) => {
@@ -87,68 +68,18 @@ export default function TopDuJourView() {
     getTopStats(JOURS_CIBLES).then(r => setCibles(r.cibles)).catch(() => {});
   }, []);
 
-  // Le message disparaît seul
-  useEffect(() => {
-    if (!message) return;
-    const timer = setTimeout(() => setMessage(null), DELAI_MESSAGE_MS);
-    return () => clearTimeout(timer);
-  }, [message]);
-
-  const decider = async (
-    offre: TopOffre,
-    decision: TopDecisionType,
-    options: { confirmer?: boolean; utiliserJobOfferId?: number } = {},
-  ) => {
-    setBusyId(offre.id_unique);
-    try {
-      const res = await createTopDecision({
-        id_unique: offre.id_unique,
-        decision,
-        confirmer: options.confirmer,
-        utiliser_job_offer_id: options.utiliserJobOfferId,
-      });
-
-      // Doublon : rien n'est créé, l'utilisateur choisit
-      if (res.resultat === 'doublon_detecte') {
-        setDoublons({ offre, doublons: res.doublons });
-        return;
-      }
-
-      setDoublons(null);
-      if (decision === 'pas_interesse' || decision === 'expire') {
-        setMessage({
-          texte: decision === 'expire' ? 'Offre marquée expirée.' : 'Offre écartée.',
-          annulerId: offre.id_unique,
-        });
-      } else {
-        setMessage({
-          texte: options.utiliserJobOfferId
-            ? 'Offre rattachée à une offre existante.'
-            : 'Brouillon créé.',
-          lien: res.job_offer_id
-            ? { href: `/jobs/${res.job_offer_id}`, label: 'Ouvrir dans /jobs' }
-            : undefined,
-        });
-      }
-      await load(true);
-    } catch (e) {
-      setDoublons(null);
-      setMessage({ texte: e instanceof Error ? e.message : 'Erreur', erreur: true });
-    } finally {
-      setBusyId(null);
-    }
-  };
-
-  const annuler = async (idUnique: string) => {
-    setMessage(null);
-    try {
-      await deleteTopDecision(idUnique);
-      setMessage({ texte: "Décision annulée : l'offre revient dans la liste." });
-      await load(true);
-    } catch (e) {
-      setMessage({ texte: e instanceof Error ? e.message : 'Erreur', erreur: true });
-    }
-  };
+  // Décisions, doublons et message de résultat (logique partagée avec l'onglet Entreprises)
+  const rechargerSilencieux = useCallback(() => load(true), [load]);
+  const {
+    busyId,
+    setBusyId,
+    doublons,
+    setDoublons,
+    message,
+    setMessage,
+    decider,
+    annuler,
+  } = useDecisionTop(rechargerSilencieux);
 
   const changerType = async (offre: TopOffre, type: TypeEntrepriseCorrigeable | null) => {
     if (!offre.entreprise_normalise) return;
