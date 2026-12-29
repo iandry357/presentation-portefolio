@@ -175,7 +175,9 @@ def _copie_analyse(entree):
         return None
     an = (entree.get("analyste") or {}).get("analysis") or {}
     return {"capture": entree.get("capture"), "match_score": an.get("match_score"),
-            "recommendation": an.get("recommendation"), "version_profil": entree.get("version_profil")}
+            "recommendation": an.get("recommendation"), "version_profil": entree.get("version_profil"),
+            # None : analyse antérieure au versionnage des consignes
+            "version_consigne": (entree.get("versions_consignes") or {}).get("analyste")}
 
 
 def enregistrer_avis(ident, temps, recommandation, score, commentaire=""):

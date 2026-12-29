@@ -30,8 +30,9 @@ SEPARATEUR_LISTE = " | "
 LARGEUR_SITE = 22
 COLONNES_CSV = ["capture", "jour", "site", "titre_carte", "entreprise", "liste_top_offres", "statut",
                 "source_description", "longueur_description", "offre_expiree", "a_surveiller", "match_score",
-                "recommendation", "mon_avis", "angle", "a_mettre_en_avant", "points_a_preparer", "strengths", "gaps",
-                "differentiators", "a_verifier", "duree_extraction_s", "duree_analyste_s", "remplace", "erreurs"]
+                "recommendation", "version_analyste", "angle", "a_mettre_en_avant", "points_a_preparer", "strengths",
+                "gaps", "differentiators", "a_verifier", "duree_extraction_s", "duree_analyste_s", "remplace",
+                "erreurs"]
 
 
 def _nom(chemin):
@@ -99,6 +100,9 @@ def traiter(cle, meta, chemin, profil):
         "date_traitement": f"{datetime.now():%Y-%m-%d %H:%M:%S}",
         "modeles": {"extracteur": common.MODELE_EXTRACTEUR, "parser": common.MODELE_PARSER,
                     "analyste": common.MODELE_ANALYSTE},
+        "versions_consignes": {"extracteur": agents_extraction.VERSION_EXTRACTEUR,
+                               "parser": agents_extraction.VERSION_PARSER,
+                               "analyste": agents_analyse.VERSION_ANALYSTE},
         "version_profil": profil.get("version_profil"), "meta": meta,
         "regles": {"source_description": regles["source_description"], "description": regles["description"],
                    "offre_expiree": regles["offre_expiree"]},
@@ -118,7 +122,8 @@ def ligne_csv(entree, listes, duree_ext, duree_an, remplace):
         "liste_top_offres": listes.get(meta.get("id_unique"), ""), "statut": entree["statut"],
         "source_description": r.get("source_description") or "", "longueur_description": len(r.get("description") or ""),
         "offre_expiree": r.get("offre_expiree"), "a_surveiller": a["a_surveiller"],
-        "match_score": an.get("match_score"), "recommendation": an.get("recommendation") or "", "mon_avis": "",
+        "match_score": an.get("match_score"), "recommendation": an.get("recommendation") or "",
+        "version_analyste": (entree.get("versions_consignes") or {}).get("analyste") or "",
         "angle": orientation.get("angle") or "", "a_mettre_en_avant": _joindre(orientation.get("a_mettre_en_avant")),
         "points_a_preparer": _joindre(orientation.get("points_a_preparer")),
         "strengths": _joindre(an.get("strengths")), "gaps": _joindre(an.get("gaps")),

@@ -114,6 +114,11 @@ SCHEMA_PARSER = {
                  "experience_level", "tech_stack", "contract_type", "remote", "key_responsibilities", "benefits"],
 }
 
+# Versions des consignes : empreinte du message système, de la consigne et du schéma, enregistrée avec chaque résultat
+# par traiter_captures.py ; change dès que l'un des trois change (pas la construction du message ni les coupures)
+VERSION_EXTRACTEUR = common.empreinte(SYSTEME_EXTRACTEUR, CONSIGNE_EXTRACTEUR, SCHEMA_EXTRACTEUR)
+VERSION_PARSER = common.empreinte(SYSTEME_PARSER, CONSIGNE_PARSER, SCHEMA_PARSER)
+
 _RANG_MODE = {"exacte": 0, "normalisee": 1, "prefixe": 2}
 
 

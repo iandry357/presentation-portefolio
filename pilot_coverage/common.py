@@ -140,6 +140,13 @@ def cle_cache(texte):
     return hashlib.sha1(texte.encode("utf-8")).hexdigest()[:16]
 
 
+def empreinte(*parties):
+    """Empreinte courte (sha256, 12 caractères) de textes ou d'objets JSON : version de la consigne d'un agent, même
+    format que version_profil (exporter_profil.py)."""
+    contenu = json.dumps(parties, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(contenu.encode("utf-8")).hexdigest()[:12]
+
+
 def lire_json(chemin, defaut=None):
     try:
         return json.loads(Path(chemin).read_text(encoding="utf-8"))

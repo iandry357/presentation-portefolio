@@ -75,6 +75,10 @@ SCHEMA_ANALYSTE = {
     "required": ["match_score", "strengths", "gaps", "differentiators", "recommendation", "orientation"],
 }
 
+# Version de la consigne : empreinte du message système, de la consigne (seuils compris) et du schéma, enregistrée
+# avec chaque analyse par traiter_captures.py ; ne couvre pas construire_message
+VERSION_ANALYSTE = common.empreinte(SYSTEME_ANALYSTE, CONSIGNE_ANALYSTE, SCHEMA_ANALYSTE)
+
 # Libellés des champs du Parser dans le message (ordre d'affichage)
 LIBELLES_PARSER = {
     "job_objective": "Objectif du poste",
