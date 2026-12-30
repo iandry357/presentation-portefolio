@@ -11,6 +11,7 @@ Responsabilités :
 import hashlib
 import logging
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
@@ -27,7 +28,12 @@ TOKEN_REALM  = "/partenaire"
 TOKEN_SCOPES = "api_offresdemploiv2 o2dsoffre"
 OFFRES_URL   = "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search"
 
-RATE_LIMIT_OFFRES = 10   # appels/seconde max
+# Limite de débit : quota affiché 10 appels/s, mais refus 429 observés en rafale
+# vers 7 appels/s (2026-12-30). On espace les appels et on réessaie les refus.
+INTERVALLE_MIN_APPELS_S = 0.5          # attente minimale entre deux appels
+NB_ESSAIS_MAX           = 4            # essais par lot, le premier compris
+ATTENTE_MAX_S           = 30.0         # plafond d'attente entre deux essais
+STATUTS_A_REESSAYER     = {429, 502, 503, 504}
 
 # ============================================================================
 # Token cache (in-memory, durée de vie du job)
@@ -70,6 +76,68 @@ def _get_token(client_id: str, client_secret: str) -> str:
 
 
 # ============================================================================
+# Appel HTTP commun : espacement, nouveaux essais, compteurs
+# ============================================================================
+
+_dernier_appel: float = 0.0
+_stats = {"appels": 0, "reessais": 0, "http_429": 0, "abandons": 0}
+
+
+def get_stats() -> dict:
+    """Compteurs de la session : appels, nouveaux essais, 429 reçus, lots abandonnés."""
+    return dict(_stats)
+
+
+def _attendre_intervalle() -> None:
+    """Respecte INTERVALLE_MIN_APPELS_S depuis le dernier appel."""
+    global _dernier_appel
+    ecart = time.monotonic() - _dernier_appel
+    if ecart < INTERVALLE_MIN_APPELS_S:
+        time.sleep(INTERVALLE_MIN_APPELS_S - ecart)
+    _dernier_appel = time.monotonic()
+
+
+def _attente_reessai(resp: httpx.Response, essai: int) -> float:
+    """Retry-After s'il est fourni, sinon 1, 2, 4, 8 s ; plafonné à ATTENTE_MAX_S."""
+    retry_after = resp.headers.get("Retry-After")
+    if retry_after:
+        try:
+            return min(float(retry_after), ATTENTE_MAX_S)
+        except ValueError:
+            pass
+    return min(float(2 ** (essai - 1)), ATTENTE_MAX_S)
+
+
+def _get_offres(params: dict, token: str) -> httpx.Response:
+    """GET sur OFFRES_URL avec espacement et nouveaux essais sur 429 / 5xx passagers.
+    Renvoie la dernière réponse ; l'appelant garde son raise_for_status()."""
+    resp = None
+    for essai in range(1, NB_ESSAIS_MAX + 1):
+        _attendre_intervalle()
+        _stats["appels"] += 1
+        resp = httpx.get(
+            OFFRES_URL,
+            params=params,
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
+            timeout=30,
+        )
+        if resp.status_code not in STATUTS_A_REESSAYER:
+            return resp
+        if resp.status_code == 429:
+            _stats["http_429"] += 1
+        if essai == NB_ESSAIS_MAX:
+            break
+        attente = _attente_reessai(resp, essai)
+        _stats["reessais"] += 1
+        logger.warning(
+            f"HTTP {resp.status_code} — nouvel essai {essai + 1}/{NB_ESSAIS_MAX} dans {attente:.1f}s"
+        )
+        time.sleep(attente)
+    _stats["abandons"] += 1
+    return resp
+
+
+# ============================================================================
 # Collecte offres
 # ============================================================================
 
@@ -97,12 +165,7 @@ def fetch_offers(
         "maxCreationDate": date_max,
     }
 
-    resp = httpx.get(
-        OFFRES_URL,
-        params=params,
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
-        timeout=30,
-    )
+    resp = _get_offres(params, token)
 
     if resp.status_code == 204:
         logger.info(f"Aucune offre pour ROME={rome_codes} [{date_min} → {date_max}]")
@@ -138,12 +201,7 @@ def fetch_offers_by_keywords(
         "maxCreationDate": date_max,
     }
 
-    resp = httpx.get(
-        OFFRES_URL,
-        params=params,
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
-        timeout=30,
-    )
+    resp = _get_offres(params, token)
 
     if resp.status_code == 204:
         logger.info(f"Aucune offre pour motsCles='{keywords}' [{date_min} → {date_max}]")

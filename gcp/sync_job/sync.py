@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta, timezone
 from google.cloud import bigquery
 from google.cloud.exceptions import NotFound
 
-from sources.france_travail import fetch_offers, fetch_offers_by_keywords, normalize
+from sources.france_travail import fetch_offers, fetch_offers_by_keywords, get_stats, normalize
 
 from google.cloud import storage as gcs
 
@@ -157,7 +157,7 @@ def _insert_rows(client: bigquery.Client, rows: list[dict]) -> int:
 
 def main() -> None:
     import os
-    all_env = {k: v[:4] + "***" if "SECRET" in k or "KEY" in k else v 
+    all_env = {k: v[:4] + "***" if "SECRET" in k or "KEY" in k else v
                for k, v in os.environ.items()}
     logger.info(f"ENV disponibles : {list(all_env.keys())}")
 
@@ -318,6 +318,10 @@ def main() -> None:
     logger.info(f"  Total collecté : {len(all_offers)} offre(s) dédupliquées")
     logger.info(f"  Insérées BQ    : {total_inserted}")
     logger.info(f"  Filtrées       : {total_skipped} (alternance/stage/invalides)")
+    ft_stats = get_stats()
+    logger.info(f"  Appels FT      : {ft_stats['appels']} (dont {ft_stats['reessais']} nouvel(s) essai(s))")
+    logger.info(f"  HTTP 429 reçus : {ft_stats['http_429']}")
+    logger.info(f"  Lots abandonnés: {ft_stats['abandons']}")
     logger.info("=" * 60)
 
 
