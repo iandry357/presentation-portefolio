@@ -15,6 +15,7 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 from bs4 import BeautifulSoup
+from bs4.element import NavigableString, TemplateString
 
 import common
 import extraction_sites
@@ -334,6 +335,14 @@ def analyser_html(html, titre_offre, url=""):
     Description et texte de page gardent un retour à la ligne par bloc HTML (marquer_blocs) ; titres à plat."""
     res = dict(ANALYSE_VIDE)
     soup = marquer_blocs(BeautifulSoup(_alleger(html), "html.parser"))
+    # Shadow DOM capturé par getHTML : <template shadowrootmode> contient le contenu affiché (détail des offres
+    # France Travail). Ses textes sont des TemplateString, ignorés par get_text : convertis en texte ordinaire,
+    # puis balise retirée, contenu gardé (avant le retrait des <template> du texte de page).
+    for gabarit in soup.find_all("template"):
+        if gabarit.has_attr("shadowrootmode") or gabarit.has_attr("shadowroot"):
+            for chaine in gabarit.find_all(string=lambda t: isinstance(t, TemplateString)):
+                chaine.replace_with(NavigableString(str(chaine)))
+            gabarit.unwrap()
     jp = extraire_jobposting(soup)
     h1 = soup.find("h1")
     titre_h1 = _espaces(h1.get_text(" ", strip=True)) if h1 else ""
