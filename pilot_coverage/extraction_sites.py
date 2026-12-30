@@ -34,6 +34,14 @@ REGLES_SITES = {
         "fins_section": ["Activer une alerte emploi", "Set alert for similar jobs",
                          "Infos sur les candidats", "À propos de l’entreprise", "About the company"],
     },
+    "francetravail.fr": {
+        # Méthode 0 : bloc désigné directement (pas de titre de section avant la description). Le détail de l'offre
+        # est dans un shadow DOM, gardé par fetch.analyser_html. V1 : descriptif seul (« Critères de l'offre » et
+        # « Profil souhaité », dont le salaire, non repris).
+        "bloc": {"data-cy": "descriptif"},
+        # Descriptions des offres partenaires : « \n » écrits en toutes lettres, convertis en retours à la ligne.
+        "barre_n_litterale": True,
+    },
 }
 
 
@@ -60,6 +68,20 @@ def regle_pour(url):
     return None
 
 
+def _par_bloc(soup, regle):
+    """Texte du premier élément portant les attributs de regle['bloc'] (retours à la ligne par bloc HTML)."""
+    if not regle.get("bloc"):
+        return ""
+    bloc = soup.find(attrs=regle["bloc"])
+    if not bloc:
+        return ""
+    texte = common.texte_en_lignes(bloc.get_text(" ", strip=True))
+    if regle.get("barre_n_litterale"):
+        texte = re.sub(r"[ \t]*\\n[ \t]*", "\n", texte)
+        texte = re.sub(r"\n{3,}", "\n\n", texte).strip()
+    return texte
+
+
 def _par_titre(soup, regle):
     if not regle.get("bloc_apres_titre"):
         return ""
@@ -77,19 +99,23 @@ def _par_bornes(texte_page, regle):
     casse, apostrophes unifiées, \\n lu comme une espace (remplacements caractère pour caractère : les positions
     restent celles de l'original)."""
     bas = _bas(texte_page)
-    for titre in regle["titres_section"]:
+    for titre in regle.get("titres_section", []):
         debut = bas.find(titre.replace("’", "'").lower())
         if debut < 0:
             continue
         debut += len(titre)
-        fins = [i for i in (bas.find(f.replace("’", "'").lower(), debut) for f in regle["fins_section"]) if i >= 0]
+        fins = [i for i in (bas.find(f.replace("’", "'").lower(), debut) for f in regle.get("fins_section", []))
+                if i >= 0]
         fin = min(fins) if fins else len(texte_page)
         return texte_page[debut:fin].strip()
     return ""
 
 
 def description_site(soup, texte_page, regle):
-    """Description par la règle du site : (texte, 'titre' | 'bornes'), ou ('', '') si la règle échoue."""
+    """Description par la règle du site : (texte, 'bloc' | 'titre' | 'bornes'), ou ('', '') si la règle échoue."""
+    texte = _par_bloc(soup, regle)
+    if len(texte) >= LONGUEUR_MIN_REGLE:
+        return texte, "bloc"
     texte = _par_titre(soup, regle)
     if len(texte) >= LONGUEUR_MIN_REGLE:
         return texte, "titre"

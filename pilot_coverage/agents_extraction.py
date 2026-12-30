@@ -20,7 +20,7 @@ import extraction_sites
 import llm_client
 
 # --- Paramètres configurables ---
-SOURCES_REGLES_FIABLES = ("site_titre", "site_bornes", "jsonld")  # source_description de fetch.analyser_html
+SOURCES_REGLES_FIABLES = ("site_bloc", "site_titre", "site_bornes", "jsonld")  # source_description de fetch.analyser_html
 RATIO_MIN = 0.5  # description LLM / description des règles : en dessous ou au-dessus -> à vérifier
 RATIO_MAX = 2.0
 LONGUEUR_MIN_DESCRIPTION_LLM = 200  # en dessous, la découpe par ancres est jugée en échec
