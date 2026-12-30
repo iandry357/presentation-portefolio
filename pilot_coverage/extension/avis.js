@@ -89,10 +89,85 @@ const FILTRES = {
   expirees: o => !!o.offre_expiree,
 };
 
+// Filtres de la liste (lot C) : état, titre, entreprise, score Analyste ou mon avis ; cumulés, calculés dans la page,
+// gardés dans chrome.storage.local d'une ouverture à l'autre.
+const CLE_FILTRES = 'filtres_avis';
+const CHAMPS_FILTRES = ['filtre', 'filtre-titre', 'filtre-entreprise', 'filtre-score-source', 'filtre-score-min', 'filtre-score-max'];
+const VALEURS_DEFAUT = { 'filtre': 'toutes', 'filtre-score-source': 'analyste' };   // les autres : vide
+let filtresPrets = false;   // pas d'enregistrement avant la relecture des filtres gardés
+
+function sansAccents(texte) {
+  return (texte || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function valeurFiltre(id) {
+  return document.getElementById(id).value;
+}
+
+function borne(id) {
+  const v = valeurFiltre(id).trim();
+  if (v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+// Mon avis : le corrigé, sinon l'aveugle (comme avisRetenu)
+function scoreFiltre(o, source) {
+  if (source === 'avis') return avisRetenu(o)?.score ?? null;
+  return o.analyse?.statut === 'ok' ? (o.analyse.match_score ?? null) : null;
+}
+
+function passeFiltres(o) {
+  if (!(FILTRES[valeurFiltre('filtre')] || FILTRES.toutes)(o)) return false;
+  const titre = sansAccents(valeurFiltre('filtre-titre'));
+  if (titre && !sansAccents(o.titre).includes(titre)) return false;
+  const entreprise = sansAccents(valeurFiltre('filtre-entreprise'));
+  if (entreprise && !sansAccents(o.entreprise).includes(entreprise)) return false;
+  const min = borne('filtre-score-min');
+  const max = borne('filtre-score-max');
+  if (min === null && max === null) return true;
+  const score = scoreFiltre(o, valeurFiltre('filtre-score-source'));   // sans score : écartée dès qu'une borne est saisie
+  if (score === null) return false;
+  return (min === null || score >= min) && (max === null || score <= max);
+}
+
+async function restaurerFiltres() {
+  const { [CLE_FILTRES]: enregistres } = await chrome.storage.local.get(CLE_FILTRES);
+  for (const id of CHAMPS_FILTRES) {
+    const v = enregistres?.[id];
+    if (typeof v === 'string') document.getElementById(id).value = v;
+    if (document.getElementById(id).value === '' && VALEURS_DEFAUT[id]) document.getElementById(id).value = VALEURS_DEFAUT[id];
+  }
+}
+
+function enregistrerFiltres() {
+  if (!filtresPrets) return;
+  chrome.storage.local.set({ [CLE_FILTRES]: Object.fromEntries(CHAMPS_FILTRES.map(id => [id, valeurFiltre(id)])) });
+}
+
+function surFiltre() {
+  enregistrerFiltres();
+  afficherListe();
+}
+
+function reinitialiserFiltres() {
+  for (const id of CHAMPS_FILTRES) document.getElementById(id).value = VALEURS_DEFAUT[id] ?? '';
+  surFiltre();
+}
+
+const filtresRestaures = restaurerFiltres()
+  .catch(() => {})   // filtres gardés illisibles : valeurs par défaut
+  .finally(() => { filtresPrets = true; });
+for (const id of ['filtre-titre', 'filtre-entreprise', 'filtre-score-min', 'filtre-score-max']) {
+  document.getElementById(id).addEventListener('input', surFiltre);
+}
+document.getElementById('filtre-score-source').addEventListener('change', surFiltre);
+document.getElementById('filtre').addEventListener('change', enregistrerFiltres);   // l'affichage : écouteur plus bas
+document.getElementById('reinitialiser').addEventListener('click', reinitialiserFiltres);
+
 function afficherListe() {
-  const filtre = FILTRES[document.getElementById('filtre').value];
   const choisi = idChoisi();
-  const visibles = offres.filter(filtre);
+  const visibles = offres.filter(passeFiltres);
   document.getElementById('liste').replaceChildren(
     el('p', { classe: 'discret' }, `${visibles.length} offre(s) sur ${offres.length}`),
     ...visibles.map(o => el('a', {
@@ -109,6 +184,9 @@ async function chargerListe() {
   offres = await appel('/offres');
   const avecAvis = offres.filter(avisRetenu).length;
   document.getElementById('etat').textContent = `${offres.length} offres capturées · ${avecAvis} avec avis`;
+  const entreprises = [...new Set(offres.map(o => o.entreprise).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr'));
+  document.getElementById('entreprises').replaceChildren(...entreprises.map(e => el('option', { value: e })));
+  await filtresRestaures;   // filtres gardés relus avant le premier affichage
   afficherListe();
 }
 

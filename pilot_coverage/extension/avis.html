@@ -21,6 +21,18 @@
           <option value="avec_avis">Avec avis</option>
           <option value="expirees">Expirées</option>
         </select>
+        <input type="text" id="filtre-titre" placeholder="Titre contient…" autocomplete="off">
+        <input type="text" id="filtre-entreprise" list="entreprises" placeholder="Entreprise contient…" autocomplete="off">
+        <datalist id="entreprises"></datalist>
+        <div class="filtre-score">
+          <select id="filtre-score-source" title="Score filtré">
+            <option value="analyste">Score Analyste</option>
+            <option value="avis">Score mon avis</option>
+          </select>
+          <input type="number" id="filtre-score-min" min="0" max="100" placeholder="min" title="Score minimum (inclus)">
+          <input type="number" id="filtre-score-max" min="0" max="100" placeholder="max" title="Score maximum (inclus)">
+        </div>
+        <button type="button" id="reinitialiser">Réinitialiser</button>
       </div>
       <div id="liste"></div>
     </section>
