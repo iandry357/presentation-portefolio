@@ -39,13 +39,15 @@ possible). Colonne `mon_avis` du CSV de l'Analyste à remplir à la main.
 
 ## Lancement
 
+Parcours d'une journée (run Top Offres, captures, `run_all.bat`, avis, candidature) : `LANCEMENT_QUOTIDIEN.md`.
+
 ```bat
 call .venv\Scripts\activate.bat
 run_all.bat        & rem offres d'hier et d'aujourd'hui
 run_all.bat 3      & rem offres des 3 derniers jours
 ```
 
-Paramètres en tête de `run_all.bat` (`JOURS_MAX`, `RECHERCHE`, `RELECTURE`, `FOURNISSEURS`) et de `common.py`.
+Paramètres en tête de `run_all.bat` (`JOURS_MAX`, `RECHERCHE`, `RELECTURE`, `FOURNISSEURS`, `RAPPORT`) et de `common.py`.
 Ollama doit tourner avec les modèles des agents, et `input/profil.json` doit exister (`exporter_profil.py`).
 
 ## Enchaînement de `run_all.bat`
@@ -62,6 +64,7 @@ Ollama doit tourner avec les modèles des agents, et `input/profil.json` doit ex
 | 8 | `regrouper.py --telecharger` | Si `RECHERCHE=1` : départage, empreinte des descriptions, doublons | `output/sitemap_final.csv`, `groupes.csv` |
 | 9 | `exporter.py` | Si `RECHERCHE=1` : un dossier par entreprise | `output/entreprises/` |
 | 10 | `recap.py --archiver` | Récapitulatif et archivage du lot (CSV de `output/`, dont celui des descriptions) | `output/lots/<date>_<heure>/` |
+| 11 | `report.py` | Si `RAPPORT=1` : tableau de suivi d'usage (console) | — |
 
 Recherche (`RECHERCHE=1`) : étapes de la phase 1 telles quelles, sur toutes les offres du jour (captures comprises).
 
