@@ -196,3 +196,30 @@ realisations/kyc-pseudonymisation/ml/models/
 # --- Agence 402 ---
 realisations/agence402/.env
 realisations/agence402/data/
+
+
+
+# --- Fichiers de travail locaux (jamais versionnés) ---
+# Partout dans le repo
+cookies.txt
+tfplan
+init-*.bat
+Capture d*cran*.png
+# Racine
+/GCP query.txt
+/gcp query/
+/qwen-base-vertex.bat
+# Backend
+backend/migrate.py
+backend/migrate copy.py
+backend/upload_cv_online.py
+# Pilote de couverture
+pilot_coverage/captures/
+# Exploration et scripts ponctuels des réalisations
+realisations/beelix/exploration/api_sqli_rag.json
+realisations/immobilier/capabilities_wmts.xml
+realisations/immobilier/couches_wmts.txt
+realisations/immobilier/dvf*.csv
+realisations/immobilier/tuile_*.png
+realisations/top-offres/scripts/inspect_run.py
+realisations/wavestone/exploration/page_*.html
