@@ -16,6 +16,8 @@ set RELECTURE=0
 set FOURNISSEURS=duckduckgo
 rem RECHERCHE=1 : relance aussi la recherche en ligne (etapes du pilote d'origine, toutes les offres du jour)
 set RECHERCHE=0
+rem RAPPORT=1 : tableau de suivi (report.py) affiche a la fin du lot ; 0 pour le sauter
+set RAPPORT=1
 
 cd /d "%~dp0"
 
@@ -41,6 +43,10 @@ python exporter.py --jours %JOURS_MAX% || goto :erreur
 
 :fin
 python recap.py --archiver
+if "%RAPPORT%"=="1" (
+  echo.
+  python report.py || echo AVERTISSEMENT : tableau de suivi en echec, lot non affecte.
+)
 exit /b 0
 
 :erreur
