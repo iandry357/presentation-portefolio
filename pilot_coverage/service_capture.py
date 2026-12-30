@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 
 import common
 import etat_offres
+import extraction_sites
 import fetch
 import france_travail
 import report
@@ -136,9 +137,13 @@ def _extraire(capture):
     except Exception as e:
         return {"statut": "erreur", "erreur": f"{type(e).__name__} : {e}",
                 "duree_s": round(time.perf_counter() - debut, 2)}, "", ""
+    # Règle du site sans résultat (ex. France Travail sans bloc descriptif affiché) : bloc générique pris à sa place
+    regle_en_echec = (extraction_sites.regle_pour(capture.url_finale) is not None
+                      and not a["source_description"].startswith("site_"))
     extraction = {
         "statut": "ok" if a["description"] else "vide",
         "source_description": a["source_description"],
+        "regle_en_echec": regle_en_echec,
         "longueur_description": a["longueur_description"],
         "longueur_page": len(a["texte_page"]),
         "titre_page": a["titre_page"],
@@ -191,12 +196,14 @@ def enregistrer(capture: Capture):
 
     if resume_ft:
         resume = (f"France Travail {resume_ft['statut']} {resume_ft['longueur_description']} car."
-                  f"{' | ' + resume_ft['erreurs'][0][:120] if resume_ft['erreurs'] else ''}")
+                  f"{' | ' + resume_ft['erreurs'][0][:120] if resume_ft['erreurs'] else ''}"
+                  f"{' | règle en échec' if extraction.get('regle_en_echec') else ''}")
     elif extraction["statut"] == "erreur":
         resume = f"extraction en erreur : {extraction['erreur']}"
     else:
         resume = (f"{extraction['source_description'] or 'vide'} {extraction['longueur_description']} car."
                   f"{' | expirée' if extraction['offre_expiree'] else ''}"
+                  f"{' | règle en échec' if extraction['regle_en_echec'] else ''}"
                   f"{' | à vérifier' if extraction['a_verifier'] else ''}")
     print(f"[capture] {nom} | {capture.rattachement} | {capture.source or '?'} | {capture.entreprise_carte or '?'} | "
           f"{capture.titre_carte or capture.titre_onglet or '?'} | {len(capture.html)} car. | {resume} | "

@@ -23,6 +23,13 @@
       "fins": [],
       "ajoute_le": "2026-12-24",
       "actif": true
+    },
+    {
+      "site": "francetravail.fr",
+      "debut": "D'autres offres peuvent vous intéresser",
+      "fins": [],
+      "ajoute_le": "2026-12-30",
+      "actif": true
     }
   ]
 }

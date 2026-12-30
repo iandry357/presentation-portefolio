@@ -31,24 +31,32 @@ function ligneFranceTravail(ft) {
     + (ft.erreurs?.length ? ` (${ft.erreurs[0]})` : ''), 'alerte');
 }
 
-// Retour du service : enregistrement, puis résumé de l'extraction (erreur > expirée > à vérifier > ok).
+// Retour du service : enregistrement, puis résumé de l'extraction (erreur > expirée > règle en échec > à vérifier > ok).
+// Offre France Travail non trouvée (BigQuery, API) : la page sert au run, alerte si sa règle a échoué.
 function afficherCapture(corps, rattachement) {
   const x = corps.extraction || {};
   const longueur = (x.longueur_description ?? 0).toLocaleString('fr-FR');
-  let detail;
+  const details = [];
   if (corps.france_travail) {
-    detail = ligneFranceTravail(corps.france_travail);
+    details.push(ligneFranceTravail(corps.france_travail));
+    if (!['bigquery', 'api'].includes(corps.france_travail.statut) && x.regle_en_echec) {
+      details.push(ligne('⚠ Description absente de la page capturée : recharger la page, attendre l\'affichage de la '
+        + 'description et recapturer, ou capturer sur le site du partenaire', 'alerte'));
+    }
   } else if (x.statut === 'erreur') {
-    detail = ligne(`✗ Extraction en erreur : ${x.erreur}`, 'erreur');
+    details.push(ligne(`✗ Extraction en erreur : ${x.erreur}`, 'erreur'));
   } else if (x.offre_expiree) {
-    detail = ligne(`⚠ Offre expirée : « ${x.offre_expiree} »`, 'alerte');
+    details.push(ligne(`⚠ Offre expirée : « ${x.offre_expiree} »`, 'alerte'));
+  } else if (x.regle_en_echec) {
+    details.push(ligne(`⚠ Règle du site en échec : ${longueur} caractères (${x.source_description || 'aucune source'}) : `
+      + 'recharger la page puis recapturer', 'alerte'));
   } else if (x.statut === 'vide' || x.a_verifier) {
-    detail = ligne(`⚠ À vérifier : ${longueur} caractères (${x.source_description || 'aucune source'})`, 'alerte');
+    details.push(ligne(`⚠ À vérifier : ${longueur} caractères (${x.source_description || 'aucune source'})`, 'alerte'));
   } else {
-    detail = ligne(`Description : ${longueur} caractères (${x.source_description})`, 'ok');
+    details.push(ligne(`Description : ${longueur} caractères (${x.source_description})`, 'ok'));
   }
   el('resultat').className = '';
-  el('resultat').replaceChildren(ligne(`✓ Enregistrée (${rattachement})`, 'ok'), detail);
+  el('resultat').replaceChildren(ligne(`✓ Enregistrée (${rattachement})`, 'ok'), ...details);
 }
 
 async function initialiser() {
