@@ -76,26 +76,35 @@ def _joindre(valeurs):
     return SEPARATEUR_LISTE.join(valeurs or [])
 
 
-def main():
+def main(argv=None):
+    """argv : arguments de la ligne de commande (None : sys.argv) ; comparer_modeles.py appelle main avec les siens."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", help="dossier du banc de l'Extracteur (nom dans output/ ou chemin complet)")
     parser.add_argument("--limite", type=int, default=0, help="nombre maximal d'offres analysées (0 = toutes)")
-    args = parser.parse_args()
+    parser.add_argument("--fournisseur", choices=common.FOURNISSEURS, help="fournisseur de l'Analyste (défaut : .env)")
+    parser.add_argument("--modele", help="modèle de l'Analyste (défaut : .env ; LM Studio : identifiant de "
+                                         "GET /v1/models)")
+    args = parser.parse_args(argv)
+    if args.fournisseur:
+        common.FOURNISSEUR_ANALYSTE = args.fournisseur
+    if args.modele:
+        common.MODELE_ANALYSTE = args.modele
 
-    if common.MODELE_ANALYSTE not in llm_client.lister_modeles():
-        raise SystemExit(f"Modèle absent d'Ollama ({common.OLLAMA_URL}) : {common.MODELE_ANALYSTE}")
+    llm_client.verifier_modeles([(common.FOURNISSEUR_ANALYSTE, common.MODELE_ANALYSTE)])
     profil = agents_analyse.charger_profil()
     source = dossier_source(args.source)
     offres, doublons = lire_offres(source)
     if args.limite:
         offres = offres[:args.limite]
     listes = lire_listes()
+    libelle_modele = llm_client.libelle(common.FOURNISSEUR_ANALYSTE, common.MODELE_ANALYSTE)
     print(f"Source : {source.name} | {len(offres)} offres | doublons écartés : {doublons} | "
           f"profil {profil['version_profil']} ({profil.get('nb_experiences')} expériences, "
-          f"{len(profil.get('cibles') or [])} cibles)\n")
+          f"{len(profil.get('cibles') or [])} cibles) | modèle {libelle_modele}\n")
 
     debut = time.perf_counter()
-    nom_passe = f"banc_analyste_{datetime.now():%Y-%m-%d_%H-%M}"
+    nom_passe = (f"banc_analyste_{datetime.now():%Y-%m-%d_%H-%M}_"
+                 f"{llm_client.suffixe_fichier(common.FOURNISSEUR_ANALYSTE, common.MODELE_ANALYSTE)}")
     dossier = common.DOSSIER_OUTPUT / nom_passe
     dossier.mkdir(parents=True, exist_ok=True)
     fichier_csv = common.DOSSIER_OUTPUT / f"{nom_passe}.csv"

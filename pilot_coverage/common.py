@@ -55,8 +55,15 @@ JETON_CAPTURE = os.environ.get("JETON_CAPTURE")  # partagé avec l'extension (pa
 PREFIXES_ORIGINE_CAPTURE = ("chrome-extension://", "extension://")  # origines acceptées (à confirmer sous Edge au premier essai)
 TAILLE_MAX_CAPTURE_MO = 15
 
-# --- Agents locaux (X4 : Extracteur, Parser ; Ollama) ---
+# --- Agents locaux (X4 : Extracteur, Parser, Analyste ; Ollama ou serveur compatible OpenAI) ---
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")  # pilote lancé sous Windows, hors Docker
+OPENAI_URL = os.environ.get("OPENAI_URL", "http://localhost:1234/v1")  # LM Studio ; llama-server : http://localhost:8080/v1
+FOURNISSEURS = ("ollama", "openai")
+# Fournisseur de chaque agent : "ollama" (OLLAMA_URL) ou "openai" (OPENAI_URL) ; modèle : nom Ollama ou identifiant
+# affiché par LM Studio (GET /v1/models)
+FOURNISSEUR_EXTRACTEUR = os.environ.get("FOURNISSEUR_EXTRACTEUR", "ollama")
+FOURNISSEUR_PARSER = os.environ.get("FOURNISSEUR_PARSER", "ollama")
+FOURNISSEUR_ANALYSTE = os.environ.get("FOURNISSEUR_ANALYSTE", "ollama")
 MODELE_EXTRACTEUR = os.environ.get("MODELE_EXTRACTEUR", "gemma4:e4b")
 MODELE_PARSER = os.environ.get("MODELE_PARSER", "gemma4:e4b")
 MODELE_ANALYSTE = os.environ.get("MODELE_ANALYSTE", "gemma4:e4b")

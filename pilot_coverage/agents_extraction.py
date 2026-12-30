@@ -212,13 +212,14 @@ def _vers_none(donnees, numeriques=()):
 def appeler_extracteur(texte):
     utilisateur = f"{CONSIGNE_EXTRACTEUR}\n\nTEXTE DE LA PAGE :\n{texte}"
     return llm_client.generer_json_stats(common.MODELE_EXTRACTEUR, SYSTEME_EXTRACTEUR, utilisateur,
-                                         SCHEMA_EXTRACTEUR, num_ctx=common.NUM_CTX)
+                                         SCHEMA_EXTRACTEUR, num_ctx=common.NUM_CTX,
+                                         fournisseur=common.FOURNISSEUR_EXTRACTEUR)
 
 
 def appeler_parser(description):
     utilisateur = f"{CONSIGNE_PARSER}\n\nOFFRE :\n{description}"
     return llm_client.generer_json_stats(common.MODELE_PARSER, SYSTEME_PARSER, utilisateur, SCHEMA_PARSER,
-                                         num_ctx=common.NUM_CTX)
+                                         num_ctx=common.NUM_CTX, fournisseur=common.FOURNISSEUR_PARSER)
 
 
 def extraire(texte_page, url, description_regles="", source_regles="", llm_seul=False, motif_expiree=""):

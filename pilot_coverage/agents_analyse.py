@@ -179,7 +179,7 @@ def analyser(resultat, titre, profil):
     statut : ok / sans_description / expiree_ignoree / erreur."""
     res = {"statut": "", "analysis": None, "stats": None, "a_verifier": [], "erreurs": [], "a_surveiller": False,
            "offre_expiree": bool(resultat.get("offre_expiree")), "version_profil": profil.get("version_profil"),
-           "modele": common.MODELE_ANALYSTE}
+           "modele": llm_client.libelle(common.FOURNISSEUR_ANALYSTE, common.MODELE_ANALYSTE)}
     if not resultat.get("description"):
         res["statut"] = "sans_description"
         return res
@@ -189,7 +189,7 @@ def analyser(resultat, titre, profil):
     try:
         analysis, res["stats"] = llm_client.generer_json_stats(
             common.MODELE_ANALYSTE, SYSTEME_ANALYSTE, construire_message(resultat, titre, profil), SCHEMA_ANALYSTE,
-            num_ctx=common.NUM_CTX)
+            num_ctx=common.NUM_CTX, fournisseur=common.FOURNISSEUR_ANALYSTE)
     except llm_client.LLMError as e:
         res["statut"] = "erreur"
         res["erreurs"].append(f"analyste : {e}")

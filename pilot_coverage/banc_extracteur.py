@@ -96,16 +96,16 @@ def _stat(stats, cle):
 
 
 def banc_complet(jour, limite, llm_seul):
-    presents = llm_client.lister_modeles()
-    manquants = {m for m in (common.MODELE_EXTRACTEUR, common.MODELE_PARSER) if m not in presents}
-    if manquants:
-        raise SystemExit(f"Modèle(s) absent(s) d'Ollama ({common.OLLAMA_URL}) : {', '.join(manquants)}")
+    llm_client.verifier_modeles([(common.FOURNISSEUR_EXTRACTEUR, common.MODELE_EXTRACTEUR),
+                                 (common.FOURNISSEUR_PARSER, common.MODELE_PARSER)])
     _, avertissements = extraction_sites.charger_coupures()
     for a in avertissements:
         print(f"[coupures] {a}")
 
     debut = time.perf_counter()
-    nom_passe = f"banc_extracteur_{datetime.now():%Y-%m-%d_%H-%M}{'_llm-seul' if llm_seul else ''}"
+    # Modèle de l'Extracteur dans le nom de la passe (comparaison des modèles) ; _llm-seul reste en fin de nom
+    suffixe = llm_client.suffixe_fichier(common.FOURNISSEUR_EXTRACTEUR, common.MODELE_EXTRACTEUR)
+    nom_passe = f"banc_extracteur_{datetime.now():%Y-%m-%d_%H-%M}_{suffixe}{'_llm-seul' if llm_seul else ''}"
     dossier = common.DOSSIER_OUTPUT / nom_passe
     dossier.mkdir(parents=True, exist_ok=True)
     fichier_csv = common.DOSSIER_OUTPUT / f"{nom_passe}.csv"
@@ -161,8 +161,10 @@ def banc_complet(jour, limite, llm_seul):
           f" | tokens envoyés à l'Extracteur : max {max(tokens) if tokens else '-'} (num_ctx {common.NUM_CTX})")
     print(f"-> {fichier_csv}")
     common.journaliser("banc_extracteur.py", debut, captures=len(lignes), ecartees=compteur["ecartees"],
-                       llm_seul=llm_seul, modele_extracteur=common.MODELE_EXTRACTEUR,
-                       modele_parser=common.MODELE_PARSER, plafond=common.PLAFOND_TEXTE_LLM, num_ctx=common.NUM_CTX,
+                       llm_seul=llm_seul,
+                       modele_extracteur=llm_client.libelle(common.FOURNISSEUR_EXTRACTEUR, common.MODELE_EXTRACTEUR),
+                       modele_parser=llm_client.libelle(common.FOURNISSEUR_PARSER, common.MODELE_PARSER),
+                       plafond=common.PLAFOND_TEXTE_LLM, num_ctx=common.NUM_CTX,
                        completude=f"{completes}/{len(reference)}", expirees=expirees, a_verifier=a_verifier)
 
 
@@ -172,7 +174,15 @@ def main():
     parser.add_argument("--llm-seul", action="store_true", help="description toujours prise par les ancres du LLM")
     parser.add_argument("--jour", help="AAAA-MM-JJ (défaut : tous les jours)")
     parser.add_argument("--limite", type=int, default=0, help="nombre maximal de captures gardées (0 = toutes)")
+    parser.add_argument("--fournisseur", choices=common.FOURNISSEURS,
+                        help="fournisseur de l'Extracteur et du Parser (défaut : .env)")
+    parser.add_argument("--modele", help="modèle de l'Extracteur et du Parser (défaut : .env ; LM Studio : "
+                                         "identifiant de GET /v1/models)")
     args = parser.parse_args()
+    if args.fournisseur:
+        common.FOURNISSEUR_EXTRACTEUR = common.FOURNISSEUR_PARSER = args.fournisseur
+    if args.modele:
+        common.MODELE_EXTRACTEUR = common.MODELE_PARSER = args.modele
     if not common.DOSSIER_CAPTURES.is_dir():
         raise SystemExit(f"Aucune capture dans {common.DOSSIER_CAPTURES}")
     if args.mesure:

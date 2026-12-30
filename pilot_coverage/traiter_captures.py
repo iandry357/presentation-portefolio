@@ -170,8 +170,10 @@ def traiter(cle, meta, chemin, profil):
     entree = {
         "capture": _nom(chemin), "jour": chemin.parent.name, "cle": cle, "statut": statut,
         "date_traitement": f"{datetime.now():%Y-%m-%d %H:%M:%S}",
-        "modeles": {"extracteur": None if sans_extracteur else common.MODELE_EXTRACTEUR,
-                    "parser": common.MODELE_PARSER, "analyste": common.MODELE_ANALYSTE},
+        "modeles": {"extracteur": None if sans_extracteur else llm_client.libelle(common.FOURNISSEUR_EXTRACTEUR,
+                                                                                   common.MODELE_EXTRACTEUR),
+                    "parser": llm_client.libelle(common.FOURNISSEUR_PARSER, common.MODELE_PARSER),
+                    "analyste": llm_client.libelle(common.FOURNISSEUR_ANALYSTE, common.MODELE_ANALYSTE)},
         "versions_consignes": {"extracteur": None if sans_extracteur else agents_extraction.VERSION_EXTRACTEUR,
                                "parser": agents_extraction.VERSION_PARSER,
                                "analyste": agents_analyse.VERSION_ANALYSTE},
@@ -217,11 +219,9 @@ def main():
     if not common.DOSSIER_CAPTURES.is_dir():
         raise SystemExit(f"Aucune capture dans {common.DOSSIER_CAPTURES}")
 
-    presents = llm_client.lister_modeles()
-    manquants = {m for m in (common.MODELE_EXTRACTEUR, common.MODELE_PARSER, common.MODELE_ANALYSTE)
-                 if m not in presents}
-    if manquants:
-        raise SystemExit(f"Modèle(s) absent(s) d'Ollama ({common.OLLAMA_URL}) : {', '.join(manquants)}")
+    llm_client.verifier_modeles([(common.FOURNISSEUR_EXTRACTEUR, common.MODELE_EXTRACTEUR),
+                                 (common.FOURNISSEUR_PARSER, common.MODELE_PARSER),
+                                 (common.FOURNISSEUR_ANALYSTE, common.MODELE_ANALYSTE)])
     profil = agents_analyse.charger_profil()
     _, avertissements = agents_extraction.extraction_sites.charger_coupures()
     for a in avertissements:
